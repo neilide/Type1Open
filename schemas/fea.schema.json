@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heero.local/schemas/fea.schema.json",
+  "title": "HEERO TurboForge FEA Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["material", "constraints", "loads", "mesh"],
+  "properties": {
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "youngModulusGpa", "poissonRatio", "densityKgM3"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "youngModulusGpa": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "poissonRatio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "densityKgM3": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixedFacesHint"],
+      "properties": {
+        "fixedFacesHint": {
+          "type": "string"
+        }
+      }
+    },
+    "loads": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rotationalSpeedRpm", "pressureLoadPa"],
+      "properties": {
+        "rotationalSpeedRpm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pressureLoadPa": {
+          "type": "number"
+        }
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["elementSizeMm", "order"],
+      "properties": {
+        "elementSizeMm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "order": {
+          "enum": ["linear", "quadratic"]
+        }
+      }
+    }
+  }
+}

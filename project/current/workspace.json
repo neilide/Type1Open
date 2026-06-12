@@ -1,0 +1,271 @@
+{
+  "rootPath": "D:\\Turbo Forge Dev",
+  "outputDirectory": "D:\\Turbo Forge Dev\\cad-files",
+  "tree": [
+    {
+      "name": "analysis-jobs",
+      "path": "D:\\Turbo Forge Dev\\analysis-jobs",
+      "relativePath": "analysis-jobs",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "approvals",
+      "path": "D:\\Turbo Forge Dev\\approvals",
+      "relativePath": "approvals",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "bom",
+      "path": "D:\\Turbo Forge Dev\\bom",
+      "relativePath": "bom",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "CAD files",
+      "path": "D:\\Turbo Forge Dev\\CAD files",
+      "relativePath": "CAD files",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "cad-files",
+      "path": "D:\\Turbo Forge Dev\\cad-files",
+      "relativePath": "cad-files",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "cad-recipes",
+      "path": "D:\\Turbo Forge Dev\\cad-recipes",
+      "relativePath": "cad-recipes",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "calculation reports",
+      "path": "D:\\Turbo Forge Dev\\calculation reports",
+      "relativePath": "calculation reports",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "calculation-reports",
+      "path": "D:\\Turbo Forge Dev\\calculation-reports",
+      "relativePath": "calculation-reports",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "CFD analysis",
+      "path": "D:\\Turbo Forge Dev\\CFD analysis",
+      "relativePath": "CFD analysis",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "design-library",
+      "path": "D:\\Turbo Forge Dev\\design-library",
+      "relativePath": "design-library",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "exports",
+      "path": "D:\\Turbo Forge Dev\\exports",
+      "relativePath": "exports",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "FEA analysis",
+      "path": "D:\\Turbo Forge Dev\\FEA analysis",
+      "relativePath": "FEA analysis",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "geometry-manifests",
+      "path": "D:\\Turbo Forge Dev\\geometry-manifests",
+      "relativePath": "geometry-manifests",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "legacy",
+      "path": "D:\\Turbo Forge Dev\\legacy",
+      "relativePath": "legacy",
+      "type": "directory",
+      "children": [
+        {
+          "name": "CAD files",
+          "path": "D:\\Turbo Forge Dev\\legacy\\CAD files",
+          "relativePath": "legacy\\CAD files",
+          "type": "directory",
+          "children": []
+        },
+        {
+          "name": "calculation reports",
+          "path": "D:\\Turbo Forge Dev\\legacy\\calculation reports",
+          "relativePath": "legacy\\calculation reports",
+          "type": "directory",
+          "children": []
+        },
+        {
+          "name": "CFD analysis",
+          "path": "D:\\Turbo Forge Dev\\legacy\\CFD analysis",
+          "relativePath": "legacy\\CFD analysis",
+          "type": "directory",
+          "children": []
+        },
+        {
+          "name": "FEA analysis",
+          "path": "D:\\Turbo Forge Dev\\legacy\\FEA analysis",
+          "relativePath": "legacy\\FEA analysis",
+          "type": "directory",
+          "children": []
+        },
+        {
+          "name": "neutron transport modeling",
+          "path": "D:\\Turbo Forge Dev\\legacy\\neutron transport modeling",
+          "relativePath": "legacy\\neutron transport modeling",
+          "type": "directory",
+          "children": []
+        },
+        {
+          "name": "specifications",
+          "path": "D:\\Turbo Forge Dev\\legacy\\specifications",
+          "relativePath": "legacy\\specifications",
+          "type": "directory",
+          "children": []
+        },
+        {
+          "name": "STL files",
+          "path": "D:\\Turbo Forge Dev\\legacy\\STL files",
+          "relativePath": "legacy\\STL files",
+          "type": "directory",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "logs",
+      "path": "D:\\Turbo Forge Dev\\logs",
+      "relativePath": "logs",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "neutron transport modeling",
+      "path": "D:\\Turbo Forge Dev\\neutron transport modeling",
+      "relativePath": "neutron transport modeling",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "proof-documents",
+      "path": "D:\\Turbo Forge Dev\\proof-documents",
+      "relativePath": "proof-documents",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "specifications",
+      "path": "D:\\Turbo Forge Dev\\specifications",
+      "relativePath": "specifications",
+      "type": "directory",
+      "children": [
+        {
+          "name": "HEERO_Test_Rotor_a_combined_cycle_nuclear_powerplant_spec_specification.md",
+          "path": "D:\\Turbo Forge Dev\\specifications\\HEERO_Test_Rotor_a_combined_cycle_nuclear_powerplant_spec_specification.md",
+          "relativePath": "specifications\\HEERO_Test_Rotor_a_combined_cycle_nuclear_powerplant_spec_specification.md",
+          "type": "file",
+          "sizeBytes": 2502
+        }
+      ]
+    },
+    {
+      "name": "STL files",
+      "path": "D:\\Turbo Forge Dev\\STL files",
+      "relativePath": "STL files",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "stl-files",
+      "path": "D:\\Turbo Forge Dev\\stl-files",
+      "relativePath": "stl-files",
+      "type": "directory",
+      "children": []
+    },
+    {
+      "name": "systems",
+      "path": "D:\\Turbo Forge Dev\\systems",
+      "relativePath": "systems",
+      "type": "directory",
+      "children": [
+        {
+          "name": "general-design",
+          "path": "D:\\Turbo Forge Dev\\systems\\general-design",
+          "relativePath": "systems\\general-design",
+          "type": "directory",
+          "children": [
+            {
+              "name": "approvals",
+              "path": "D:\\Turbo Forge Dev\\systems\\general-design\\approvals",
+              "relativePath": "systems\\general-design\\approvals",
+              "type": "directory",
+              "children": []
+            },
+            {
+              "name": "bom",
+              "path": "D:\\Turbo Forge Dev\\systems\\general-design\\bom",
+              "relativePath": "systems\\general-design\\bom",
+              "type": "directory",
+              "children": []
+            },
+            {
+              "name": "cad-recipes",
+              "path": "D:\\Turbo Forge Dev\\systems\\general-design\\cad-recipes",
+              "relativePath": "systems\\general-design\\cad-recipes",
+              "type": "directory",
+              "children": [
+                {
+                  "name": "general-design.recipe.history",
+                  "path": "D:\\Turbo Forge Dev\\systems\\general-design\\cad-recipes\\general-design.recipe.history",
+                  "relativePath": "systems\\general-design\\cad-recipes\\general-design.recipe.history",
+                  "type": "directory",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "calculation-reports",
+              "path": "D:\\Turbo Forge Dev\\systems\\general-design\\calculation-reports",
+              "relativePath": "systems\\general-design\\calculation-reports",
+              "type": "directory",
+              "children": []
+            },
+            {
+              "name": "specifications",
+              "path": "D:\\Turbo Forge Dev\\systems\\general-design\\specifications",
+              "relativePath": "systems\\general-design\\specifications",
+              "type": "directory",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vendor-data",
+      "path": "D:\\Turbo Forge Dev\\vendor-data",
+      "relativePath": "vendor-data",
+      "type": "directory",
+      "children": []
+    }
+  ],
+  "updatedAt": "2026-06-12T00:34:23.696Z"
+}

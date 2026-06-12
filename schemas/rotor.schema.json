@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heero.local/schemas/rotor.schema.json",
+  "title": "HEERO TurboForge Rotor Build Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_name", "machine_type", "units", "solidworks", "rotor"],
+  "properties": {
+    "project_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "machine_type": {
+      "const": "axial_compressor"
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length", "angle"],
+      "properties": {
+        "length": {
+          "const": "mm"
+        },
+        "angle": {
+          "const": "deg"
+        }
+      }
+    },
+    "solidworks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visible", "save_native", "export_parasolid", "output_directory"],
+      "properties": {
+        "visible": {
+          "type": "boolean"
+        },
+        "save_native": {
+          "type": "boolean"
+        },
+        "export_parasolid": {
+          "type": "boolean"
+        },
+        "output_directory": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "rotor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage_index",
+        "blade_count",
+        "hub_radius_mm",
+        "tip_radius_mm",
+        "disk_thickness_mm",
+        "shaft_bore_radius_mm",
+        "blade"
+      ],
+      "properties": {
+        "stage_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "blade_count": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "hub_radius_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tip_radius_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "disk_thickness_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "shaft_bore_radius_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "blade": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "root_chord_mm",
+            "tip_chord_mm",
+            "root_thickness_mm",
+            "tip_thickness_mm",
+            "root_stagger_deg",
+            "tip_stagger_deg",
+            "sweep_mm",
+            "lean_deg",
+            "root_fillet_mm",
+            "tip_clearance_mm"
+          ],
+          "properties": {
+            "root_chord_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "tip_chord_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "root_thickness_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "tip_thickness_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "root_stagger_deg": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "tip_stagger_deg": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "sweep_mm": {
+              "type": "number"
+            },
+            "lean_deg": {
+              "type": "number",
+              "minimum": -45,
+              "maximum": 45
+            },
+            "root_fillet_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tip_clearance_mm": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heero.local/schemas/cfd.schema.json",
+  "title": "HEERO TurboForge CFD Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fluid", "boundaries", "mesh", "solver"],
+  "properties": {
+    "fluid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "densityKgM3", "dynamicViscosityPaS"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "densityKgM3": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dynamicViscosityPaS": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "boundaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inletTotalPressurePa", "outletStaticPressurePa", "rotationalSpeedRpm"],
+      "properties": {
+        "inletTotalPressurePa": {
+          "type": "number"
+        },
+        "outletStaticPressurePa": {
+          "type": "number"
+        },
+        "rotationalSpeedRpm": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetCellSizeMm", "boundaryLayerCount"],
+      "properties": {
+        "targetCellSizeMm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "boundaryLayerCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["turbulenceModel", "steadyState"],
+      "properties": {
+        "turbulenceModel": {
+          "enum": ["laminar", "kOmegaSST"]
+        },
+        "steadyState": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,211 @@
+using System.Diagnostics;
+using System.Text.Json;
+using HEERO.SolidWorksDriver;
+using HEERO.SolidWorksDriver.Models;
+
+var jsonOptions = new JsonSerializerOptions
+{
+    PropertyNameCaseInsensitive = true,
+    WriteIndented = true
+};
+
+if (args.Length > 0 && args[0] == "--probe")
+{
+    try
+    {
+        var connector = SolidWorksConnector.Connect(visible: true);
+        var revision = connector.GetRevisionNumber();
+        connector.CreatePart();
+        Console.WriteLine($"SolidWorks connection OK. Revision: {revision}. New part document created.");
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine(ex);
+        Environment.ExitCode = 1;
+    }
+
+    return;
+}
+
+var requestPath = args.Length > 0
+    ? Path.GetFullPath(args[0])
+    : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "examples", "single_rotor_example.json"));
+
+var resultPath = Path.Combine(Path.GetDirectoryName(requestPath) ?? Directory.GetCurrentDirectory(), "build_result.json");
+var result = new BuildResult();
+var totalStopwatch = Stopwatch.StartNew();
+var phaseTimings = new List<CadBuildPhaseTiming>();
+BuildRequest? request = null;
+
+try
+{
+    if (!File.Exists(requestPath))
+    {
+        throw new FileNotFoundException("Build request file was not found.", requestPath);
+    }
+
+    var requestJson = await MeasurePhaseAsync("Read build request", () => File.ReadAllTextAsync(requestPath), phaseTimings);
+    request = MeasurePhase(
+        "Parse build request",
+        () => JsonSerializer.Deserialize<BuildRequest>(requestJson, jsonOptions)
+            ?? throw new InvalidOperationException("Build request JSON could not be parsed."),
+        phaseTimings);
+
+    DerivedRotorParameters? derived = null;
+    List<string> validationErrors = new();
+    List<string> validationWarnings = new();
+    var isValid = MeasurePhase(
+        "Validate request",
+        () => RequestValidator.TryValidate(request, out derived, out validationErrors, out validationWarnings),
+        phaseTimings);
+    if (!isValid)
+    {
+        result.Success = false;
+        result.Errors.AddRange(validationErrors);
+        result.Warnings.AddRange(validationWarnings);
+        TryWriteCadLearningNote(request, result, phaseTimings, totalStopwatch.Elapsed, resultPath);
+        await WriteResultAsync(resultPath, result, jsonOptions);
+        Console.Error.WriteLine("Build request validation failed.");
+        Environment.ExitCode = 2;
+        return;
+    }
+
+    result.Warnings.AddRange(validationWarnings);
+
+    var connector = MeasurePhase(
+        "Connect to SolidWorks",
+        () => SolidWorksConnector.Connect(request.SolidWorks.Visible),
+        phaseTimings);
+    var exporter = new ParasolidExporter();
+    var outputPaths = MeasurePhase("Resolve output paths", () => exporter.GetOutputPaths(request), phaseTimings);
+
+    var rotorPart = MeasurePhase("Create rotor part document", connector.CreatePart, phaseTimings);
+    var rotorBuilder = new RotorBuilder();
+    MeasurePhase("Build rotor part", () => rotorBuilder.BuildRotorPart(rotorPart, request, result.Warnings), phaseTimings);
+    MeasurePhase("Save rotor part", () => exporter.SaveModel(rotorPart, outputPaths.RotorPart, result.Warnings, "rotor part"), phaseTimings);
+
+    var bladePart = MeasurePhase("Create blade part document", connector.CreatePart, phaseTimings);
+    var bladeBuilder = new BladeBuilder();
+    MeasurePhase("Build blade part", () => bladeBuilder.BuildBladePart(bladePart, request, result.Warnings), phaseTimings);
+    MeasurePhase("Save blade part", () => exporter.SaveModel(bladePart, outputPaths.BladePart, result.Warnings, "blade part"), phaseTimings);
+
+    MeasurePhase("Close part documents", connector.CloseAllDocuments, phaseTimings);
+    var assembly = MeasurePhase("Create assembly document", connector.CreateAssembly, phaseTimings);
+    var assemblyBuilder = new AssemblyBuilder(connector);
+    MeasurePhase(
+        "Build rotor assembly",
+        () => assemblyBuilder.Build(assembly, request, outputPaths.RotorPart, outputPaths.BladePart, result.Warnings),
+        phaseTimings);
+    MeasurePhase("Save rotor assembly", () => exporter.SaveModel(assembly, outputPaths.Assembly, result.Warnings, "rotor assembly"), phaseTimings);
+
+    if (request.SolidWorks.ExportParasolid)
+    {
+        MeasurePhase("Export Parasolid", () => exporter.ExportParasolidModel(assembly, outputPaths.Parasolid, result.Warnings), phaseTimings);
+    }
+    var stlPath = MeasurePhase("Export STL", () => exporter.TryExportStlModel(assembly, outputPaths.Stl, result.Warnings), phaseTimings);
+
+    var justificationWriter = new DesignJustificationWriter();
+    var designJustificationPath = MeasurePhase(
+        "Write design justification",
+        () => justificationWriter.Write(
+            request,
+            derived ?? RequestValidator.CalculateDerivedParameters(request)),
+        phaseTimings);
+
+    result.Success = true;
+    result.NativePart = outputPaths.Assembly;
+    result.RotorPart = outputPaths.RotorPart;
+    result.BladePart = outputPaths.BladePart;
+    result.Assembly = outputPaths.Assembly;
+    result.Parasolid = request.SolidWorks.ExportParasolid ? outputPaths.Parasolid : null;
+    result.Stl = stlPath;
+    result.DesignJustification = designJustificationPath;
+    TryWriteCadLearningNote(request, result, phaseTimings, totalStopwatch.Elapsed, resultPath);
+
+    await WriteResultAsync(resultPath, result, jsonOptions);
+    Console.WriteLine($"Build complete. Result written to {resultPath}");
+}
+catch (Exception ex)
+{
+    result.Success = false;
+    result.Errors.Add(ex.Message);
+    TryWriteCadLearningNote(request, result, phaseTimings, totalStopwatch.Elapsed, resultPath);
+    await WriteResultAsync(resultPath, result, jsonOptions);
+    Console.Error.WriteLine(ex);
+    Environment.ExitCode = 1;
+}
+
+static T MeasurePhase<T>(string name, Func<T> action, List<CadBuildPhaseTiming> phaseTimings)
+{
+    var stopwatch = Stopwatch.StartNew();
+    try
+    {
+        return action();
+    }
+    finally
+    {
+        stopwatch.Stop();
+        phaseTimings.Add(new CadBuildPhaseTiming(name, stopwatch.Elapsed));
+    }
+}
+
+static void MeasurePhase(string name, Action action, List<CadBuildPhaseTiming> phaseTimings)
+{
+    MeasurePhase(
+        name,
+        () =>
+        {
+            action();
+            return true;
+        },
+        phaseTimings);
+}
+
+static async Task<T> MeasurePhaseAsync<T>(string name, Func<Task<T>> action, List<CadBuildPhaseTiming> phaseTimings)
+{
+    var stopwatch = Stopwatch.StartNew();
+    try
+    {
+        return await action();
+    }
+    finally
+    {
+        stopwatch.Stop();
+        phaseTimings.Add(new CadBuildPhaseTiming(name, stopwatch.Elapsed));
+    }
+}
+
+static void TryWriteCadLearningNote(
+    BuildRequest? request,
+    BuildResult result,
+    IReadOnlyList<CadBuildPhaseTiming> phaseTimings,
+    TimeSpan totalElapsed,
+    string resultPath)
+{
+    if (request is null)
+    {
+        result.Warnings.Add("CAD learning note was not written because the build request could not be loaded.");
+        return;
+    }
+
+    try
+    {
+        var writer = new CadLearningNoteWriter();
+        result.CadLearningNotes = writer.Write(request, result, phaseTimings, totalElapsed, resultPath);
+    }
+    catch (Exception noteException)
+    {
+        result.Warnings.Add($"CAD learning note could not be written: {noteException.Message}");
+    }
+}
+
+static Task WriteResultAsync(string path, BuildResult result, JsonSerializerOptions options)
+{
+    var directory = Path.GetDirectoryName(path);
+    if (!string.IsNullOrWhiteSpace(directory))
+    {
+        Directory.CreateDirectory(directory);
+    }
+
+    return File.WriteAllTextAsync(path, JsonSerializer.Serialize(result, options));
+}

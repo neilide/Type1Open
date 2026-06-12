@@ -1,0 +1,16 @@
+---
+description: TurboForge repository authority and engineering validation rules
+alwaysApply: true
+---
+
+# TurboForge Agent Rules
+
+- Preserve the existing TurboForge repository structure. Do not rename or move major folders without explicit human approval.
+- Reuse existing schemas, TypeScript contracts, C# models, validation modules, artifact conventions, and project folders.
+- Do not create duplicate requirement, specification, calculation, gate, artifact, CAD, or audit systems.
+- Treat `SPEC.md` as the product specification and `PROJECT_LOG.md` as newest-first project memory.
+- Read `docs/TURBOFORGE_EXISTING_STRUCTURE_MAP.md` before architecture-level changes.
+- Use TurboForge CLI or MCP tools for engineering actions when available.
+- Do not bypass design gates or claim validation, calculation, simulation, or CAD success without tool-produced evidence.
+- Record dimensions, assumptions, generated artifacts, manual overrides, and errors in auditable project files.
+- Keep the Electron UI/chat/app shell in `apps/electron-ui` preserved as dormant or experimental frontend work during the interface pivot.

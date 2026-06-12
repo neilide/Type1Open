@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heero.local/schemas/analysis.schema.json",
+  "title": "HEERO TurboForge Analysis Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "pluginId", "domain", "projectName", "geometry", "hardware", "config", "createdAt"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pluginId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "enum": ["fea", "cfd", "neutron"]
+    },
+    "projectName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["projectName", "units", "generatedAt"],
+      "properties": {
+        "projectName": {
+          "type": "string"
+        },
+        "units": {
+          "type": "object",
+          "required": ["length", "angle"],
+          "properties": {
+            "length": {
+              "const": "mm"
+            },
+            "angle": {
+              "const": "deg"
+            }
+          }
+        },
+        "nativePart": {
+          "type": "string"
+        },
+        "parasolid": {
+          "type": "string"
+        },
+        "sourceBuildResultPath": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "cpuThreads", "mpiRanks"],
+      "properties": {
+        "mode": {
+          "enum": ["cpu_serial", "cpu_threaded", "mpi", "gpu_cuda", "gpu_hip_opencl", "remote"]
+        },
+        "cpuThreads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mpiRanks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gpuDevice": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memoryLimitGb": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "remoteHost": {
+          "type": "string"
+        }
+      }
+    },
+    "solverExecutable": {
+      "type": "string"
+    },
+    "config": {
+      "type": "object"
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  }
+}

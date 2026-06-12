@@ -1,0 +1,12 @@
+node_modules/
+dist/
+bin/
+obj/
+.vs/
+.vscode/
+output/
+project/current/build_result.json
+project/current/build_request.json
+*.user
+*.suo
+.env
