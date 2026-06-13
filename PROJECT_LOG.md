@@ -2,6 +2,21 @@
 
 Newest entries stay at the top. The Forge agent and TurboForge agent use this log as running memory for recent work, validation state, known limitations, and likely next steps.
 
+## 2026-06-13 - Compressor Stages 02-32 Designed
+
+### Summary
+Designed the remaining `31` rotor-row CAD request files for the selected `32` stage Option B compressor baseline.
+
+### Implementation Notes
+- Added `TF-CADREC-000002` as a stage-specific integrated-blisk CAD request set under `project/current/cad-recipes/compressor/stages-02-32/`.
+- Generated `31` request files, one for each stage `02-32`, using the accepted Stage 01 wide-tip integrated-blisk construction method.
+- Added `project/current/calculations/compressor/brayton-compressor-option-b-stages-02-32-cad-design.md` to document the stage table and design rules.
+- Tapered hub radius from `350.6 mm` to `370.1 mm`, blade span from `61.9 mm` to `42.4 mm`, and root stagger from `53.4 deg` to `55.1 deg` using the revised Option B annulus and velocity-triangle basis.
+- Kept `64` rotor blades, `412.5 mm` tip radius, and `50.0 / 50.0 mm` root/tip chord so the blade-tip line-of-sight closure from Stage 01 is preserved.
+
+### Finding
+Stages `02-32` are designed as request files, not SolidWorks-built artifacts. Full-stack CAD still needs batched SolidWorks row builds, stator rows, axial placement, casing/interstage geometry, interference checks, and solver-backed airfoil sections.
+
 ## 2026-06-13 - Compressor Blisk 1:10 Printer Prep Isolated
 
 ### Summary

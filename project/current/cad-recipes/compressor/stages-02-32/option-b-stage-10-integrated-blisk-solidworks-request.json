@@ -1,0 +1,43 @@
+{
+  "project_name": "TurboForge_Option_B_Compressor_Stage_10_WideTipIntegratedBlisk",
+  "machine_type": "axial_compressor",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "solidworks": {
+    "visible": true,
+    "save_native": true,
+    "export_parasolid": true,
+    "output_directory": "C:/Software Dev/AutoWorks/project/current/CAD files"
+  },
+  "cad_construction": {
+    "mode": "integrated_blisk"
+  },
+  "rotor": {
+    "stage_index": 10,
+    "blade_count": 64,
+    "hub_radius_mm": 356.021,
+    "tip_radius_mm": 412.5,
+    "disk_thickness_mm": 45.0,
+    "shaft_bore_radius_mm": 125.0,
+    "blade": {
+      "root_chord_mm": 50.0,
+      "tip_chord_mm": 50.0,
+      "root_thickness_mm": 6.0,
+      "tip_thickness_mm": 3.5,
+      "root_stagger_deg": 53.859,
+      "tip_stagger_deg": 58.232,
+      "sweep_mm": 3.0,
+      "lean_deg": 0.0,
+      "root_fillet_mm": 0.0,
+      "tip_clearance_mm": 2.5
+    }
+  },
+  "blade_attachment": {
+    "dovetail_depth_mm": 0.0,
+    "dovetail_neck_width_mm": 0.0,
+    "dovetail_base_width_mm": 0.0,
+    "socket_clearance_mm": 0.0
+  }
+}

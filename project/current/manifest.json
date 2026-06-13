@@ -2,7 +2,7 @@
   "schemaVersion": "0.1",
   "projectName": "Civilization Engine",
   "generatedAt": "2026-06-12T23:06:34.964Z",
-  "updatedAt": "2026-06-13T19:38:00.000Z",
+  "updatedAt": "2026-06-13T23:12:00.000Z",
   "entries": [
     {
       "serial": "TF-PROJ-000001",
@@ -630,6 +630,19 @@
       "generatedAt": "2026-06-13T19:18:00.000Z",
       "status": "ready-for-review",
       "description": "Public-domain conceptual SolidWorks bridge recipe for the Option B revised aero compressor representative rotor row."
+    },
+    {
+      "serial": "TF-CADREC-000002",
+      "type": "cad_recipe_set",
+      "path": "cad-recipes/compressor/stages-02-32/README.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-CADREC-000001",
+        "TF-CALC-000025"
+      ],
+      "generatedAt": "2026-06-13T23:12:00.000Z",
+      "status": "ready-for-review",
+      "description": "Stage-specific integrated-blisk CAD request set for Option B compressor stages 02-32."
     },
     {
       "serial": "TF-CADREC-HIST-000001",

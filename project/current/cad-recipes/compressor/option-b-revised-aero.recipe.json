@@ -149,6 +149,12 @@
       "type": "record_driver_learning_notes",
       "status": "completed",
       "description": "Capture build_result.json and CAD_learning_notes.md after the SolidWorks driver run."
+    },
+    {
+      "id": "op-004",
+      "type": "design_remaining_rotor_rows",
+      "status": "recipe-files-generated-not-built",
+      "description": "Generate stage-specific integrated-blisk request files for stages 02-32 using the accepted Stage 01 construction method and the Option B revised aero annulus."
     }
   ],
   "cadReadiness": {
@@ -161,6 +167,22 @@
       "casing clearance stack-up",
       "material and inspection definition",
       "CAD recipe approval gate"
+    ]
+  },
+  "remainingStageDesign": {
+    "status": "designed-not-built",
+    "stageRange": "02-32",
+    "requestDirectory": "cad-recipes/compressor/stages-02-32",
+    "designReportPath": "calculations/compressor/brayton-compressor-option-b-stages-02-32-cad-design.md",
+    "stageCount": 31,
+    "construction": "single-row integrated_blisk requests using the accepted Stage 01 copied-body blisk construction, adjusted hub radius, and adjusted root stagger per stage",
+    "notIncluded": [
+      "SolidWorks builds for stages 02-32",
+      "stator rows",
+      "full axial stack assembly",
+      "casing and interstage gaps in CAD",
+      "interference detection",
+      "solver-backed airfoil sections"
     ]
   }
 }
