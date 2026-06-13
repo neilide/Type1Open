@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "0.1",
+  "subsystemSerial": "TF-SUBSYS-000001",
+  "projectName": "Civilization Engine",
+  "subsystemId": "civilization-engine",
+  "name": "Civilization Engine 10 GWe Campus",
+  "maturity": "draft",
+  "createdAt": "2026-06-12T23:06:34.964Z",
+  "northStar": "10 x 1 GWe public-safe nuclear-industrial campus concept.",
+  "firstBabyStep": "Brayton Loop component path with reactor and fuel-cycle systems kept abstract.",
+  "compliancePosture": "Open-publication conceptual layer only; restricted nuclear, safeguards, and export-controlled details remain outside the repository."
+}

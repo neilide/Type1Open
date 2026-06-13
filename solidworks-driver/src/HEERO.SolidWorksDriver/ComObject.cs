@@ -81,6 +81,11 @@ public sealed class ComObject
         Invoke(propertyName, BindingFlags.SetProperty, new[] { value }, null);
     }
 
+    public void SetReference(string propertyName, object? value)
+    {
+        Invoke(propertyName, BindingFlags.PutRefDispProperty, new[] { value }, null);
+    }
+
     private object? Invoke(string memberName, BindingFlags flags, object?[] args, ParameterModifier[]? modifiers)
     {
         try

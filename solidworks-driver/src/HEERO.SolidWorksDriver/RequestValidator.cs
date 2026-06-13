@@ -50,6 +50,12 @@ public static class RequestValidator
             errors.Add("SolidWorks output_directory is required.");
         }
 
+        var isIntegratedBlisk = request.CadConstruction.Mode == "integrated_blisk";
+        if (request.CadConstruction.Mode is not "separate_blade_assembly" and not "integrated_blisk")
+        {
+            errors.Add("cad_construction.mode must be separate_blade_assembly or integrated_blisk.");
+        }
+
         if (request.Rotor.StageIndex < 1)
         {
             errors.Add("Stage index must be at least 1.");
@@ -70,10 +76,13 @@ public static class RequestValidator
         RequirePositive(errors, "Tip thickness", request.Rotor.Blade.TipThicknessMm);
         RequireNonNegative(errors, "Root fillet", request.Rotor.Blade.RootFilletMm);
         RequireNonNegative(errors, "Tip clearance", request.Rotor.Blade.TipClearanceMm);
-        RequirePositive(errors, "Dovetail depth", request.BladeAttachment.DovetailDepthMm);
-        RequirePositive(errors, "Dovetail neck width", request.BladeAttachment.DovetailNeckWidthMm);
-        RequirePositive(errors, "Dovetail base width", request.BladeAttachment.DovetailBaseWidthMm);
-        RequireNonNegative(errors, "Socket clearance", request.BladeAttachment.SocketClearanceMm);
+        if (!isIntegratedBlisk)
+        {
+            RequirePositive(errors, "Dovetail depth", request.BladeAttachment.DovetailDepthMm);
+            RequirePositive(errors, "Dovetail neck width", request.BladeAttachment.DovetailNeckWidthMm);
+            RequirePositive(errors, "Dovetail base width", request.BladeAttachment.DovetailBaseWidthMm);
+            RequireNonNegative(errors, "Socket clearance", request.BladeAttachment.SocketClearanceMm);
+        }
 
         if (request.Rotor.TipRadiusMm <= request.Rotor.HubRadiusMm)
         {
@@ -95,7 +104,7 @@ public static class RequestValidator
             errors.Add("Tip thickness must be less than tip chord.");
         }
 
-        if (request.BladeAttachment.DovetailBaseWidthMm <= request.BladeAttachment.DovetailNeckWidthMm)
+        if (!isIntegratedBlisk && request.BladeAttachment.DovetailBaseWidthMm <= request.BladeAttachment.DovetailNeckWidthMm)
         {
             errors.Add("Dovetail base width must be greater than dovetail neck width.");
         }
@@ -121,11 +130,18 @@ public static class RequestValidator
         }
 
         derived = CalculateDerivedParameters(request);
-        var hubSocketPitchMm = 2.0 * Math.PI * request.Rotor.HubRadiusMm / request.Rotor.BladeCount;
-        var socketOpeningMm = request.BladeAttachment.DovetailBaseWidthMm + request.BladeAttachment.SocketClearanceMm;
-        if (socketOpeningMm > hubSocketPitchMm * 0.85)
+        if (!isIntegratedBlisk)
         {
-            warnings.Add("Dovetail socket opening consumes most of the hub pitch; lands between sockets may be too thin to print cleanly.");
+            var hubSocketPitchMm = 2.0 * Math.PI * request.Rotor.HubRadiusMm / request.Rotor.BladeCount;
+            var socketOpeningMm = request.BladeAttachment.DovetailBaseWidthMm + request.BladeAttachment.SocketClearanceMm;
+            if (socketOpeningMm > hubSocketPitchMm * 0.85)
+            {
+                warnings.Add("Dovetail socket opening consumes most of the hub pitch; lands between sockets may be too thin to print cleanly.");
+            }
+        }
+        else
+        {
+            warnings.Add("Integrated blisk mode selected; dovetail socket fit checks are intentionally bypassed.");
         }
 
         if (derived.SolidityEstimate < 0.7)

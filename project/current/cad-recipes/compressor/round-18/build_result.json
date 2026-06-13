@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "cad_learning_notes": "C:\\Software Dev\\AutoWorks\\project\\current\\specifications\\CAD_learning_notes.md",
+  "warnings": [
+    "Integrated blisk mode selected; dovetail socket fit checks are intentionally bypassed.",
+    "Solidity estimate is 1.24. Looks reasonable for first-pass geometry.",
+    "SolidWorks Extension.SaveAs failed for Parasolid export; retrying with SaveAs3: Type mismatch. (0x80020005 (DISP_E_TYPEMISMATCH))"
+  ],
+  "errors": [
+    "SolidWorks COM member \u0027OpenDoc6\u0027 returned null."
+  ]
+}

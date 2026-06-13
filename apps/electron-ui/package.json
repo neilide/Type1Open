@@ -4,20 +4,27 @@
   "private": true,
   "type": "module",
   "main": "dist-electron/src/electron/main.js",
+  "bin": {
+    "turboforge": "./dist-electron/src/electron/turboforge/cli.js"
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && vite build",
     "electron": "npm run build && electron .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "turboforge": "node dist-electron/src/electron/turboforge/cli.js",
+    "turboforge:mcp": "node dist-electron/src/electron/turboforge/mcpServer.js"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
     "@vitejs/plugin-react": "latest",
     "electron": "latest",
     "lucide-react": "^1.17.0",
     "react": "latest",
     "react-dom": "latest",
     "typescript": "latest",
-    "vite": "latest"
+    "vite": "latest",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@types/node": "latest",

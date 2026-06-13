@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "native_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_RebuiltBodyCaptureBlisk_V13\\COMP_STAGE_01_INTEGRATED_BLISK.SLDPRT",
+  "rotor_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_RebuiltBodyCaptureBlisk_V13\\COMP_STAGE_01_INTEGRATED_BLISK.SLDPRT",
+  "parasolid": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_RebuiltBodyCaptureBlisk_V13\\COMP_STAGE_01_INTEGRATED_BLISK.x_t",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\STL files\\TurboForge_Option_B_Compressor_Stage_01_RebuiltBodyCaptureBlisk_V13\\COMP_STAGE_01_INTEGRATED_BLISK.stl",
+  "design_justification": "C:\\Software Dev\\AutoWorks\\project\\current\\calculation reports\\TurboForge_Option_B_Compressor_Stage_01_RebuiltBodyCaptureBlisk_V13_COMP_STAGE_01_ROTOR_DESIGN_JUSTIFICATION.md",
+  "cad_validation_report": "C:\\Software Dev\\AutoWorks\\project\\current\\calculation reports\\TurboForge_Option_B_Compressor_Stage_01_RebuiltBodyCaptureBlisk_V13_COMP_STAGE_01_CAD_PLACEMENT_VALIDATION_REPORT.md",
+  "cad_learning_notes": "C:\\Software Dev\\AutoWorks\\project\\current\\specifications\\CAD_learning_notes.md",
+  "warnings": [
+    "Integrated blisk mode selected; dovetail socket fit checks are intentionally bypassed.",
+    "Solidity estimate is 1.24. Looks reasonable for first-pass geometry.",
+    "Circular body pattern definition diagnostics (variant object array): pattern body count=0, axis type=-1.",
+    "Circular body pattern via feature-data API failed using variant object array: SolidWorks COM member \u0027CreateFeature\u0027 returned null.",
+    "Circular body pattern definition diagnostics (dispatch-wrapper array): pattern body count=0, axis type=-1.",
+    "Circular body pattern via feature-data API failed using dispatch-wrapper array: SolidWorks COM member \u0027CreateFeature\u0027 returned null.",
+    "Blade circular pattern failed while creating circular pattern feature; the seed blade was left in the model: No SolidWorks circular pattern API variant succeeded. FeatureCircularPattern4: SolidWorks returned null.; FeatureCircularPattern3: SolidWorks returned null.; FeatureCircularPattern2: SolidWorks returned null.; FeatureCircularPattern: SolidWorks returned null.; FeatureCircularPattern5: SolidWorks returned null.",
+    "SolidWorks Extension.SaveAs Parasolid export failed; retrying with SaveAs3: Type mismatch. (0x80020005 (DISP_E_TYPEMISMATCH))"
+  ],
+  "errors": []
+}

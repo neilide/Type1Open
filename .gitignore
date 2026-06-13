@@ -1,12 +1,82 @@
 node_modules/
 dist/
+dist-electron/
+apps/electron-ui/dist/
+apps/electron-ui/dist-electron/
 bin/
 obj/
 .vs/
 .vscode/
+
+# Python local caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets and local machine configuration
+.env
+.env.*
+!.env.example
+*.user
+*.suo
+*.pfx
+*.p12
+*.pem
+*.key
+*.lic
+.cursor/mcp.json
+
+# Controlled, regulated, proprietary, or customer project data
+controlled/
+regulated-data/
+restricted-data/
+safeguards-information/
+export-controlled/
+itar/
+ear/
+cui/
+customer-data/
+private-projects/
+vendor-confidential/
+
+# Local TurboForge run outputs and audit logs
 output/
 project/current/build_result.json
 project/current/build_request.json
-*.user
-*.suo
-.env
+project/current/workspace.json
+project/chats/
+project/current/logs/
+project/current/analysis_jobs/
+project/current/cad-files/
+project/current/stl-files/
+project/current/exports/
+project/current/**/neutron transport modeling/
+project/current/**/neutron-transport/
+project/current/**/neutron_transport/
+project/current/**/openmc/
+project/current/**/statepoint.*.h5
+project/current/**/summary.h5
+project/current/**/tallies.out
+project/current/**/particles*.h5
+output/**/neutron transport modeling/
+output/**/neutron-transport/
+output/**/neutron_transport/
+output/**/openmc/
+
+# Generated CAD, solver, and review artifacts that may contain sensitive design data
+*.SLDPRT
+*.SLDASM
+*.SLDDRW
+*.sldprt
+*.sldasm
+*.slddrw
+*.x_t
+*.x_b
+*.step
+*.stp
+*.stl
+*.vsdx
+*.swp
+*.easm
+*.eprt
+*.edrw

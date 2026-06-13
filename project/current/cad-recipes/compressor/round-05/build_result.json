@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "cad_learning_notes": "C:\\Software Dev\\AutoWorks\\project\\current\\specifications\\CAD_learning_notes.md",
+  "warnings": [
+    "Integrated blisk mode selected; dovetail socket fit checks are intentionally bypassed.",
+    "Solidity estimate is 1.24. Looks reasonable for first-pass geometry.",
+    "Captured whole guide sketch \u0027Blisk_Blade_036_Blade_Guide_Trailing_Pressure\u0027 because its spline segment name was not resolved."
+  ],
+  "errors": [
+    "The object invoked has disconnected from its clients. (0x80010108 (RPC_E_DISCONNECTED))"
+  ]
+}

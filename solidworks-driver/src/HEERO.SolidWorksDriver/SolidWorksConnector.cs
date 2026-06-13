@@ -43,12 +43,32 @@ public sealed class SolidWorksConnector
         Application.CallRaw("CloseAllDocuments", true);
     }
 
-    public void OpenPart(string path)
+    public ComObject OpenPart(string path)
     {
         const int swDocPart = 1;
         const int swOpenDocOptionsSilent = 1;
         object?[] args = { path, swDocPart, swOpenDocOptionsSilent, "", 0, 0 };
-        Application.CallRawWithRefs("OpenDoc6", args, 4, 5);
+        var opened = Application.CallRawWithRefs("OpenDoc6", args, 4, 5);
+        if (opened is not null)
+        {
+            return ComObject.Wrap(opened, "OpenDoc6");
+        }
+
+        object?[] importArgs = { path, "r", ComObject.NullDispatch, 0 };
+        var imported = Application.CallRawWithRefs("LoadFile4", importArgs, 3);
+        if (imported is not null)
+        {
+            return ComObject.Wrap(imported, "LoadFile4");
+        }
+
+        try
+        {
+            return Application.GetObject("ActiveDoc");
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException($"SolidWorks could not open or import part file '{path}'. OpenDoc6 errors={args[4]}, warnings={args[5]}; LoadFile4 errors={importArgs[3]}; active document lookup failed: {ex.Message}", ex);
+        }
     }
 
     public ComObject CreateTransform(double[] data)

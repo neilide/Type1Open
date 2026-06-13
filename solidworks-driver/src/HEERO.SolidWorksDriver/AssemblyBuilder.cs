@@ -16,12 +16,13 @@ public sealed class AssemblyBuilder
         TryEnsurePartLoaded(rotorPartPath, warnings, "rotor");
         TryEnsurePartLoaded(bladePartPath, warnings, "blade");
 
-        AddComponent(assembly, rotorPartPath, 0.0, warnings, "rotor");
+        var stageId = request.Rotor.StageIndex.ToString("00");
+        AddComponent(assembly, rotorPartPath, 0.0, warnings, $"COMP_STAGE_{stageId}_ROTOR");
 
         for (var index = 0; index < request.Rotor.BladeCount; index++)
         {
             var angle = 2.0 * Math.PI * index / request.Rotor.BladeCount;
-            AddComponent(assembly, bladePartPath, angle, warnings, $"blade {index + 1}");
+            AddComponent(assembly, bladePartPath, angle, warnings, $"COMP_STAGE_{stageId}_ROTOR_BLADE_{index + 1:000}");
         }
 
         try
@@ -49,11 +50,7 @@ public sealed class AssemblyBuilder
     private void AddComponent(ComObject assembly, string partPath, double rotationRadians, List<string> warnings, string label)
     {
         var component = InsertComponent(assembly, partPath, label);
-        if (Math.Abs(rotationRadians) < 1e-12)
-        {
-            return;
-        }
-
+        TryNameComponent(component, label, warnings);
         var transform = _connector.CreateTransform(BuildRotationZTransform(rotationRadians));
         try
         {
@@ -68,6 +65,27 @@ public sealed class AssemblyBuilder
             catch (Exception ex)
             {
                 warnings.Add($"Assembly could not rotate {label} component: {ex.Message}");
+            }
+        }
+    }
+
+    private static void TryNameComponent(ComObject component, string label, List<string> warnings)
+    {
+        try
+        {
+            component.Set("Name2", label);
+            return;
+        }
+        catch
+        {
+            try
+            {
+                component.Set("Name", label);
+                return;
+            }
+            catch (Exception ex)
+            {
+                warnings.Add($"Assembly could not assign deterministic component name '{label}': {ex.Message}");
             }
         }
     }

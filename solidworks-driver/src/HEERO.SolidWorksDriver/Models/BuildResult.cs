@@ -31,9 +31,21 @@ public sealed class BuildResult
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Stl { get; set; }
 
+    [JsonPropertyName("printer_part")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PrinterPart { get; set; }
+
+    [JsonPropertyName("printer_stl")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PrinterStl { get; set; }
+
     [JsonPropertyName("design_justification")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? DesignJustification { get; set; }
+
+    [JsonPropertyName("cad_validation_report")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? CadValidationReport { get; set; }
 
     [JsonPropertyName("cad_learning_notes")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

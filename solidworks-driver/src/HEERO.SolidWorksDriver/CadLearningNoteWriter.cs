@@ -79,17 +79,22 @@ public sealed class CadLearningNoteWriter
         builder.AppendLine();
         builder.AppendLine("### Output Paths");
         builder.AppendLine();
+        AppendOptionalPath(builder, "Native part", result.NativePart);
         AppendOptionalPath(builder, "Rotor part", result.RotorPart);
         AppendOptionalPath(builder, "Blade part", result.BladePart);
         AppendOptionalPath(builder, "Assembly", result.Assembly);
         AppendOptionalPath(builder, "Parasolid", result.Parasolid);
         AppendOptionalPath(builder, "STL", result.Stl);
+        AppendOptionalPath(builder, "1/10 printer part", result.PrinterPart);
+        AppendOptionalPath(builder, "1/10 printer STL", result.PrinterStl);
         AppendOptionalPath(builder, "Design justification", result.DesignJustification);
+        AppendOptionalPath(builder, "CAD validation report", result.CadValidationReport);
 
         builder.AppendLine();
         builder.AppendLine("### Request Snapshot");
         builder.AppendLine();
         builder.AppendLine($"- Machine type: {request.MachineType}");
+        builder.AppendLine($"- CAD construction mode: {request.CadConstruction.Mode}");
         builder.AppendLine($"- Blade count: {request.Rotor.BladeCount}");
         builder.AppendLine($"- Hub radius: {Fmt(request.Rotor.HubRadiusMm)} mm");
         builder.AppendLine($"- Tip radius: {Fmt(request.Rotor.TipRadiusMm)} mm");

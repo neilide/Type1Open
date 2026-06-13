@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "0.1",
+  "projectName": "Civilization Engine",
+  "generatedAt": "2026-06-12T23:06:34.964Z",
+  "updatedAt": "2026-06-13T19:38:00.000Z",
+  "entries": [
+    {
+      "serial": "TF-PROJ-000001",
+      "type": "project",
+      "path": "project.json",
+      "revision": "A",
+      "sourceSerials": [],
+      "generatedAt": "2026-06-12T23:06:34.964Z",
+      "status": "approved",
+      "description": "Civilization Engine project metadata."
+    },
+    {
+      "serial": "TF-SUBSYS-000001",
+      "type": "subsystem",
+      "path": "systems/civilization-engine/subsystem.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-PROJ-000001"
+      ],
+      "generatedAt": "2026-06-12T23:06:34.964Z",
+      "status": "ready-for-review",
+      "description": "Civilization Engine subsystem metadata and north-star scope."
+    },
+    {
+      "serial": "TF-SPEC-000001",
+      "type": "specification",
+      "path": "systems/civilization-engine/specifications/mega-level-spec.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-PROJ-000001"
+      ],
+      "generatedAt": "2026-06-12T23:06:34.964Z",
+      "status": "approved",
+      "description": "Civilization Engine mega-level north-star specification."
+    },
+    {
+      "serial": "TF-SPEC-000002",
+      "type": "specification",
+      "path": "systems/civilization-engine/specifications/brayton-loop-baby-steps.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000001"
+      ],
+      "generatedAt": "2026-06-12T23:06:34.964Z",
+      "status": "approved",
+      "description": "Brayton Loop baby-step roadmap."
+    },
+    {
+      "serial": "TF-SPEC-000003",
+      "type": "specification",
+      "path": "systems/civilization-engine/specifications/safety-boundaries.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000001"
+      ],
+      "generatedAt": "2026-06-12T23:06:34.964Z",
+      "status": "approved",
+      "description": "Safety and publication boundaries."
+    },
+    {
+      "serial": "TF-SPEC-000004",
+      "type": "specification",
+      "path": "systems/civilization-engine/specifications/legal-export-control-notes.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000003"
+      ],
+      "generatedAt": "2026-06-12T23:06:34.964Z",
+      "status": "approved",
+      "description": "Legal and export-control notes."
+    },
+    {
+      "serial": "TF-SPEC-000005",
+      "type": "specification",
+      "path": "systems/civilization-engine/specifications/g-gauge-print-model-plan.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000002",
+        "TF-SPEC-000003"
+      ],
+      "generatedAt": "2026-06-12T23:06:34.964Z",
+      "status": "approved",
+      "description": "1:10 FDM print-model plan."
+    },
+    {
+      "serial": "TF-SPEC-000006",
+      "type": "specification",
+      "path": "systems/civilization-engine/specifications/brayton-loop-spec.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000002",
+        "TF-SPEC-000003",
+        "TF-SPEC-000004"
+      ],
+      "generatedAt": "2026-06-12T23:18:00.000Z",
+      "status": "ready-for-review",
+      "description": "Closed helium Brayton power conversion system specification."
+    },
+    {
+      "serial": "TF-SPEC-000007",
+      "type": "specification",
+      "path": "systems/civilization-engine/specifications/electric-compressor-train-spec.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000006",
+        "TF-CALC-000001",
+        "TF-CALC-000002",
+        "TF-CALC-000003",
+        "TF-CALC-000004",
+        "TF-CALC-000005",
+        "TF-CALC-000006",
+        "TF-CALC-000007",
+        "TF-CALC-000008",
+        "TF-CALC-000009",
+        "TF-CALC-000010",
+        "TF-CALC-000012",
+        "TF-CALC-000013",
+        "TF-CALC-000019",
+        "TF-CALC-000022",
+        "TF-CALC-000024",
+        "TF-CALC-000025"
+      ],
+      "generatedAt": "2026-06-13T13:04:00.000Z",
+      "status": "ready-for-review",
+      "description": "ElectricCompressorTrain component specification selecting the Option B commercial-electric compressor baseline, revised 32-stage aero geometry, CAD-readiness gate, and rejected turbine-driven high-RPM compressor contingencies."
+    },
+    {
+      "serial": "TF-SPEC-000008",
+      "type": "specification",
+      "path": "systems/civilization-engine/specifications/helium-turbine-generator-train-spec.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000006",
+        "TF-CALC-000011",
+        "TF-CALC-000014",
+        "TF-CALC-000015",
+        "TF-CALC-000016",
+        "TF-CALC-000017",
+        "TF-CALC-000018",
+        "TF-CALC-000020",
+        "TF-CALC-000021",
+        "TF-CALC-000026",
+        "TF-CALC-000027",
+        "TF-CALC-000028",
+        "TF-CALC-000029",
+        "TF-CALC-000030"
+      ],
+      "generatedAt": "2026-06-13T17:03:00.000Z",
+      "status": "ready-for-review",
+      "description": "HeliumTurbineGeneratorTrain component specification for the preferred three-train direct-speed turbine package with active 12-stage geometry baseline and pre-CAD turbine map, blade-detail, rotor-dynamic, overspeed, casing, and clearance boundaries."
+    },
+    {
+      "serial": "TF-CALC-000001",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-first-pass.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000002",
+        "TF-SPEC-000003",
+        "TF-SPEC-000006"
+      ],
+      "generatedAt": "2026-06-13T12:23:00.000Z",
+      "status": "ready-for-review",
+      "description": "First-pass helium Brayton compressor thermodynamic and conceptual sizing check."
+    },
+    {
+      "serial": "TF-CALC-000002",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-trade-space.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-CALC-000001",
+        "TF-SPEC-000003",
+        "TF-SPEC-000004",
+        "TF-SPEC-000006",
+        "TF-CALC-000010",
+        "TF-CALC-000012",
+        "TF-CALC-000013",
+        "TF-CALC-000019",
+        "TF-CALC-000022",
+        "TF-CALC-000025"
+      ],
+      "generatedAt": "2026-06-13T12:45:00.000Z",
+      "status": "ready-for-review",
+      "description": "First-pass helium Brayton compressor full-scale trade-space pain chart with speed, diameter, electrical-drive feasibility, public motor feasibility, Option B physical geometry, mean-line blade-CAD readiness gate, and revised 32-stage aero geometry baseline."
+    },
+    {
+      "serial": "TF-CALC-000003",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-parametric-sweep-results.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-CALC-000001",
+        "TF-CALC-000002",
+        "TF-SPEC-000007"
+      ],
+      "generatedAt": "2026-06-13T13:04:00.000Z",
+      "status": "ready-for-review",
+      "description": "Generated Brayton compressor parametric sweep results with selected compact-baseline closeout values."
+    },
+    {
+      "serial": "TF-CALC-000004",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-rotor-dynamic-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000002",
+        "TF-CALC-000003"
+      ],
+      "generatedAt": "2026-06-13T13:04:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor additive-manufactured rotor material, effective mass, shaft, bearing, stored-energy, critical-speed target, thrust, and overspeed first-pass model."
+    },
+    {
+      "serial": "TF-CALC-000005",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-motor-generator-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000002",
+        "TF-CALC-000004",
+        "TF-CALC-000010",
+        "TF-CALC-000012"
+      ],
+      "generatedAt": "2026-06-13T13:04:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor motor-generator voltage, current, topology, cooling, heat rejection, trip behavior, electrical-drive feasibility, and public motor feasibility first-pass model."
+    },
+    {
+      "serial": "TF-CALC-000006",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-map-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000002",
+        "TF-CALC-000003"
+      ],
+      "generatedAt": "2026-06-13T13:04:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor normalized map, operating-line, surge, choke, and efficiency first-pass model."
+    },
+    {
+      "serial": "TF-CALC-000007",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-blade-geometry-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000002",
+        "TF-CALC-000003"
+      ],
+      "generatedAt": "2026-06-13T13:33:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor blade row, annulus, pitch, chord, solidity, and stage axial pitch first-pass geometry report."
+    },
+    {
+      "serial": "TF-CALC-000008",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-rotor-geometry-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000004",
+        "TF-CALC-000007"
+      ],
+      "generatedAt": "2026-06-13T13:33:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor rotor stack, stage module, shaft/drum, additive-manufacturing module grouping, and interface geometry first-pass report."
+    },
+    {
+      "serial": "TF-CALC-000009",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-casing-geometry-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000007",
+        "TF-CALC-000008"
+      ],
+      "generatedAt": "2026-06-13T13:33:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor casing bore, clearance, pressure-envelope scale check, casing length, plenum, access, and instrumentation geometry first-pass report."
+    },
+    {
+      "serial": "TF-CALC-000010",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-electric-drive-industry-feasibility.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000002",
+        "TF-CALC-000005"
+      ],
+      "generatedAt": "2026-06-13T16:12:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor electrical-drive industry feasibility screen for MW/MVA, motor voltage, output frequency, topology, trips, and compressor-speed implications."
+    },
+    {
+      "serial": "TF-CALC-000011",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-generator-train-count-trade-space.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000006",
+        "TF-SPEC-000003",
+        "TF-SPEC-000004",
+        "TF-CALC-000001",
+        "TF-CALC-000002",
+        "TF-SPEC-000007"
+      ],
+      "generatedAt": "2026-06-13T16:16:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine-generator train count trade-space evaluating reliability, failure behavior, physical turbomachinery challenges, whole-plant change limits, and plant integration complexity."
+    },
+    {
+      "serial": "TF-CALC-000012",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-motor-public-feasibility.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000005",
+        "TF-CALC-000010"
+      ],
+      "generatedAt": "2026-06-13T16:29:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor public motor feasibility screen for power/speed envelopes, train count, and motor-first compressor architecture implications."
+    },
+    {
+      "serial": "TF-CALC-000013",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-architecture-a-vs-b-recommendation.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000010",
+        "TF-CALC-000012"
+      ],
+      "generatedAt": "2026-06-13T16:45:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor architecture A-vs-B recommendation comparing many high-speed low-power trains against fewer lower-speed high-power trains and selecting the lower-speed Option B corridor."
+    },
+    {
+      "serial": "TF-CALC-000014",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-generator-mechanical-first-pass.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000006",
+        "TF-SPEC-000003",
+        "TF-SPEC-000004",
+        "TF-CALC-000001",
+        "TF-CALC-000011"
+      ],
+      "generatedAt": "2026-06-13T16:50:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine-generator mechanical first-pass stage count, annulus, direct-generator-speed architecture, rotor envelope, and casing envelope placeholders for the three-train architecture."
+    },
+    {
+      "serial": "TF-CALC-000015",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-exhaust-temperature-first-pass.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000006",
+        "TF-CALC-000001",
+        "TF-CALC-000011",
+        "TF-CALC-000014"
+      ],
+      "generatedAt": "2026-06-13T17:03:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine exhaust temperature first-pass calculation sharpening the heat-rejection and recuperator hot-side inlet basis for the current pressure architecture."
+    },
+    {
+      "serial": "TF-CALC-000016",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-blade-stator-geometry-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000008",
+        "TF-CALC-000014",
+        "TF-CALC-000015"
+      ],
+      "generatedAt": "2026-06-13T17:03:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine blade and stator row count, annulus, pitch, chord, solidity, and blade-height first-pass geometry placeholder."
+    },
+    {
+      "serial": "TF-CALC-000017",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-rotor-geometry-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000008",
+        "TF-CALC-000014",
+        "TF-CALC-000016"
+      ],
+      "generatedAt": "2026-06-13T17:03:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine rotor stack, torque, stored-energy, bearing, seal, and rotor-envelope first-pass geometry placeholder."
+    },
+    {
+      "serial": "TF-CALC-000018",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-casing-geometry-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000008",
+        "TF-CALC-000014",
+        "TF-CALC-000016",
+        "TF-CALC-000017"
+      ],
+      "generatedAt": "2026-06-13T17:03:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine casing bore, casing envelope, inlet and exhaust duct interface, access, instrumentation, and protection first-pass geometry placeholder."
+    },
+    {
+      "serial": "TF-CALC-000019",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-option-b-physical-geometry.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000007",
+        "TF-CALC-000008",
+        "TF-CALC-000009",
+        "TF-CALC-000013"
+      ],
+      "generatedAt": "2026-06-13T16:58:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor Option B physical geometry first pass selecting a 0.825 m, 20-stage, 6500 RPM compressor with blade counts, rotor envelope, casing envelope, and package size."
+    },
+    {
+      "serial": "TF-CALC-000020",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-velocity-triangle-airfoil-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000008",
+        "TF-CALC-000014",
+        "TF-CALC-000016"
+      ],
+      "generatedAt": "2026-06-13T17:10:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine velocity-triangle and airfoil-section placeholder identifying flow-coefficient, loading, high-turning, twist, and tip-clearance constraints for the direct-speed nine-stage turbine."
+    },
+    {
+      "serial": "TF-CALC-000021",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-stage-annulus-speed-variant-comparison.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000008",
+        "TF-CALC-000014",
+        "TF-CALC-000016",
+        "TF-CALC-000020"
+      ],
+      "generatedAt": "2026-06-13T17:15:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine comparison of nine-stage baseline, twelve-stage variants, tighter-annulus variants, and higher-speed drivetrain variants, recommending a twelve-stage direct-speed 0.85x-annulus corridor."
+    },
+    {
+      "serial": "TF-CALC-000022",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-option-b-meanline-velocity-triangles.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000006",
+        "TF-CALC-000007",
+        "TF-CALC-000019"
+      ],
+      "generatedAt": "2026-06-13T17:22:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor Option B mean-line and velocity-triangle screen closing first-pass blade-CAD prerequisites and identifying the 20-stage geometry as not ready for real 3D blade CAD."
+    },
+    {
+      "serial": "TF-CALC-000023",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-ejector-recuperator-screening.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000003",
+        "TF-SPEC-000004",
+        "TF-SPEC-000006",
+        "TF-SPEC-000007",
+        "TF-CALC-000001",
+        "TF-CALC-000002",
+        "TF-CALC-000015"
+      ],
+      "generatedAt": "2026-06-13T18:10:00.000Z",
+      "status": "rejected",
+      "description": "Rejected Brayton ejector-recuperator screening calculation showing hot motive helium compression and direct-mixing preheat should not replace the current cold compressor plus recuperator baseline."
+    },
+    {
+      "serial": "TF-CALC-000024",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-turbine-electric-drive-contingency.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000003",
+        "TF-SPEC-000004",
+        "TF-SPEC-000006",
+        "TF-SPEC-000007",
+        "TF-SPEC-000008",
+        "TF-CALC-000001",
+        "TF-CALC-000002",
+        "TF-CALC-000005",
+        "TF-CALC-000010",
+        "TF-CALC-000012",
+        "TF-CALC-000013",
+        "TF-CALC-000015",
+        "TF-CALC-000019",
+        "TF-CALC-000022"
+      ],
+      "generatedAt": "2026-06-13T18:14:00.000Z",
+      "status": "rejected",
+      "description": "Rejected Brayton compressor turbine-driven contingency screen comparing turbine-electric compressor power islands, direct turbine-compressor modules, and startup / decay-flow compressor placeholders."
+    },
+    {
+      "serial": "TF-CALC-000025",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-option-b-revised-aero-geometry.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000019",
+        "TF-CALC-000022"
+      ],
+      "generatedAt": "2026-06-13T19:12:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton compressor Option B revised aero geometry selecting a 32-stage, 110 m/s, tight-annulus compressor baseline for non-build conceptual 3D blade surface CAD."
+    },
+    {
+      "serial": "TF-CALC-000026",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-12-stage-geometry-baseline.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000008",
+        "TF-CALC-000014",
+        "TF-CALC-000016",
+        "TF-CALC-000020",
+        "TF-CALC-000021"
+      ],
+      "generatedAt": "2026-06-13T19:16:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine 12-stage direct-speed 0.85x-annulus geometry baseline rerun with updated blade/stator, velocity, rotor, casing, and active-stack placeholders."
+    },
+    {
+      "serial": "TF-CALC-000027",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-map-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000008",
+        "TF-CALC-000015",
+        "TF-CALC-000020",
+        "TF-CALC-000026"
+      ],
+      "generatedAt": "2026-06-13T19:38:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine normalized map and operating-line placeholder for the 12-stage direct-speed turbine baseline before conceptual internal CAD."
+    },
+    {
+      "serial": "TF-CALC-000028",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-blade-detail-pre-cad-boundary.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000008",
+        "TF-CALC-000020",
+        "TF-CALC-000026",
+        "TF-CALC-000027"
+      ],
+      "generatedAt": "2026-06-13T19:38:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine blade-detail pre-CAD boundary defining conceptual airfoil/twist, cooling, stress, vibration, and inspection reservations while blocking build-ready blade geometry."
+    },
+    {
+      "serial": "TF-CALC-000029",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-rotor-dynamics-overspeed-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000008",
+        "TF-CALC-000017",
+        "TF-CALC-000026",
+        "TF-CALC-000028"
+      ],
+      "generatedAt": "2026-06-13T19:38:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine rotor-dynamics, bearing-span, critical-speed, and overspeed-energy placeholder for conceptual internal CAD reservations."
+    },
+    {
+      "serial": "TF-CALC-000030",
+      "type": "calculation_report",
+      "path": "calculations/turbine/brayton-turbine-casing-clearance-thermal-growth-placeholder.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000008",
+        "TF-CALC-000018",
+        "TF-CALC-000026",
+        "TF-CALC-000028",
+        "TF-CALC-000029"
+      ],
+      "generatedAt": "2026-06-13T19:38:00.000Z",
+      "status": "ready-for-review",
+      "description": "Brayton turbine casing thermal-growth, tip-clearance, seal-volume, and inspection-access placeholder for conceptual internal CAD reservations."
+    },
+    {
+      "serial": "TF-CADREC-000001",
+      "type": "cad_recipe",
+      "path": "cad-recipes/compressor/option-b-revised-aero.recipe.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000019",
+        "TF-CALC-000022",
+        "TF-CALC-000025"
+      ],
+      "generatedAt": "2026-06-13T19:18:00.000Z",
+      "status": "ready-for-review",
+      "description": "Public-domain conceptual SolidWorks bridge recipe for the Option B revised aero compressor representative rotor row."
+    },
+    {
+      "serial": "TF-CADREC-HIST-000001",
+      "type": "cad_recipe_history",
+      "path": "cad-recipes/compressor/option-b-revised-aero.recipe.history/revision-a.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-CADREC-000001"
+      ],
+      "generatedAt": "2026-06-13T19:25:30.000Z",
+      "status": "ready-for-review",
+      "description": "Revision history and SolidWorks bridge interaction notes for the successful Option B representative rotor-row CAD run."
+    },
+    {
+      "serial": "TF-APPROVAL-000001",
+      "type": "approval",
+      "path": "systems/civilization-engine/approvals/project-intent-approved.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-PROJ-000001"
+      ],
+      "generatedAt": "2026-06-12T23:06:34.964Z",
+      "status": "ready-for-review",
+      "description": "Project intent approval gate."
+    },
+    {
+      "serial": "TF-APPROVAL-000004",
+      "type": "approval",
+      "path": "systems/civilization-engine/approvals/specification-approved.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000001",
+        "TF-SPEC-000002",
+        "TF-SPEC-000003",
+        "TF-SPEC-000004",
+        "TF-SPEC-000005",
+        "TF-SPEC-000006",
+        "TF-SPEC-000007",
+        "TF-SPEC-000008"
+      ],
+      "generatedAt": "2026-06-12T23:06:34.964Z",
+      "status": "ready-for-review",
+      "description": "Specification approval gate."
+    }
+  ]
+}

@@ -4,6 +4,43 @@ TurboForge is a desktop engineering assistant for designing, validating, and org
 
 This document is the authoritative living specification for the project. When TurboForge changes, this document must change with it.
 
+## Table Of Contents
+
+- [Spec Authority](#spec-authority)
+- [Project Log](#project-log)
+- [Product Vision](#product-vision)
+- [Current Implementation Baseline](#current-implementation-baseline)
+- [Professional Engineering Rules](#professional-engineering-rules)
+  - [Maintainability](#maintainability)
+  - [Debugging And Logging](#debugging-and-logging)
+  - [Regulated Information And Atomic Energy Act Commit Boundaries](#regulated-information-and-atomic-energy-act-commit-boundaries)
+  - [Errors And Failure Modes](#errors-and-failure-modes)
+  - [Feature Completion Loop](#feature-completion-loop)
+  - [Testing And Validation](#testing-and-validation)
+  - [Data Contracts](#data-contracts)
+  - [AI Operating Model And Boundaries](#ai-operating-model-and-boundaries)
+  - [No Oatmeal Generators](#no-oatmeal-generators)
+  - [UI Standards](#ui-standards)
+- [Target Workflow](#target-workflow)
+- [Architecture Direction](#architecture-direction)
+  - [Interface Pivot](#interface-pivot)
+- [AI Design Module Library](#ai-design-module-library)
+- [CAD Recipe Provenance And Part History](#cad-recipe-provenance-and-part-history)
+- [CAD And Modeling Strategy](#cad-and-modeling-strategy)
+  - [CAD And Diagram Application Integration](#cad-and-diagram-application-integration)
+  - [Visio Professional 2D Diagram Strategy](#visio-professional-2d-diagram-strategy)
+- [OEM Part Sourcing Engine](#oem-part-sourcing-engine)
+- [Analysis Strategy](#analysis-strategy)
+- [Design Modes](#design-modes)
+- [Module Roadmap](#module-roadmap)
+- [Project Artifact Folder Layout](#project-artifact-folder-layout)
+- [Bill Of Materials Standards](#bill-of-materials-standards)
+- [User Approval Gates](#user-approval-gates)
+- [Output Standards](#output-standards)
+- [Definition Of Done](#definition-of-done)
+- [First Implementation Milestone](#first-implementation-milestone)
+- [Immediate Next Priorities](#immediate-next-priorities)
+
 ## Spec Authority
 
 - `SPEC.md` in the repository root is the source of truth for product intent, engineering rules, architecture direction, and module roadmap.
@@ -82,6 +119,20 @@ These rules apply to every future change unless the user explicitly overrides th
 - Logs must not leak secrets, API keys, proprietary customer data, or unnecessary file contents.
 - Long-running processes should expose phase progress where practical so failures do not appear frozen.
 - Errors should include enough context to diagnose the failed operation without requiring the user to reproduce blindly.
+
+### Regulated Information And Atomic Energy Act Commit Boundaries
+
+TurboForge may eventually handle projects, analyses, or vendor materials that intersect nuclear, radiological, export-controlled, security-sensitive, or otherwise regulated engineering domains. The repository must not be used as a storage location for controlled information. This product spec is an engineering control, not legal advice; when in doubt, stop and require qualified compliance review before committing or sharing files.
+
+Do not commit any of the following to the repository:
+
+- Information classified under U.S. law, Restricted Data, Formerly Restricted Data, National Security Information, Safeguards Information, or any material marked or reasonably suspected to be controlled under the Atomic Energy Act or related DOE/NRC rules.
+- Nuclear weapon design information, weaponization details, special nuclear material production details, enrichment process details, reprocessing details, or other sensitive nuclear fuel-cycle technical data.
+- Facility security information, physical protection plans, vulnerability analyses, access-control details, guard-force procedures, alarm layouts, camera layouts, cyber-security defensive details for regulated facilities, or emergency-response information not approved for public release.
+- Export-controlled technical data, controlled unclassified information, ITAR/EAR-controlled files, proprietary customer data, vendor-confidential data, personally identifiable information, credentials, API keys, license files, or private certificates.
+- Solver inputs, CAD files, diagrams, calculations, logs, screenshots, prompts, chat transcripts, vendor packets, or audit records containing any of the above.
+
+Allowed repository content must be sanitized and non-sensitive: public documentation, generic schemas, mock examples, scaffold tests, toy geometries, synthetic data, public-domain references, and placeholders that cannot be used to infer controlled design details. If a workflow needs controlled project data, store it outside the repo in an approved location, keep only redacted references in project artifacts, and document that the real data is externally controlled.
 
 ### Errors And Failure Modes
 
@@ -1081,6 +1132,8 @@ Generated project artifacts should be organized, inspectable, and traceable. Exp
 - Assembly reports.
 
 Every generated artifact should have a clear purpose, a predictable location, and traceable links to the upstream documents that produced it.
+
+Markdown specification files should include a global clickable table of contents near the top of the file. The table of contents should link to the major headings in the document, and it must be updated when sections are added, renamed, or removed.
 
 ## Definition Of Done
 

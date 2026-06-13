@@ -1,0 +1,11 @@
+{
+  "approvalSerial": "TF-APPROVAL-000001",
+  "gate": "project-intent-approved",
+  "status": "ready-for-review",
+  "approvedBy": "user",
+  "approvedAt": null,
+  "artifactSerials": [
+    "TF-PROJ-000001"
+  ],
+  "notes": "Review and approve the public-safe Civilization Engine project intent before expanding into scenarios or CAD."
+}

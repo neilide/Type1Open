@@ -16,6 +16,9 @@ public sealed class BuildRequest
     [JsonPropertyName("solidworks")]
     public SolidWorksSettings SolidWorks { get; set; } = new();
 
+    [JsonPropertyName("cad_construction")]
+    public CadConstructionSettings CadConstruction { get; set; } = new();
+
     [JsonPropertyName("rotor")]
     public RotorParameters Rotor { get; set; } = new();
 
@@ -45,6 +48,12 @@ public sealed class SolidWorksSettings
 
     [JsonPropertyName("output_directory")]
     public string OutputDirectory { get; set; } = "C:/HEERO_TurboForge/output";
+}
+
+public sealed class CadConstructionSettings
+{
+    [JsonPropertyName("mode")]
+    public string Mode { get; set; } = "separate_blade_assembly";
 }
 
 public sealed class RotorParameters

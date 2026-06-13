@@ -1,0 +1,17 @@
+{
+  "approvalSerial": "TF-APPROVAL-000004",
+  "gate": "specification-approved",
+  "status": "ready-for-review",
+  "approvedBy": "user",
+  "approvedAt": null,
+  "artifactSerials": [
+    "TF-SPEC-000001",
+    "TF-SPEC-000002",
+    "TF-SPEC-000003",
+    "TF-SPEC-000004",
+    "TF-SPEC-000005",
+    "TF-SPEC-000006",
+    "TF-SPEC-000007"
+  ],
+  "notes": "Previously approved specification set has been extended with TF-SPEC-000007. Review and approve the ElectricCompressorTrain component specification before treating this gate as approved again."
+}

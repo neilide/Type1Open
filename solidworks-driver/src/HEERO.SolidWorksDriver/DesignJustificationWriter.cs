@@ -81,7 +81,7 @@ The resulting twist is {Fmt(derived.TwistDeg)} degrees. This gives a simple radi
 
 ## Why The Chord And Thickness Taper Were Chosen
 
-Root and tip chord are linearly interpolated through five sections: 0, 25, 50, 75, and 100 percent span. Thickness is interpolated the same way. This keeps the loft stable and editable while preserving the basic compressor-blade idea that root geometry can be stronger and thicker than tip geometry.
+Root and tip chord are linearly interpolated through span sections. Separate-blade mode includes an inboard construction section for the blade root. Integrated blisk mode also uses construction overbuild at both ends: the blade extends `4%` of span inside the hub OD for root capture, and `4%` of span beyond the major rotor radius before a circular trim cut sets the true outer diameter. Thickness is interpolated the same way. This keeps the loft stable and editable while preserving the basic compressor-blade idea that root geometry can be stronger and thicker than tip geometry.
 
 ## Why The Hub And Bore Were Chosen
 

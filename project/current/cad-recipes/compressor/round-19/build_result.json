@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "native_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_OverbuiltRootAssemblyBlisk_V19\\COMP_STAGE_01_INTEGRATED_BLISK.SLDPRT",
+  "rotor_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_OverbuiltRootAssemblyBlisk_V19\\COMP_STAGE_01_BLISK_HUB.SLDPRT",
+  "blade_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_OverbuiltRootAssemblyBlisk_V19\\COMP_STAGE_01_BLISK_SEED_BLADE.SLDPRT",
+  "assembly": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_OverbuiltRootAssemblyBlisk_V19\\COMP_STAGE_01_BLISK_BUILD_ASSEMBLY.SLDASM",
+  "parasolid": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_OverbuiltRootAssemblyBlisk_V19\\COMP_STAGE_01_INTEGRATED_BLISK.x_t",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\STL files\\TurboForge_Option_B_Compressor_Stage_01_OverbuiltRootAssemblyBlisk_V19\\COMP_STAGE_01_INTEGRATED_BLISK.stl",
+  "design_justification": "C:\\Software Dev\\AutoWorks\\project\\current\\calculation reports\\TurboForge_Option_B_Compressor_Stage_01_OverbuiltRootAssemblyBlisk_V19_COMP_STAGE_01_ROTOR_DESIGN_JUSTIFICATION.md",
+  "cad_validation_report": "C:\\Software Dev\\AutoWorks\\project\\current\\calculation reports\\TurboForge_Option_B_Compressor_Stage_01_OverbuiltRootAssemblyBlisk_V19_COMP_STAGE_01_CAD_PLACEMENT_VALIDATION_REPORT.md",
+  "cad_learning_notes": "C:\\Software Dev\\AutoWorks\\project\\current\\specifications\\CAD_learning_notes.md",
+  "warnings": [
+    "Integrated blisk mode selected; dovetail socket fit checks are intentionally bypassed.",
+    "Solidity estimate is 1.24. Looks reasonable for first-pass geometry.",
+    "Integrated blisk seed blade root was cut back to the true hub OD after temporary-hub fillet construction. Hub OD radius=350 mm.",
+    "Integrated blisk seed blade tip was overbuilt and circular-cut to true cold OD radius=410 mm.",
+    "SolidWorks Extension.SaveAs failed for Parasolid export; retrying with SaveAs3: Type mismatch. (0x80020005 (DISP_E_TYPEMISMATCH))"
+  ],
+  "errors": []
+}

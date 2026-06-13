@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "native_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_RowFit_V2\\COMP_STAGE_01_ROTOR_ASSEMBLY.SLDASM",
+  "rotor_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_RowFit_V2\\COMP_STAGE_01_ROTOR.SLDPRT",
+  "blade_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_RowFit_V2\\COMP_STAGE_01_BLADE.SLDPRT",
+  "assembly": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_RowFit_V2\\COMP_STAGE_01_ROTOR_ASSEMBLY.SLDASM",
+  "parasolid": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_Stage_01_RowFit_V2\\COMP_STAGE_01_ROTOR_ASSEMBLY.x_t",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\STL files\\TurboForge_Option_B_Compressor_Stage_01_RowFit_V2\\COMP_STAGE_01_ROTOR_ASSEMBLY.stl",
+  "design_justification": "C:\\Software Dev\\AutoWorks\\project\\current\\calculation reports\\TurboForge_Option_B_Compressor_Stage_01_RowFit_V2_COMP_STAGE_01_ROTOR_DESIGN_JUSTIFICATION.md",
+  "cad_validation_report": "C:\\Software Dev\\AutoWorks\\project\\current\\calculation reports\\TurboForge_Option_B_Compressor_Stage_01_RowFit_V2_COMP_STAGE_01_CAD_PLACEMENT_VALIDATION_REPORT.md",
+  "cad_learning_notes": "C:\\Software Dev\\AutoWorks\\project\\current\\specifications\\CAD_learning_notes.md",
+  "warnings": [
+    "Solidity estimate is 1.24. Looks reasonable for first-pass geometry.",
+    "Blade loft failed: macro defaults: SolidWorks COM member \u0027InsertProtrusionBlend2\u0027 returned null.; default constraints: SolidWorks COM member \u0027InsertProtrusionBlend2\u0027 returned null.; default constraints global guide: SolidWorks COM member \u0027InsertProtrusionBlend2\u0027 returned null.",
+    "Blade loft returned no feature; using simplified extruded blade fallback.",
+    "SolidWorks Extension.SaveAs Parasolid export failed; retrying with SaveAs3: Type mismatch. (0x80020005 (DISP_E_TYPEMISMATCH))"
+  ],
+  "errors": []
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "0.1",
+  "projectName": "Civilization Engine",
+  "currentPhase": "phase-1-design-foundation",
+  "activeSystem": "civilization-engine",
+  "category": "Type 1 Open Infrastructure",
+  "units": {
+    "length": "mm",
+    "angle": "deg",
+    "power": "MW",
+    "energy": "MWh"
+  },
+  "createdAt": "2026-06-12T23:06:34.964Z",
+  "updatedAt": "2026-06-12T23:06:34.964Z",
+  "publicationBoundary": "Public-safe conceptual infrastructure only. Controlled nuclear, safeguards-sensitive, weapons-relevant, or export-controlled technical details are excluded."
+}

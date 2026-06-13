@@ -8,8 +8,26 @@ public sealed class ParasolidExporter
     {
         var outputDirectory = Path.GetFullPath(Path.Combine(request.SolidWorks.OutputDirectory, request.ProjectName));
         var stlDirectory = Path.Combine(GetProjectRoot(request.SolidWorks.OutputDirectory), "STL files", request.ProjectName);
+        var printerDirectory = Path.Combine(GetProjectRoot(request.SolidWorks.OutputDirectory), "3D printer CAD files", request.ProjectName);
         Directory.CreateDirectory(outputDirectory);
         Directory.CreateDirectory(stlDirectory);
+        Directory.CreateDirectory(printerDirectory);
+
+        if (request.CadConstruction.Mode == "integrated_blisk")
+        {
+            var integratedBliskPart = Path.Combine(outputDirectory, "COMP_STAGE_01_INTEGRATED_BLISK.SLDPRT");
+            return new CadOutputPaths(
+                outputDirectory,
+                integratedBliskPart,
+                null,
+                null,
+                Path.Combine(outputDirectory, "COMP_STAGE_01_INTEGRATED_BLISK.x_t"),
+                Path.Combine(stlDirectory, "COMP_STAGE_01_INTEGRATED_BLISK.stl"),
+                integratedBliskPart,
+                printerDirectory,
+                Path.Combine(printerDirectory, "COMP_STAGE_01_INTEGRATED_BLISK_1_10_PRINT.SLDPRT"),
+                Path.Combine(printerDirectory, "COMP_STAGE_01_INTEGRATED_BLISK_1_10_PRINT.stl"));
+        }
 
         return new CadOutputPaths(
             outputDirectory,
@@ -17,7 +35,11 @@ public sealed class ParasolidExporter
             Path.Combine(outputDirectory, "COMP_STAGE_01_BLADE.SLDPRT"),
             Path.Combine(outputDirectory, "COMP_STAGE_01_ROTOR_ASSEMBLY.SLDASM"),
             Path.Combine(outputDirectory, "COMP_STAGE_01_ROTOR_ASSEMBLY.x_t"),
-            Path.Combine(stlDirectory, "COMP_STAGE_01_ROTOR_ASSEMBLY.stl"));
+            Path.Combine(stlDirectory, "COMP_STAGE_01_ROTOR_ASSEMBLY.stl"),
+            null,
+            printerDirectory,
+            null,
+            null);
     }
 
     public void SaveModel(ComObject model, string path, List<string> warnings, string label)
@@ -29,6 +51,8 @@ public sealed class ParasolidExporter
             {
                 warnings.Add($"SolidWorks SaveAs3 returned false while saving {label}.");
             }
+
+            VerifyFileExists(path, label);
         }
         catch (Exception ex)
         {
@@ -51,6 +75,8 @@ public sealed class ParasolidExporter
                 warnings.Add("SolidWorks SaveAs3 returned false while exporting STL.");
                 return null;
             }
+
+            VerifyFileExists(path, "STL export");
 
             return path;
         }
@@ -115,6 +141,8 @@ public sealed class ParasolidExporter
                     warnings.Add("SolidWorks SaveAs3 returned false while exporting Parasolid.");
                 }
             }
+
+            VerifyFileExists(path, "Parasolid export");
         }
         catch (Exception ex)
         {
@@ -124,30 +152,43 @@ public sealed class ParasolidExporter
 
     private static bool TryExportParasolidWithExtensionSaveAs(ComObject part, string path, List<string> warnings)
     {
+        return TrySaveWithExtensionSaveAs(part, path, "Parasolid export", warnings);
+    }
+
+    private static bool TrySaveWithExtensionSaveAs(ComObject model, string path, string label, List<string> warnings)
+    {
         try
         {
             int errors = 0;
             int exportWarnings = 0;
             object?[] args = { path, 0, 1, ComObject.NullDispatch, errors, exportWarnings };
-            var status = part.GetObject("Extension").CallRaw("SaveAs", args);
+            var status = model.GetObject("Extension").CallRaw("SaveAs", args);
             errors = Convert.ToInt32(args[4]);
             exportWarnings = Convert.ToInt32(args[5]);
 
             if (status is bool boolStatus && !boolStatus)
             {
-                warnings.Add($"SolidWorks SaveAs returned false while exporting Parasolid. errors={errors}, warnings={exportWarnings}");
+                warnings.Add($"SolidWorks Extension.SaveAs returned false for {label}. errors={errors}, warnings={exportWarnings}");
             }
             else if (exportWarnings != 0)
             {
-                warnings.Add($"SolidWorks reported Parasolid export warnings: {exportWarnings}");
+                warnings.Add($"SolidWorks reported {label} SaveAs warnings: {exportWarnings}");
             }
 
             return true;
         }
         catch (Exception ex)
         {
-            warnings.Add($"SolidWorks Extension.SaveAs Parasolid export failed; retrying with SaveAs3: {ex.Message}");
+            warnings.Add($"SolidWorks Extension.SaveAs failed for {label}; retrying with SaveAs3: {ex.Message}");
             return false;
+        }
+    }
+
+    private static void VerifyFileExists(string path, string label)
+    {
+        if (!File.Exists(path))
+        {
+            throw new IOException($"SolidWorks reported completion for {label}, but no file exists at '{path}'.");
         }
     }
 
@@ -167,7 +208,11 @@ public sealed class ParasolidExporter
 public sealed record CadOutputPaths(
     string OutputDirectory,
     string RotorPart,
-    string BladePart,
-    string Assembly,
+    string? BladePart,
+    string? Assembly,
     string Parasolid,
-    string Stl);
+    string Stl,
+    string? SinglePart,
+    string PrinterDirectory,
+    string? PrinterPart,
+    string? PrinterStl);

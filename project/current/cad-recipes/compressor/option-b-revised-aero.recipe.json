@@ -1,0 +1,166 @@
+{
+  "recipeVersion": "0.1",
+  "recipeId": "compressor-option-b-revised-aero-conceptual-cad",
+  "recipeSerial": "TF-CADREC-000001",
+  "generatedAt": "2026-06-13T19:18:00.000Z",
+  "generatedBy": "TurboForge agent via SolidWorks bridge workflow",
+  "status": "ready-for-review",
+  "target": {
+    "driver": "solidworks-driver",
+    "documentType": "conceptual-public-domain-compressor-cad",
+    "units": {
+      "length": "mm",
+      "angle": "deg"
+    }
+  },
+  "description": "Conceptual non-build CAD recipe for the public-domain Option B 32-stage helium compressor aero geometry. This recipe is safe for public turbomachinery work but is not build-ready manufacturing geometry.",
+  "publicSafetyBoundary": {
+    "allowed": [
+      "compressor blades",
+      "compressor rotor row",
+      "compressor annulus skeleton",
+      "compressor casing envelope",
+      "public-domain balance-of-plant turbomachinery geometry"
+    ],
+    "excluded": [
+      "reactor internals",
+      "fuel geometry",
+      "neutronics-sensitive geometry",
+      "safeguards-sensitive layout",
+      "security-sensitive layout",
+      "controlled vendor geometry",
+      "build-ready manufacturing instructions"
+    ]
+  },
+  "sourceDocuments": [
+    {
+      "type": "specification",
+      "id": "electric-compressor-train-spec",
+      "serial": "TF-SPEC-000007",
+      "path": "systems/civilization-engine/specifications/electric-compressor-train-spec.md",
+      "revision": "A"
+    },
+    {
+      "type": "calculation_report",
+      "id": "option-b-physical-geometry",
+      "serial": "TF-CALC-000019",
+      "path": "calculations/compressor/brayton-compressor-option-b-physical-geometry.md",
+      "revision": "A"
+    },
+    {
+      "type": "calculation_report",
+      "id": "option-b-meanline-cad-gate",
+      "serial": "TF-CALC-000022",
+      "path": "calculations/compressor/brayton-compressor-option-b-meanline-velocity-triangles.md",
+      "revision": "A"
+    },
+    {
+      "type": "calculation_report",
+      "id": "option-b-revised-aero-geometry",
+      "serial": "TF-CALC-000025",
+      "path": "calculations/compressor/brayton-compressor-option-b-revised-aero-geometry.md",
+      "revision": "A"
+    }
+  ],
+  "designBasis": {
+    "architecture": "6 running + 2 standby compressors",
+    "compressorSpeedRpm": 6500,
+    "tipDiameterMm": 825.0,
+    "stageCount": 32,
+    "axialVelocityMps": 110.0,
+    "inletHubDiameterMm": 700.0,
+    "exitHubDiameterMm": 741.0,
+    "inletHubToTipRatio": 0.848,
+    "exitHubToTipRatio": 0.899,
+    "rotorBladesPerRow": 64,
+    "statorVanesPerRow": 66,
+    "activeAerodynamicStackMm": 3470.0,
+    "rotorAssemblyEnvelopeMm": 4620.0,
+    "casingOuterDiameterMm": 1160.0,
+    "casingLengthMm": 5620.0,
+    "coldRadialTipClearanceMm": 2.5
+  },
+  "solidWorksBridgeRequest": {
+    "path": "cad-recipes/compressor/round-31/option-b-stage-01-wide-tip-printprep-1-10-separate-prep-blisk-solidworks-request.json",
+    "scope": "representative first rotor row integrated blisk only",
+    "reason": "The current V1 SolidWorks bridge builds a representative rotor row, not the full 32-stage compressor stack. Integrated blisk mode removes the separate dovetail blade/rotor interface, overbuilds and trims the seed blade root/tip for CAD fit, widens the tip chord to close the helium reverse line-of-sight gap, copies the seed blade body around the rotor, creates the final hub boss in the same SolidWorks part, saves the full-scale aero part, then creates a separate 1:10 3D-printer part after an 8 mm build-plate cut from a plane offset 22.5 mm from Front Plane."
+  },
+  "lastBridgeRun": {
+    "status": "accepted-wide-tip-copied-body-blisk-with-1-10-printer-prep-conceptual-success-not-interference-checked",
+    "completedAt": "2026-06-13T23:03:00.000Z",
+    "resultPath": "cad-recipes/compressor/round-31/build_result.json",
+    "cadLearningNotesPath": "specifications/CAD_learning_notes.md",
+    "designJustificationPath": "calculation reports/TurboForge_Option_B_Compressor_Stage_01_WideTipPrintPrepOneTenthSeparatePrepBlisk_V31_COMP_STAGE_01_ROTOR_DESIGN_JUSTIFICATION.md",
+    "cadValidationReportPath": "calculation reports/TurboForge_Option_B_Compressor_Stage_01_WideTipPrintPrepOneTenthSeparatePrepBlisk_V31_COMP_STAGE_01_CAD_PLACEMENT_VALIDATION_REPORT.md",
+    "outputs": {
+      "integratedBliskPart": "CAD files/TurboForge_Option_B_Compressor_Stage_01_WideTipPrintPrepOneTenthSeparatePrepBlisk_V31/COMP_STAGE_01_INTEGRATED_BLISK.SLDPRT",
+      "hubPart": null,
+      "bladePart": null,
+      "assembly": null,
+      "parasolid": "CAD files/TurboForge_Option_B_Compressor_Stage_01_WideTipPrintPrepOneTenthSeparatePrepBlisk_V31/COMP_STAGE_01_INTEGRATED_BLISK.x_t",
+      "stl": "STL files/TurboForge_Option_B_Compressor_Stage_01_WideTipPrintPrepOneTenthSeparatePrepBlisk_V31/COMP_STAGE_01_INTEGRATED_BLISK.stl",
+      "printerPart": "3D printer CAD files/TurboForge_Option_B_Compressor_Stage_01_WideTipPrintPrepOneTenthSeparatePrepBlisk_V31/COMP_STAGE_01_INTEGRATED_BLISK_1_10_PRINT.SLDPRT",
+      "printerStl": "3D printer CAD files/TurboForge_Option_B_Compressor_Stage_01_WideTipPrintPrepOneTenthSeparatePrepBlisk_V31/COMP_STAGE_01_INTEGRATED_BLISK_1_10_PRINT.stl"
+    },
+    "derivedValues": {
+      "bladeHeightMm": 62.5,
+      "meanRadiusMm": 381.25,
+      "annulusAreaMm2": 149716.525,
+      "bladePitchAtMeanRadiusMm": 37.429,
+      "meanChordMm": 46.5,
+      "solidityEstimate": 1.242,
+      "twistDeg": 4.9,
+      "rotorRowThicknessMm": 45.0,
+      "rowThicknessToMaxAirfoilAxialEnvelope": 1.369,
+      "rootTangentialEnvelopeToHubPitch": 1.271,
+      "meanTangentialEnvelopeToMeanPitch": 1.176,
+      "tipTangentialEnvelopeToTipPitch": 1.095
+    },
+    "warnings": [
+      "Integrated blisk mode selected; dovetail socket fit checks are intentionally bypassed.",
+      "Solidity estimate is 1.34. Looks reasonable for first-pass geometry.",
+      "Integrated blisk seed blade root was cut back to the true hub OD after temporary-hub fillet construction. Hub OD radius=350 mm.",
+      "Integrated blisk seed blade tip was overbuilt and circular-cut to true major rotor OD radius=412.5 mm.",
+      "Copied body blade pattern fallback created 64 blade bodies including the seed body.",
+      "SolidWorks Extension.SaveAs failed for Parasolid export; retrying with SaveAs3: Type mismatch. (0x80020005 (DISP_E_TYPEMISMATCH))",
+      "3D printer prep copied 1 full-scale aero solid body/bodies into a separate printer-prep document before cutting.",
+      "3D printer prep added an 8 mm build-plate flat cut at radius 422.03 mm from a plane offset 22.5 mm from Front Plane before scaling.",
+      "3D printer prep body-box after build-plate cut is 826.18 x 826.18 x 39.901 mm with Z range -22.5 to 17.401 mm.",
+      "3D printer prep created a separate 1/10 scale printer part from 1 prepared solid body/bodies.",
+      "3D printer scale verification maximum body-box span is 82.618 mm."
+    ],
+    "errors": []
+  },
+  "operations": [
+    {
+      "id": "op-001",
+      "type": "create_annulus_skeleton",
+      "status": "recipe-only",
+      "description": "Represent 32-stage hub and tip line using the stage-by-stage annulus from TF-CALC-000025."
+    },
+    {
+      "id": "op-002",
+      "type": "build_representative_rotor_row",
+      "status": "bridge-succeeded",
+      "description": "Use the SolidWorks bridge integrated blisk mode for the inlet representative rotor row: temporary-hub seed blade construction with root overbuild, root fillet attempt, hub-removal cut, major-radius circular OD trim, widened 50 mm tip chord to close the helium reverse line-of-sight gap, copied seed blade bodies around the rotor, final hub boss in one SolidWorks part, and separate 1:10 printer-prep export after an 8 mm build-plate cut from a plane offset 22.5 mm from Front Plane."
+    },
+    {
+      "id": "op-003",
+      "type": "record_driver_learning_notes",
+      "status": "completed",
+      "description": "Capture build_result.json and CAD_learning_notes.md after the SolidWorks driver run."
+    }
+  ],
+  "cadReadiness": {
+    "conceptual3dBladeSurfaceCad": "allowed",
+    "buildReadyBladeCad": "not allowed",
+    "requiredBeforeBuildReady": [
+      "compressor map or solver-backed mean-line model",
+      "CFD/FEA or equivalent solver evidence",
+      "rotor dynamics",
+      "casing clearance stack-up",
+      "material and inspection definition",
+      "CAD recipe approval gate"
+    ]
+  }
+}
