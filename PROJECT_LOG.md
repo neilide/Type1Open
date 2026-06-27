@@ -2,6 +2,156 @@
 
 Newest entries stay at the top. The Forge agent and TurboForge agent use this log as running memory for recent work, validation state, known limitations, and likely next steps.
 
+## 2026-06-27 - Geometry IR → Kernel → Preview → Thin SW Import (framework v1)
+
+### Summary
+Implemented the approved CAD architecture pivot: **Geometry IR** schema, **geometry-kernels** Python runner (`build123d` backend), kernel artifact contract, Vite **geometry preview** route, and SolidWorks **`kernel_geometry_release`** import-only mode.
+
+### Implementation Notes
+- Schema: `schemas/geometry-ir.schema.json`
+- Runner: `geometry-kernels/run.py` → `part.step`, `part.stl`, `metrics.json`, `kernel_build_result.json`
+- Pilot IR: `project/current/cad-recipes/compressor/cassette-stage-01/stator-lamination-minimal.geometry-ir.json`
+- Kernel output: `project/current/cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination/`
+- SW release request: `cassette-stage-01-stator-lamination-kernel-release-solidworks-request.json`
+- Preview URL: `http://127.0.0.1:5173/preview/geometry?artifactRoot=project/current/cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination`
+- Manifest entries: `TF-GEOMIR-000001`, `TF-CADREC-000006`, `TF-GEOM-000001`–`000004`
+
+### Evidence
+Local kernel run succeeded without SolidWorks:
+- `mass_kg`: `0.338366` (body-only slot profile; not yet matched to demo part ~47 g)
+- `slotCount`: `36`
+- STEP/STL written under kernel output directory
+
+### Finding
+Preview PNG generation depends on optional trimesh/pyglet viewport support on Windows; STL + metrics preview route is the reliable agent feedback path. T-slot OD mouth and golden mass regression remain follow-on work.
+
+## 2026-06-17 - Full-Ring Stator Lamination Sheet CAD (`stator_lamination_sheet`)
+
+### Summary
+Added SolidWorks driver path for one **36-slot full-ring stator lamination sheet** with coil-profile **construction circles** in the extrude sketch.
+
+### Implementation Notes
+- `StatorFullRingGeometry.cs`, `StatorFullRingLaminationBuilder.cs`, `StatorFullRingLaminationValidationReportWriter.cs`
+- `motor_section.build_scope`: `stator_lamination_sheet`
+- CAD request: `cassette-stage-01-stator-full-ring-lamination-sheet-solidworks-request.json`
+- Output: `COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET.SLDPRT`
+
+### Finding
+Run the SolidWorks driver locally to generate the part; agent shell had no .NET SDK for compile verification.
+
+## 2026-06-17 - Cassette Stator Winding Layout Diagram (`TF-CALC-000038`)
+
+### Summary
+Added the first cassette motor **coil-to-slot wiring map** as a calculation artifact with Mermaid diagrams for phase belts, coil spans, double-layer occupancy, per-phase coil graphs, and conceptual wye termination.
+
+### Implementation Notes
+- Generator: `project/current/calculations/compressor/brayton_compressor_cassette_stator_winding_layout.py`
+- Report: `project/current/calculations/compressor/brayton-compressor-cassette-stator-winding-layout.md`
+- Basis: `36` slots, `2` poles, `3` phases, double-layer lap, `15`-slot coil pitch, `36` physical coils (`A1–A12`, `B1–B12`, `C1–C12`)
+- Registered `TF-CALC-000038` in `manifest.json`, compressor calc README, and `cassette-compressor-train-spec.md`
+
+### Finding
+Turn count, parallel paths, and build-ready termination remain open in `TF-CALC-000033` / `TF-CALC-000036`. This artifact closes the layout/teaching gap only.
+
+## 2026-06-18 - Compressor Records Aligned To 6/4 Cassette Go-Forward Baseline
+
+### Summary
+Cleaned project records so the settled **6 installed / 4 running / 2 standby**, **17-stage cassette**, **one motor per stage** architecture is the only active compressor design path.
+
+### Implementation Notes
+- Added `calculations/compressor/README.md` and `cad-recipes/compressor/README.md` as authority indexes.
+- Marked Option B calculation reports, CAD recipes (`TF-CADREC-000001`–`000003`), and related manifest entries **`superseded`**.
+- Promoted cassette calculations (`TF-CALC-000031`–`000037`) and cassette CAD recipes (`TF-CADREC-000004`–`000005`) to **active go-forward** in manifest descriptions.
+- Added record-status banners to 27 compressor calculation markdown files.
+- Extended `cassette-compressor-train-spec.md`, `subsystem.json`, and `option-b-revised-aero.recipe.json` with authority notes.
+
+### Finding
+Use **`TF-SPEC-000009`** and the two compressor README indexes as the navigation layer. Do not start new compressor or embedded-motor work from **`TF-SPEC-000007`**, Option B stack CAD, or `round-*` recipes except for historical reuse.
+
+## 2026-06-18 - Cassette Compressor Design Authority Marked In Specifications
+
+### Summary
+Marked the settled cassette compressor architecture (`TF-SPEC-000009`, one embedded motor per stage) as the active design authority and superseded the earlier Option B single-motor train specification (`TF-SPEC-000007`) so future work does not treat both as live baselines.
+
+### Implementation Notes
+- Added design-authority and superseded banners to `cassette-compressor-train-spec.md` and `electric-compressor-train-spec.md`.
+- Updated `brayton-loop-spec.md` compressor package, drive, unresolved-parameter, and digital-model sections to cite `CassetteCompressorTrain` / `TF-SPEC-000009`.
+- Updated `manifest.json` statuses: `TF-SPEC-000007` → `superseded`, `TF-SPEC-000009` → active compressor authority in description.
+- Updated `specification-approved.json` gate notes and `subsystem.json` with `activeCompressorSpecification`.
+
+### Finding
+Use `TF-SPEC-000009` for compressor train count, stage count, motor-per-stage electrical architecture, bearings, and cassette motor/stator CAD. Use `TF-SPEC-000007` and Option B CAD recipes only as historical reference for earlier aero/stack exploration.
+
+## 2026-06-14 - Representative Physical Assembly Module Built
+
+### Summary
+Implemented and ran the first physical assembly CAD module pass for the Option B compressor using stages `01-04` only, preserving the full `32` stage physical rollout gate.
+
+### Implementation Notes
+- Added optional `physical_assembly` request fields to the SolidWorks driver for representative module bounds, axial gap stack-up, central torque path, rotor module pilots, bolted/curvic-style face-coupling placeholders, stator carriers, inner shrouds, interstage seals, and casing placeholders.
+- Created `project/current/cad-recipes/compressor/stack-assembly/option-b-stage-01-04-physical-module-solidworks-request.json`.
+- Updated physical module spacing from midpoint placement to `113.0 mm` stage pitch and `56.5 mm` rotor-stator offset, giving `15.0 mm` cold rotor-to-stator and stator-to-next-rotor gaps for the representative rows.
+- Extended stator generation so physical-module stators add the inner shroud after vane copying and after the separately added outer support ring.
+- Added a physical placeholder part to the module assembly with central torque path, module pilots, face-coupling placeholders, stator carrier sleeves, rotor seal lands, and stationary interstage seal placeholders.
+- Ran the SolidWorks bridge successfully for the representative physical module request.
+
+### Result
+- Request: `project/current/cad-recipes/compressor/stack-assembly/option-b-stage-01-04-physical-module-solidworks-request.json`
+- Result: `project/current/cad-recipes/compressor/stack-assembly/option-b-stage-01-04-physical-module-build_result.json`
+- Assembly: `project/current/CAD files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.SLDASM`
+- Physical placeholder part: `project/current/CAD files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/physical assembly/COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_PLACEHOLDERS.SLDPRT`
+- Parasolid: `project/current/CAD files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.x_t`
+- STL: `project/current/STL files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.stl`
+
+### Finding
+The representative module now proves the CAD driver can place rotor/stator rows together with first-pass physical assembly placeholders and calculated axial gaps. It is still conceptual and not build-ready: optional high-radius casing/service marker rings were skipped after SolidWorks returned null, and no interference, CFD, FEA, rotor-dynamic, casing-growth, seal leakage, pressure-boundary, or manufacturing validation has been performed.
+
+## 2026-06-14 - Compressor Assembly Architecture Pass
+
+### Summary
+Created the first physical assembly architecture report for the Option B `32` stage helium compressor before doing more cosmetic CAD work.
+
+### Implementation Notes
+- Added `project/current/calculations/compressor/brayton-compressor-assembly-architecture.md` as `TF-CALC-000026`.
+- Selected a horizontal split-casing or cartridge-style baseline with pre-balanced rotor drum/blisk modules on a defined central torque path.
+- Screened spline, keyed, bolted flange, curvic/Hirth-style face coupling, shrink-fit, and integral drum torque-transfer options.
+- Selected precision pilots plus bolted/curvic-style face coupling as the first torque-path baseline, with a `0.25 m` central torque-path placeholder carrying `84.9 kN-m` nominal torque.
+- Replaced midpoint CAD row placement as a design rule with an explicit rotor/stator axial gap stack-up and a provisional `15 mm` cold axial gap requirement.
+- Marked stator inner shrouds, rotor seal lands, interstage seals, and casing/carrier bypass seals as required leakage-control features.
+
+### Finding
+The current SolidWorks stack is a useful aerodynamic concept assembly, but not a physical compressor assembly. The next CAD pass should add torque-path, rotor-module, stator-carrier, inner-shroud, interstage-seal, bearing, casing-split, and clearance metadata before further visual refinement.
+
+## 2026-06-14 - CAD Rollout Discipline Added
+
+### Summary
+Recorded a CAD development rule from the compressor stack review: do not roll an undeveloped geometry feature across a family of highly similar parts just because it appeared acceptable on one representative part.
+
+### Implementation Notes
+- Late rotor rows showed that the integrated-blisk root-fillet experiment was not mature enough for a full `32` stage rollout.
+- The OD finish cut must not be treated as a cleanup tool for bad upstream geometry; if a fillet touches or corrupts tip geometry, the fillet is the failed feature.
+- Full-family CAD generation needs feature maturity tags, explicit body roles, and representative early/mid/late stage checks before all stages are built.
+- Stator rows need blade-only body copying first, with support rings added after vane patterning and validated by radial/axial envelope checks.
+
+### Finding
+The SolidWorks bridge can generate useful CAD, but TurboForge needs module-level rollout gates before it can behave like a reliable universal factory generator. CAD primitives must have maturity state and validation history, not just COM workarounds that happen to run once.
+
+## 2026-06-13 - Full Compressor Stack Assembly Built
+
+### Summary
+Built the conceptual Option B `32` stage compressor stack in SolidWorks with `32` rotor-row integrated blisks, `32` lofted stator rows, four 8-stage module subassemblies, and one top-level assembly.
+
+### Implementation Notes
+- Added `compressor_stack_assembly` mode to the SolidWorks driver.
+- Replaced flat-plate stators with lofted stator vanes using section sketches, guide splines, a seed-vane loft, and copied-body circular row generation.
+- Generated and ran `project/current/cad-recipes/compressor/stack-assembly/option-b-32-stage-rotor-stator-stack-solidworks-request.json`.
+- Saved `32` rotor row `.SLDPRT` files and `32` lofted stator row `.SLDPRT` files under `project/current/CAD files/TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01/`.
+- Saved four module assemblies under `stage modules/`, then inserted those modules into `COMPRESSOR_OPTION_B_32_STAGE_ROTOR_STATOR_STACK.SLDASM`.
+- Exported the top assembly Parasolid and STL.
+
+### Finding
+The full stack is now a successful conceptual CAD assembly, not build-ready hardware. Late rotor rows needed a multi-body hub fallback where SolidWorks refused to merge all copied blade bodies. The stack is not interference checked and still needs solver-backed airfoils, stator/rotor clearance validation, casing detail, rotor dynamics, CFD/FEA, and inspection/manufacturing definition.
+
 ## 2026-06-13 - Compressor Stages 02-32 Designed
 
 ### Summary

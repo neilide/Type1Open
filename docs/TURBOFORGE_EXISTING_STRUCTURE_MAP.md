@@ -10,6 +10,7 @@ This document describes the current TurboForge repository structure for the inte
 - `apps/electron-ui` contains the Electron, React, Vite, and TypeScript application.
 - `solidworks-driver` contains the .NET 6 Windows SolidWorks COM driver.
 - `analysis-runners` contains deterministic mock runner entry points for solver scaffolds.
+- `geometry-kernels` contains Geometry IR validation and Python B-rep kernel runners (first backend: `build123d`).
 - `schemas` contains JSON file-contract schemas.
 - `examples` contains sample requests.
 - `project/current` contains the current local project workspace and generated state.
@@ -51,7 +52,10 @@ This document describes the current TurboForge repository structure for the inte
 - The C# driver entry point is `solidworks-driver/src/HEERO.SolidWorksDriver/Program.cs`.
 - Driver request and result models live in `solidworks-driver/src/HEERO.SolidWorksDriver/Models`.
 - Existing SolidWorks automation modules include `SolidWorksConnector.cs`, `RotorBuilder.cs`, `BladeBuilder.cs`, `AssemblyBuilder.cs`, and `ParasolidExporter.cs`.
-- Milestone 1 should not expand CAD automation. Any new CAD bridge surface should remain an interface or stub until a later milestone.
+- Geometry IR schema lives at `schemas/geometry-ir.schema.json`.
+- Python kernel runners live at `geometry-kernels/` with CLI entry `geometry-kernels/run.py`.
+- SolidWorks `kernel_geometry_release` mode imports kernel STEP via `KernelGeometryReleaseBuilder.cs` (no COM sketch authoring).
+- Vite geometry preview route: `/preview/geometry?artifactRoot=...` in `apps/electron-ui`.
 
 ## Analysis And Simulation
 

@@ -47,6 +47,51 @@
         }
       }
     },
+    "cad_construction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "enum": ["separate_blade_assembly", "integrated_blisk", "compressor_stack_assembly"]
+        },
+        "feature_maturity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "integrated_root_fillet": {
+              "enum": ["experimental", "single_part_proven", "series_proven", "production_ready"]
+            },
+            "stator_vane_pattern": {
+              "enum": ["experimental", "single_part_proven", "series_proven", "production_ready"]
+            },
+            "stator_support_ring": {
+              "enum": ["experimental", "single_part_proven", "series_proven", "production_ready"]
+            }
+          }
+        },
+        "series_rollout": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "skip_experimental_features": {
+              "type": "boolean"
+            },
+            "allow_experimental_feature_override": {
+              "type": "boolean"
+            },
+            "representative_stage_indices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
     "rotor": {
       "type": "object",
       "additionalProperties": false,

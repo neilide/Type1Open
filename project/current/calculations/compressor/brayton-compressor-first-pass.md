@@ -1,5 +1,8 @@
 # Brayton Helium Compressor First-Pass Calculations
 
+> **Record status: shared thermodynamic basis.** Loop-level values remain useful; Option B per-train closeouts in later artifacts are superseded by **TF-CALC-000031** / **TF-SPEC-000009**.
+
+
 ## Table Of Contents
 
 - [Purpose](#purpose)

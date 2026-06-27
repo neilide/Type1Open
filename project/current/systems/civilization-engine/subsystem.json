@@ -8,5 +8,23 @@
   "createdAt": "2026-06-12T23:06:34.964Z",
   "northStar": "10 x 1 GWe public-safe nuclear-industrial campus concept.",
   "firstBabyStep": "Brayton Loop component path with reactor and fuel-cycle systems kept abstract.",
+  "activeCompressorSpecification": "TF-SPEC-000009",
+  "supersededCompressorSpecifications": [
+    "TF-SPEC-000007"
+  ],
+  "compressorTrainBasis": {
+    "installedTrains": 6,
+    "runningTrains": 4,
+    "standbyTrains": 2,
+    "poweredStagesPerTrain": 17,
+    "embeddedMotorsPerTrain": 17,
+    "massFlowKgPerSPerRunningTrain": 137.5,
+    "powerMwePerRunningTrain": 86.7,
+    "motorLineVoltageKv": 4.16
+  },
+  "compressorArtifactIndexes": {
+    "calculations": "calculations/compressor/README.md",
+    "cadRecipes": "cad-recipes/compressor/README.md"
+  },
   "compliancePosture": "Open-publication conceptual layer only; restricted nuclear, safeguards, and export-controlled details remain outside the repository."
 }

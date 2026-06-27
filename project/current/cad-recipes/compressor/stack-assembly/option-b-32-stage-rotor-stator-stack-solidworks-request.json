@@ -1,0 +1,1218 @@
+{
+  "project_name": "TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01",
+  "machine_type": "axial_compressor",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "solidworks": {
+    "visible": true,
+    "save_native": true,
+    "export_parasolid": true,
+    "output_directory": "C:/Software Dev/AutoWorks/project/current/CAD files"
+  },
+  "cad_construction": {
+    "mode": "compressor_stack_assembly",
+    "feature_maturity": {
+      "integrated_root_fillet": "experimental",
+      "stator_vane_pattern": "single_part_proven",
+      "stator_support_ring": "experimental"
+    },
+    "series_rollout": {
+      "skip_experimental_features": true,
+      "allow_experimental_feature_override": false,
+      "representative_stage_indices": [
+        1,
+        16,
+        20,
+        24,
+        32
+      ]
+    }
+  },
+  "rotor": {
+    "stage_index": 1,
+    "blade_count": 64,
+    "hub_radius_mm": 349.869,
+    "tip_radius_mm": 412.5,
+    "disk_thickness_mm": 45.0,
+    "shaft_bore_radius_mm": 125.0,
+    "blade": {
+      "root_chord_mm": 50.0,
+      "tip_chord_mm": 50.0,
+      "root_thickness_mm": 6.0,
+      "tip_thickness_mm": 3.5,
+      "root_stagger_deg": 53.309,
+      "tip_stagger_deg": 58.232,
+      "sweep_mm": 3.0,
+      "lean_deg": 0.0,
+      "root_fillet_mm": 0.0,
+      "tip_clearance_mm": 2.5
+    }
+  },
+  "stage_stack": {
+    "stage_count": 32,
+    "stage_pitch_mm": 108.3,
+    "rotor_stator_offset_mm": 54.15,
+    "rows": [
+      {
+        "stage_index": 1,
+        "rotor_axial_station_mm": 0.0,
+        "stator_axial_station_mm": 54.15,
+        "rotor": {
+          "stage_index": 1,
+          "blade_count": 64,
+          "hub_radius_mm": 349.869,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.309,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 351.369,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.593,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 2,
+        "rotor_axial_station_mm": 108.3,
+        "stator_axial_station_mm": 162.45,
+        "rotor": {
+          "stage_index": 2,
+          "blade_count": 64,
+          "hub_radius_mm": 350.553,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.371,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 352.053,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.623,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 3,
+        "rotor_axial_station_mm": 216.6,
+        "stator_axial_station_mm": 270.75,
+        "rotor": {
+          "stage_index": 3,
+          "blade_count": 64,
+          "hub_radius_mm": 351.238,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.433,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 352.738,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.652,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 4,
+        "rotor_axial_station_mm": 324.9,
+        "stator_axial_station_mm": 379.05,
+        "rotor": {
+          "stage_index": 4,
+          "blade_count": 64,
+          "hub_radius_mm": 351.924,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.495,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 353.424,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.682,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 5,
+        "rotor_axial_station_mm": 433.2,
+        "stator_axial_station_mm": 487.35,
+        "rotor": {
+          "stage_index": 5,
+          "blade_count": 64,
+          "hub_radius_mm": 352.609,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.556,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 354.109,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.711,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 6,
+        "rotor_axial_station_mm": 541.5,
+        "stator_axial_station_mm": 595.65,
+        "rotor": {
+          "stage_index": 6,
+          "blade_count": 64,
+          "hub_radius_mm": 353.294,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.617,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 354.794,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.741,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 7,
+        "rotor_axial_station_mm": 649.8,
+        "stator_axial_station_mm": 703.95,
+        "rotor": {
+          "stage_index": 7,
+          "blade_count": 64,
+          "hub_radius_mm": 353.978,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.678,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 355.478,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.77,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 8,
+        "rotor_axial_station_mm": 758.1,
+        "stator_axial_station_mm": 812.25,
+        "rotor": {
+          "stage_index": 8,
+          "blade_count": 64,
+          "hub_radius_mm": 354.661,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.739,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 356.161,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.8,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 9,
+        "rotor_axial_station_mm": 866.4,
+        "stator_axial_station_mm": 920.55,
+        "rotor": {
+          "stage_index": 9,
+          "blade_count": 64,
+          "hub_radius_mm": 355.342,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.799,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 356.842,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.829,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 10,
+        "rotor_axial_station_mm": 974.7,
+        "stator_axial_station_mm": 1028.85,
+        "rotor": {
+          "stage_index": 10,
+          "blade_count": 64,
+          "hub_radius_mm": 356.021,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.859,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 357.521,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.858,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 11,
+        "rotor_axial_station_mm": 1083.0,
+        "stator_axial_station_mm": 1137.15,
+        "rotor": {
+          "stage_index": 11,
+          "blade_count": 64,
+          "hub_radius_mm": 356.698,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.919,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 358.198,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.887,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 12,
+        "rotor_axial_station_mm": 1191.3,
+        "stator_axial_station_mm": 1245.45,
+        "rotor": {
+          "stage_index": 12,
+          "blade_count": 64,
+          "hub_radius_mm": 357.373,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 53.978,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 358.873,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.916,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 13,
+        "rotor_axial_station_mm": 1299.6,
+        "stator_axial_station_mm": 1353.75,
+        "rotor": {
+          "stage_index": 13,
+          "blade_count": 64,
+          "hub_radius_mm": 358.046,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.037,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 359.546,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.945,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 14,
+        "rotor_axial_station_mm": 1407.9,
+        "stator_axial_station_mm": 1462.05,
+        "rotor": {
+          "stage_index": 14,
+          "blade_count": 64,
+          "hub_radius_mm": 358.715,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.095,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 360.215,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 37.974,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 15,
+        "rotor_axial_station_mm": 1516.2,
+        "stator_axial_station_mm": 1570.35,
+        "rotor": {
+          "stage_index": 15,
+          "blade_count": 64,
+          "hub_radius_mm": 359.382,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.153,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 360.882,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.002,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 16,
+        "rotor_axial_station_mm": 1624.5,
+        "stator_axial_station_mm": 1678.65,
+        "rotor": {
+          "stage_index": 16,
+          "blade_count": 64,
+          "hub_radius_mm": 360.045,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.211,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 361.545,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.031,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 17,
+        "rotor_axial_station_mm": 1732.8,
+        "stator_axial_station_mm": 1786.95,
+        "rotor": {
+          "stage_index": 17,
+          "blade_count": 64,
+          "hub_radius_mm": 360.705,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.267,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 362.205,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.059,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 18,
+        "rotor_axial_station_mm": 1841.1,
+        "stator_axial_station_mm": 1895.25,
+        "rotor": {
+          "stage_index": 18,
+          "blade_count": 64,
+          "hub_radius_mm": 361.361,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.324,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 362.861,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.087,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 19,
+        "rotor_axial_station_mm": 1949.4,
+        "stator_axial_station_mm": 2003.55,
+        "rotor": {
+          "stage_index": 19,
+          "blade_count": 64,
+          "hub_radius_mm": 362.013,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.38,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 363.513,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.115,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 20,
+        "rotor_axial_station_mm": 2057.7,
+        "stator_axial_station_mm": 2111.85,
+        "rotor": {
+          "stage_index": 20,
+          "blade_count": 64,
+          "hub_radius_mm": 362.662,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.435,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 364.162,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.142,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 21,
+        "rotor_axial_station_mm": 2166.0,
+        "stator_axial_station_mm": 2220.15,
+        "rotor": {
+          "stage_index": 21,
+          "blade_count": 64,
+          "hub_radius_mm": 363.306,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.49,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 364.806,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.17,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 22,
+        "rotor_axial_station_mm": 2274.3,
+        "stator_axial_station_mm": 2328.45,
+        "rotor": {
+          "stage_index": 22,
+          "blade_count": 64,
+          "hub_radius_mm": 363.945,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.544,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 365.445,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.197,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 23,
+        "rotor_axial_station_mm": 2382.6,
+        "stator_axial_station_mm": 2436.75,
+        "rotor": {
+          "stage_index": 23,
+          "blade_count": 64,
+          "hub_radius_mm": 364.581,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.598,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 366.081,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.224,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 24,
+        "rotor_axial_station_mm": 2490.9,
+        "stator_axial_station_mm": 2545.05,
+        "rotor": {
+          "stage_index": 24,
+          "blade_count": 64,
+          "hub_radius_mm": 365.212,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.651,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 366.712,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.25,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 25,
+        "rotor_axial_station_mm": 2599.2,
+        "stator_axial_station_mm": 2653.35,
+        "rotor": {
+          "stage_index": 25,
+          "blade_count": 64,
+          "hub_radius_mm": 365.838,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.704,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 367.338,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.277,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 26,
+        "rotor_axial_station_mm": 2707.5,
+        "stator_axial_station_mm": 2761.65,
+        "rotor": {
+          "stage_index": 26,
+          "blade_count": 64,
+          "hub_radius_mm": 366.459,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.756,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 367.959,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.303,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 27,
+        "rotor_axial_station_mm": 2815.8,
+        "stator_axial_station_mm": 2869.95,
+        "rotor": {
+          "stage_index": 27,
+          "blade_count": 64,
+          "hub_radius_mm": 367.076,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.808,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 368.576,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.329,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 28,
+        "rotor_axial_station_mm": 2924.1,
+        "stator_axial_station_mm": 2978.25,
+        "rotor": {
+          "stage_index": 28,
+          "blade_count": 64,
+          "hub_radius_mm": 367.687,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.859,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 369.187,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.355,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 29,
+        "rotor_axial_station_mm": 3032.4,
+        "stator_axial_station_mm": 3086.55,
+        "rotor": {
+          "stage_index": 29,
+          "blade_count": 64,
+          "hub_radius_mm": 368.293,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.909,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 369.793,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.381,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 30,
+        "rotor_axial_station_mm": 3140.7,
+        "stator_axial_station_mm": 3194.85,
+        "rotor": {
+          "stage_index": 30,
+          "blade_count": 64,
+          "hub_radius_mm": 368.895,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 54.959,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 370.395,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.406,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 31,
+        "rotor_axial_station_mm": 3249.0,
+        "stator_axial_station_mm": 3303.15,
+        "rotor": {
+          "stage_index": 31,
+          "blade_count": 64,
+          "hub_radius_mm": 369.49,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 55.008,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 370.99,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.431,
+          "axial_thickness_mm": 38.0
+        }
+      },
+      {
+        "stage_index": 32,
+        "rotor_axial_station_mm": 3357.3,
+        "stator_axial_station_mm": 3411.45,
+        "rotor": {
+          "stage_index": 32,
+          "blade_count": 64,
+          "hub_radius_mm": 370.081,
+          "tip_radius_mm": 412.5,
+          "disk_thickness_mm": 45.0,
+          "shaft_bore_radius_mm": 125.0,
+          "blade": {
+            "root_chord_mm": 50.0,
+            "tip_chord_mm": 50.0,
+            "root_thickness_mm": 6.0,
+            "tip_thickness_mm": 3.5,
+            "root_stagger_deg": 55.057,
+            "tip_stagger_deg": 58.232,
+            "sweep_mm": 3.0,
+            "lean_deg": 0.0,
+            "root_fillet_mm": 0.0,
+            "tip_clearance_mm": 2.5
+          }
+        },
+        "stator": {
+          "vane_count": 66,
+          "hub_radius_mm": 371.581,
+          "tip_radius_mm": 415.0,
+          "casing_inner_radius_mm": 415.0,
+          "casing_outer_radius_mm": 455.0,
+          "chord_mm": 47.4,
+          "thickness_mm": 4.8,
+          "stagger_deg": 38.456,
+          "axial_thickness_mm": 38.0
+        }
+      }
+    ]
+  },
+  "blade_attachment": {
+    "dovetail_depth_mm": 0.0,
+    "dovetail_neck_width_mm": 0.0,
+    "dovetail_base_width_mm": 0.0,
+    "socket_clearance_mm": 0.0
+  }
+}

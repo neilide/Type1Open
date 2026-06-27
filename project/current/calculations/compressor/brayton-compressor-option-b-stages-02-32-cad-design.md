@@ -1,5 +1,8 @@
 # Brayton Compressor Option B Stages 02-32 CAD Design
 
+> **Record status: superseded for go-forward design.** Option B / single-motor-per-train baseline (TF-SPEC-000007). Active authority: **TF-SPEC-000009** — **6 installed / 4 running / 2 standby**, **17 stage cassettes**, **one embedded motor per stage**.
+
+
 Serial: `TF-CADREC-000002`
 Status: `ready-for-review`
 Source artifacts: `TF-CALC-000025`, `TF-CADREC-000001`, Round 31 Stage 01 SolidWorks bridge result

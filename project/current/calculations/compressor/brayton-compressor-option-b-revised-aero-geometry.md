@@ -1,5 +1,8 @@
 # Brayton Compressor Option B Revised Aero Geometry
 
+> **Record status: superseded for go-forward design.** Option B / single-motor-per-train baseline (TF-SPEC-000007). Active authority: **TF-SPEC-000009** — **6 installed / 4 running / 2 standby**, **17 stage cassettes**, **one embedded motor per stage**.
+
+
 Serial: `TF-CALC-000025`
 Status: ready-for-review
 Source artifacts: `TF-SPEC-000007`, `TF-CALC-000019`, `TF-CALC-000022`

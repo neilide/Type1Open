@@ -1,0 +1,45 @@
+{
+  "project_name": "TurboForge_Cassette_Compressor_Stage_01_MotorSection_V01",
+  "machine_type": "axial_compressor",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "solidworks": {
+    "visible": true,
+    "save_native": true,
+    "export_parasolid": true,
+    "output_directory": "C:/Software Dev/AutoWorks/project/current/CAD files"
+  },
+  "cad_construction": {
+    "mode": "cassette_motor_section"
+  },
+  "motor_section": {
+    "stage_index": 1,
+    "active_stack_length_mm": 95.0,
+    "stage_pitch_mm": 110.0,
+    "hub_outer_radius_mm": 337.5,
+    "motor_outer_limit_radius_mm": 302.5,
+    "stator_inner_radius_mm": 110.0,
+    "stator_outer_radius_mm": 250.0,
+    "stator_slot_count": 36,
+    "stator_yoke_outer_radius_mm": 188.0,
+    "stator_tooth_tip_width_mm": 24.0,
+    "winding_inner_radius_mm": 194.0,
+    "winding_outer_radius_mm": 244.0,
+    "rotor_inner_radius_mm": 252.0,
+    "rotor_bar_count": 46,
+    "rotor_bar_outer_radius_mm": 278.0,
+    "rotor_bar_width_mm": 8.0,
+    "rotor_backiron_outer_radius_mm": 292.0,
+    "retaining_sleeve_outer_radius_mm": 300.0,
+    "end_ring_axial_each_mm": 10.0,
+    "end_ring_inner_radius_mm": 254.0,
+    "end_ring_outer_radius_mm": 278.0,
+    "model_coils_as_solid": true,
+    "model_laminations_as_solid": true,
+    "include_air_gap_reference_surfaces": true,
+    "include_winding_pack_solids": true,
+    "include_rotor_bar_solids": true
+  }
+}

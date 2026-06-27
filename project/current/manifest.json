@@ -2,7 +2,7 @@
   "schemaVersion": "0.1",
   "projectName": "Civilization Engine",
   "generatedAt": "2026-06-12T23:06:34.964Z",
-  "updatedAt": "2026-06-13T23:12:00.000Z",
+  "updatedAt": "2026-06-27T18:46:31.885413+00:00",
   "entries": [
     {
       "serial": "TF-PROJ-000001",
@@ -99,7 +99,7 @@
       ],
       "generatedAt": "2026-06-12T23:18:00.000Z",
       "status": "ready-for-review",
-      "description": "Closed helium Brayton power conversion system specification."
+      "description": "Closed helium Brayton power conversion system specification. Compressor package references active TF-SPEC-000009 cassette architecture (6 installed / 4 running)."
     },
     {
       "serial": "TF-SPEC-000007",
@@ -126,8 +126,8 @@
         "TF-CALC-000025"
       ],
       "generatedAt": "2026-06-13T13:04:00.000Z",
-      "status": "ready-for-review",
-      "description": "ElectricCompressorTrain component specification selecting the Option B commercial-electric compressor baseline, revised 32-stage aero geometry, CAD-readiness gate, and rejected turbine-driven high-RPM compressor contingencies."
+      "status": "superseded",
+      "description": "Superseded ElectricCompressorTrain / Option B single-motor-per-train specification. Historical reference for 20-32 stage Option B aero geometry, trade-space, and stack CAD only. Active compressor and embedded-motor design authority is TF-SPEC-000009 (CassetteCompressorTrain)."
     },
     {
       "serial": "TF-SPEC-000008",
@@ -155,6 +155,29 @@
       "description": "HeliumTurbineGeneratorTrain component specification for the preferred three-train direct-speed turbine package with active 12-stage geometry baseline and pre-CAD turbine map, blade-detail, rotor-dynamic, overspeed, casing, and clearance boundaries."
     },
     {
+      "serial": "TF-SPEC-000009",
+      "type": "specification",
+      "path": "systems/civilization-engine/specifications/cassette-compressor-train-spec.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000006",
+        "TF-SPEC-000007",
+        "TF-CALC-000001",
+        "TF-CALC-000005",
+        "TF-CALC-000012",
+        "TF-CALC-000031",
+        "TF-CALC-000032",
+        "TF-CALC-000033",
+        "TF-CALC-000035",
+        "TF-CALC-000036",
+        "TF-CALC-000037",
+        "TF-CALC-000038"
+      ],
+      "generatedAt": "2026-06-14T21:22:00.000Z",
+      "status": "ready-for-review",
+      "description": "Active CassetteCompressorTrain component specification: 6 installed / 4 running, 17-stage cassette architecture with one 4.16 kV embedded induction motor per stage. Supersedes TF-SPEC-000007 for compressor train and motor-per-stage design decisions."
+    },
+    {
       "serial": "TF-CALC-000001",
       "type": "calculation_report",
       "path": "calculations/compressor/brayton-compressor-first-pass.md",
@@ -166,7 +189,7 @@
       ],
       "generatedAt": "2026-06-13T12:23:00.000Z",
       "status": "ready-for-review",
-      "description": "First-pass helium Brayton compressor thermodynamic and conceptual sizing check."
+      "description": "Shared loop thermodynamic first pass; per-train values superseded by TF-CALC-000031 cassette 6 installed / 4 running basis under TF-SPEC-000009."
     },
     {
       "serial": "TF-CALC-000002",
@@ -186,8 +209,8 @@
         "TF-CALC-000025"
       ],
       "generatedAt": "2026-06-13T12:45:00.000Z",
-      "status": "ready-for-review",
-      "description": "First-pass helium Brayton compressor full-scale trade-space pain chart with speed, diameter, electrical-drive feasibility, public motor feasibility, Option B physical geometry, mean-line blade-CAD readiness gate, and revised 32-stage aero geometry baseline."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. First-pass helium Brayton compressor full-scale trade-space pain chart with speed, diameter, electrical-drive feasibility, public motor feasibility, Option B physical geometry, mean-line blade-CAD readiness gate, and revised 32-stage aero geometry baseline."
     },
     {
       "serial": "TF-CALC-000003",
@@ -200,8 +223,8 @@
         "TF-SPEC-000007"
       ],
       "generatedAt": "2026-06-13T13:04:00.000Z",
-      "status": "ready-for-review",
-      "description": "Generated Brayton compressor parametric sweep results with selected compact-baseline closeout values."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Generated Brayton compressor parametric sweep results with selected compact-baseline closeout values."
     },
     {
       "serial": "TF-CALC-000004",
@@ -214,8 +237,8 @@
         "TF-CALC-000003"
       ],
       "generatedAt": "2026-06-13T13:04:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor additive-manufactured rotor material, effective mass, shaft, bearing, stored-energy, critical-speed target, thrust, and overspeed first-pass model."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor additive-manufactured rotor material, effective mass, shaft, bearing, stored-energy, critical-speed target, thrust, and overspeed first-pass model."
     },
     {
       "serial": "TF-CALC-000005",
@@ -230,8 +253,8 @@
         "TF-CALC-000012"
       ],
       "generatedAt": "2026-06-13T13:04:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor motor-generator voltage, current, topology, cooling, heat rejection, trip behavior, electrical-drive feasibility, and public motor feasibility first-pass model."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor motor-generator voltage, current, topology, cooling, heat rejection, trip behavior, electrical-drive feasibility, and public motor feasibility first-pass model."
     },
     {
       "serial": "TF-CALC-000006",
@@ -244,8 +267,8 @@
         "TF-CALC-000003"
       ],
       "generatedAt": "2026-06-13T13:04:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor normalized map, operating-line, surge, choke, and efficiency first-pass model."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor normalized map, operating-line, surge, choke, and efficiency first-pass model."
     },
     {
       "serial": "TF-CALC-000007",
@@ -258,8 +281,8 @@
         "TF-CALC-000003"
       ],
       "generatedAt": "2026-06-13T13:33:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor blade row, annulus, pitch, chord, solidity, and stage axial pitch first-pass geometry report."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor blade row, annulus, pitch, chord, solidity, and stage axial pitch first-pass geometry report."
     },
     {
       "serial": "TF-CALC-000008",
@@ -272,8 +295,8 @@
         "TF-CALC-000007"
       ],
       "generatedAt": "2026-06-13T13:33:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor rotor stack, stage module, shaft/drum, additive-manufacturing module grouping, and interface geometry first-pass report."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor rotor stack, stage module, shaft/drum, additive-manufacturing module grouping, and interface geometry first-pass report."
     },
     {
       "serial": "TF-CALC-000009",
@@ -286,8 +309,8 @@
         "TF-CALC-000008"
       ],
       "generatedAt": "2026-06-13T13:33:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor casing bore, clearance, pressure-envelope scale check, casing length, plenum, access, and instrumentation geometry first-pass report."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor casing bore, clearance, pressure-envelope scale check, casing length, plenum, access, and instrumentation geometry first-pass report."
     },
     {
       "serial": "TF-CALC-000010",
@@ -300,8 +323,8 @@
         "TF-CALC-000005"
       ],
       "generatedAt": "2026-06-13T16:12:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor electrical-drive industry feasibility screen for MW/MVA, motor voltage, output frequency, topology, trips, and compressor-speed implications."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor electrical-drive industry feasibility screen for MW/MVA, motor voltage, output frequency, topology, trips, and compressor-speed implications."
     },
     {
       "serial": "TF-CALC-000011",
@@ -331,8 +354,8 @@
         "TF-CALC-000010"
       ],
       "generatedAt": "2026-06-13T16:29:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor public motor feasibility screen for power/speed envelopes, train count, and motor-first compressor architecture implications."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor public motor feasibility screen for power/speed envelopes, train count, and motor-first compressor architecture implications."
     },
     {
       "serial": "TF-CALC-000013",
@@ -345,8 +368,8 @@
         "TF-CALC-000012"
       ],
       "generatedAt": "2026-06-13T16:45:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor architecture A-vs-B recommendation comparing many high-speed low-power trains against fewer lower-speed high-power trains and selecting the lower-speed Option B corridor."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor architecture A-vs-B recommendation comparing many high-speed low-power trains against fewer lower-speed high-power trains and selecting the lower-speed Option B corridor."
     },
     {
       "serial": "TF-CALC-000014",
@@ -435,8 +458,8 @@
         "TF-CALC-000013"
       ],
       "generatedAt": "2026-06-13T16:58:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor Option B physical geometry first pass selecting a 0.825 m, 20-stage, 6500 RPM compressor with blade counts, rotor envelope, casing envelope, and package size."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor Option B physical geometry first pass selecting a 0.825 m, 20-stage, 6500 RPM compressor with blade counts, rotor envelope, casing envelope, and package size."
     },
     {
       "serial": "TF-CALC-000020",
@@ -479,8 +502,8 @@
         "TF-CALC-000019"
       ],
       "generatedAt": "2026-06-13T17:22:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor Option B mean-line and velocity-triangle screen closing first-pass blade-CAD prerequisites and identifying the 20-stage geometry as not ready for real 3D blade CAD."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor Option B mean-line and velocity-triangle screen closing first-pass blade-CAD prerequisites and identifying the 20-stage geometry as not ready for real 3D blade CAD."
     },
     {
       "serial": "TF-CALC-000023",
@@ -536,8 +559,8 @@
         "TF-CALC-000022"
       ],
       "generatedAt": "2026-06-13T19:12:00.000Z",
-      "status": "ready-for-review",
-      "description": "Brayton compressor Option B revised aero geometry selecting a 32-stage, 110 m/s, tight-annulus compressor baseline for non-build conceptual 3D blade surface CAD."
+      "status": "superseded",
+      "description": "Superseded Option B / single-motor-per-train artifact. Brayton compressor Option B revised aero geometry selecting a 32-stage, 110 m/s, tight-annulus compressor baseline for non-build conceptual 3D blade surface CAD."
     },
     {
       "serial": "TF-CALC-000026",
@@ -617,6 +640,125 @@
       "description": "Brayton turbine casing thermal-growth, tip-clearance, seal-volume, and inspection-access placeholder for conceptual internal CAD reservations."
     },
     {
+      "serial": "TF-CALC-000031",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-6x4-motor-rotor-sweet-spot.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000007",
+        "TF-CALC-000001",
+        "TF-CALC-000002",
+        "TF-CALC-000003",
+        "TF-CALC-000004",
+        "TF-CALC-000005",
+        "TF-CALC-000012",
+        "TF-CALC-000013",
+        "TF-CALC-000025"
+      ],
+      "generatedAt": "2026-06-14T21:32:00.000Z",
+      "status": "ready-for-review",
+      "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). Cassette compressor 6 installed / 4 running motor-rotor sweet-spot study selecting the 17-stage, 6500 RPM, 0.90 m tip diameter basis."
+    },
+    {
+      "serial": "TF-CALC-000032",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-embedded-stage-motor-pole-sizing.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-CALC-000005",
+        "TF-CALC-000012",
+        "TF-CALC-000031"
+      ],
+      "generatedAt": "2026-06-14T21:32:00.000Z",
+      "status": "ready-for-review",
+      "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). Embedded stage motor pole-sizing screen comparing radial-flux and axial-flux cassette motor packages and selecting the 4.16 kV radial-flux induction basis."
+    },
+    {
+      "serial": "TF-CALC-000033",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-cassette-induction-motor-design.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000005",
+        "TF-CALC-000012",
+        "TF-CALC-000031",
+        "TF-CALC-000032"
+      ],
+      "generatedAt": "2026-06-14T21:32:00.000Z",
+      "status": "ready-for-review",
+      "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). Cassette induction motor first design pass for the 5.10 MWe, 4.16 kV, 6500 RPM radial-flux annular stage motor with slip, winding, packaging, rotor-loss, and cooling placeholders."
+    },
+    {
+      "serial": "TF-CALC-000034",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-cassette-bearing-design.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000004",
+        "TF-CALC-000031"
+      ],
+      "generatedAt": "2026-06-14T21:32:00.000Z",
+      "status": "superseded",
+      "description": "Superseded cassette AMB pass; fluid-film bearing baseline now in TF-SPEC-000009. Superseded cassette active magnetic bearing and touchdown-bearing first design pass for the earlier 10.6 t, 217 MJ compressor rotor placeholder; TF-SPEC-000009 now carries a measured-blisk-mass fluid-film bearing baseline."
+    },
+    {
+      "serial": "TF-CALC-000035",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-cassette-motor-section-design.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000031",
+        "TF-CALC-000032",
+        "TF-CALC-000033"
+      ],
+      "generatedAt": "2026-06-14T22:23:00.000Z",
+      "status": "ready-for-review",
+      "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). Cassette motor rotor/stator section first-pass design splitting stationary stator hardware from rotating induction rotor hardware and selecting a low-slip rotor-heat target."
+    },
+    {
+      "serial": "TF-CALC-000036",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-cassette-induction-motor-geometry.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000033",
+        "TF-CALC-000035"
+      ],
+      "generatedAt": "2026-06-15T00:50:00.000Z",
+      "status": "ready-for-review",
+      "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). Cassette 3-phase, 2-pole induction motor geometry screen selecting a 36-slot stator and 46-bar squirrel-cage rotor CAD seed while flagging compact-stack electrical loading and rotor back-iron saturation risk."
+    },
+    {
+      "serial": "TF-CALC-000037",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-cassette-stator-unit-cell-iteration.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000036"
+      ],
+      "generatedAt": "2026-06-16T10:15:00.000Z",
+      "status": "ready-for-review",
+      "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). Cassette stator unit-cell iteration defining a 3-tooth / 2-slot review coupon with tooth shoes, tooth stems, slot liners, wedges, solid winding-pack placeholders, lamination witness lines, and first visual/numeric gates."
+    },
+    {
+      "serial": "TF-CALC-000038",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-cassette-stator-winding-layout.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000036"
+      ],
+      "generatedAt": "2026-06-17T12:00:00.000Z",
+      "status": "ready-for-review",
+      "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). First cassette stator coil-to-slot wiring map for the 36-slot, 2-pole, 3-phase double-layer lap winding with Mermaid diagrams, A1-A12/B1-B12/C1-C12 coil tables, and conceptual wye termination."
+    },
+    {
       "serial": "TF-CADREC-000001",
       "type": "cad_recipe",
       "path": "cad-recipes/compressor/option-b-revised-aero.recipe.json",
@@ -628,8 +770,8 @@
         "TF-CALC-000025"
       ],
       "generatedAt": "2026-06-13T19:18:00.000Z",
-      "status": "ready-for-review",
-      "description": "Public-domain conceptual SolidWorks bridge recipe for the Option B revised aero compressor representative rotor row."
+      "status": "superseded",
+      "description": "Superseded Option B CAD recipe. Active cassette CAD: TF-CADREC-000004/000005. Public-domain conceptual SolidWorks bridge recipe for the Option B revised aero compressor representative rotor row."
     },
     {
       "serial": "TF-CADREC-000002",
@@ -641,8 +783,128 @@
         "TF-CALC-000025"
       ],
       "generatedAt": "2026-06-13T23:12:00.000Z",
+      "status": "superseded",
+      "description": "Superseded Option B CAD recipe. Active cassette CAD: TF-CADREC-000004/000005. Stage-specific integrated-blisk CAD request set for Option B compressor stages 02-32."
+    },
+    {
+      "serial": "TF-CADREC-000003",
+      "type": "cad_recipe",
+      "path": "cad-recipes/compressor/stack-assembly/option-b-32-stage-rotor-stator-stack-solidworks-request.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-CADREC-000001",
+        "TF-CADREC-000002",
+        "TF-CALC-000025"
+      ],
+      "generatedAt": "2026-06-14T01:36:56.000Z",
+      "status": "superseded",
+      "description": "Superseded Option B CAD recipe. Active cassette CAD: TF-CADREC-000004/000005. SolidWorks stack assembly request for 32 rotor rows and 32 lofted stator rows with four stage-module subassemblies."
+    },
+    {
+      "serial": "TF-CADREC-000004",
+      "type": "cad_recipe",
+      "path": "cad-recipes/compressor/cassette-stage-01/cassette-stage-01-motor-section-solidworks-request.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000035",
+        "TF-CALC-000036"
+      ],
+      "generatedAt": "2026-06-15T00:50:00.000Z",
       "status": "ready-for-review",
-      "description": "Stage-specific integrated-blisk CAD request set for Option B compressor stages 02-32."
+      "description": "Active go-forward cassette CAD under TF-SPEC-000009. Conceptual SolidWorks bridge request for the cassette Stage 01 induction motor section using calculated stator teeth, winding-pack solids, squirrel-cage rotor bars, end rings, back iron, and retaining sleeve."
+    },
+    {
+      "serial": "TF-CADREC-000005",
+      "type": "cad_recipe",
+      "path": "cad-recipes/compressor/cassette-stage-01/cassette-stage-01-stator-unit-cell-solidworks-request.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000036",
+        "TF-CALC-000037"
+      ],
+      "generatedAt": "2026-06-16T10:15:00.000Z",
+      "status": "ready-for-review",
+      "description": "Active go-forward cassette CAD under TF-SPEC-000009. Conceptual SolidWorks bridge request for the cassette Stage 01 stator unit-cell review coupon using three teeth, two lined slots, tooth shoes, wedges, solid winding-pack placeholders, and lamination witness lines."
+    },
+    {
+      "serial": "TF-GEOMIR-000001",
+      "type": "geometry_ir",
+      "path": "cad-recipes/compressor/cassette-stage-01/stator-lamination-minimal.geometry-ir.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000036",
+        "TF-CADREC-000005"
+      ],
+      "generatedAt": "2026-06-27T18:46:31.885413+00:00",
+      "status": "ready-for-review",
+      "description": "Geometry IR v1 pilot for cassette Stage 01 stator full-ring lamination sheet (36-slot body-only slot profile)."
+    },
+    {
+      "serial": "TF-CADREC-000006",
+      "type": "cad_recipe",
+      "path": "cad-recipes/compressor/cassette-stage-01/cassette-stage-01-stator-lamination-kernel-release-solidworks-request.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-GEOMIR-000001",
+        "TF-SPEC-000009"
+      ],
+      "generatedAt": "2026-06-27T18:46:31.885413+00:00",
+      "status": "ready-for-review",
+      "description": "SolidWorks kernel_geometry_release request importing geometry-kernels STEP output for cassette Stage 01 stator lamination sheet native release."
+    },
+    {
+      "serial": "TF-GEOM-000001",
+      "type": "geometry_metrics",
+      "path": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination/metrics.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-GEOMIR-000001"
+      ],
+      "generatedAt": "2026-06-27T18:46:31.885413+00:00",
+      "status": "ready-for-review",
+      "description": "Kernel-generated mass, volume, bounding box, and slot-count metrics for cassette Stage 01 stator lamination sheet pilot build."
+    },
+    {
+      "serial": "TF-GEOM-000002",
+      "type": "step",
+      "path": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination/part.step",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-GEOMIR-000001"
+      ],
+      "generatedAt": "2026-06-27T18:46:31.885413+00:00",
+      "status": "ready-for-review",
+      "description": "Kernel-authored STEP export for cassette Stage 01 stator lamination sheet."
+    },
+    {
+      "serial": "TF-GEOM-000003",
+      "type": "stl",
+      "path": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination/part.stl",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-GEOMIR-000001"
+      ],
+      "generatedAt": "2026-06-27T18:46:31.885413+00:00",
+      "status": "ready-for-review",
+      "description": "Kernel-authored STL export for cassette Stage 01 stator lamination sheet preview and analysis handoff."
+    },
+    {
+      "serial": "TF-GEOM-000004",
+      "type": "geometry_manifest",
+      "path": "geometry-manifests/compressor/cassette-stage-01-stator-lamination.geometry-manifest.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-GEOMIR-000001",
+        "TF-GEOM-000001",
+        "TF-GEOM-000002",
+        "TF-GEOM-000003"
+      ],
+      "generatedAt": "2026-06-27T18:46:31.885413+00:00",
+      "status": "ready-for-review",
+      "description": "Geometry manifest linking cassette Stage 01 stator lamination Geometry IR to kernel STEP/STL/metrics outputs."
     },
     {
       "serial": "TF-CADREC-HIST-000001",
@@ -653,8 +915,8 @@
         "TF-CADREC-000001"
       ],
       "generatedAt": "2026-06-13T19:25:30.000Z",
-      "status": "ready-for-review",
-      "description": "Revision history and SolidWorks bridge interaction notes for the successful Option B representative rotor-row CAD run."
+      "status": "superseded",
+      "description": "Superseded Option B CAD recipe. Active cassette CAD: TF-CADREC-000004/000005. Revision history and SolidWorks bridge interaction notes for the successful Option B representative rotor-row CAD run."
     },
     {
       "serial": "TF-APPROVAL-000001",
@@ -681,7 +943,8 @@
         "TF-SPEC-000005",
         "TF-SPEC-000006",
         "TF-SPEC-000007",
-        "TF-SPEC-000008"
+        "TF-SPEC-000008",
+        "TF-SPEC-000009"
       ],
       "generatedAt": "2026-06-12T23:06:34.964Z",
       "status": "ready-for-review",

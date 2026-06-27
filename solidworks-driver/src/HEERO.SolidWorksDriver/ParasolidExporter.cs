@@ -29,6 +29,93 @@ public sealed class ParasolidExporter
                 Path.Combine(printerDirectory, "COMP_STAGE_01_INTEGRATED_BLISK_1_10_PRINT.stl"));
         }
 
+        if (request.CadConstruction.Mode == "compressor_stack_assembly")
+        {
+            var stackName = request.PhysicalAssembly.Enabled
+                ? $"COMPRESSOR_OPTION_B_STAGE_{request.PhysicalAssembly.RepresentativeStartStageIndex:00}_{request.PhysicalAssembly.RepresentativeEndStageIndex:00}_PHYSICAL_ASSEMBLY_MODULE"
+                : "COMPRESSOR_OPTION_B_32_STAGE_ROTOR_STATOR_STACK";
+            var assembly = Path.Combine(outputDirectory, $"{stackName}.SLDASM");
+            return new CadOutputPaths(
+                outputDirectory,
+                Path.Combine(outputDirectory, "rotor rows", "COMP_STAGE_01_INTEGRATED_BLISK.SLDPRT"),
+                null,
+                assembly,
+                Path.Combine(outputDirectory, $"{stackName}.x_t"),
+                Path.Combine(stlDirectory, $"{stackName}.stl"),
+                null,
+                printerDirectory,
+                null,
+                null);
+        }
+
+        if (request.CadConstruction.Mode == "cassette_motor_section")
+        {
+            var stageId = request.MotorSection.StageIndex.ToString("00");
+            if (request.MotorSection.BuildScope == "stator_unit_cell")
+            {
+                var unitCellAssembly = Path.Combine(outputDirectory, $"COMP_STAGE_{stageId}_STATOR_UNIT_CELL_REVIEW.SLDASM");
+                var laminationSheet = Path.Combine(outputDirectory, $"COMP_STAGE_{stageId}_STATOR_LAMINATION_SHEET.SLDPRT");
+                var slotCoil = Path.Combine(outputDirectory, $"COMP_STAGE_{stageId}_STATOR_SLOT_COIL.SLDPRT");
+                return new CadOutputPaths(
+                    outputDirectory,
+                    slotCoil,
+                    laminationSheet,
+                    unitCellAssembly,
+                    Path.Combine(outputDirectory, $"COMP_STAGE_{stageId}_STATOR_UNIT_CELL_REVIEW.x_t"),
+                    Path.Combine(stlDirectory, $"COMP_STAGE_{stageId}_STATOR_UNIT_CELL_REVIEW.stl"),
+                    null,
+                    printerDirectory,
+                    null,
+                    null);
+            }
+
+            if (request.MotorSection.BuildScope == "stator_lamination_sheet")
+            {
+                var laminationSheet = Path.Combine(outputDirectory, $"COMP_STAGE_{stageId}_STATOR_FULL_RING_LAMINATION_SHEET.SLDPRT");
+                return new CadOutputPaths(
+                    outputDirectory,
+                    laminationSheet,
+                    laminationSheet,
+                    laminationSheet,
+                    Path.Combine(outputDirectory, $"COMP_STAGE_{stageId}_STATOR_FULL_RING_LAMINATION_SHEET.x_t"),
+                    Path.Combine(stlDirectory, $"COMP_STAGE_{stageId}_STATOR_FULL_RING_LAMINATION_SHEET.stl"),
+                    null,
+                    printerDirectory,
+                    null,
+                    null);
+            }
+
+            var assembly = Path.Combine(outputDirectory, $"COMP_STAGE_{stageId}_CASSETTE_MOTOR_SECTION.SLDASM");
+            return new CadOutputPaths(
+                outputDirectory,
+                Path.Combine(outputDirectory, $"COMP_STAGE_{stageId}_INDUCTION_ROTOR_SECTION.SLDPRT"),
+                Path.Combine(outputDirectory, $"COMP_STAGE_{stageId}_MOTOR_STATOR_SECTION.SLDPRT"),
+                assembly,
+                Path.Combine(outputDirectory, $"COMP_STAGE_{stageId}_CASSETTE_MOTOR_SECTION.x_t"),
+                Path.Combine(stlDirectory, $"COMP_STAGE_{stageId}_CASSETTE_MOTOR_SECTION.stl"),
+                null,
+                printerDirectory,
+                null,
+                null);
+        }
+
+        if (request.CadConstruction.Mode == "kernel_geometry_release")
+        {
+            var partBasename = request.KernelRelease.PartBasename;
+            var nativePart = Path.Combine(outputDirectory, $"{partBasename}.SLDPRT");
+            return new CadOutputPaths(
+                outputDirectory,
+                nativePart,
+                nativePart,
+                nativePart,
+                Path.Combine(outputDirectory, $"{partBasename}.x_t"),
+                Path.Combine(stlDirectory, $"{partBasename}.stl"),
+                null,
+                printerDirectory,
+                null,
+                null);
+        }
+
         return new CadOutputPaths(
             outputDirectory,
             Path.Combine(outputDirectory, "COMP_STAGE_01_ROTOR.SLDPRT"),

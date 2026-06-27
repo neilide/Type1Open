@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turboforge.local/design-library/axial-compressor/parameters.schema.json",
+  "title": "Axial Compressor Module Parameters",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stageCount",
+    "rotor",
+    "stator",
+    "featureMaturity",
+    "seriesRollout"
+  ],
+  "properties": {
+    "stageCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rotor": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "bladeCount",
+        "tipRadiusMm",
+        "rootFilletMm"
+      ],
+      "properties": {
+        "bladeCount": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "tipRadiusMm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rootFilletMm": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "stator": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "vaneCount",
+        "casingInnerRadiusMm",
+        "casingOuterRadiusMm"
+      ],
+      "properties": {
+        "vaneCount": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "casingInnerRadiusMm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "casingOuterRadiusMm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "featureMaturity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "integratedRootFillet",
+        "statorVanePattern",
+        "statorSupportRing"
+      ],
+      "properties": {
+        "integratedRootFillet": {
+          "enum": [
+            "experimental",
+            "single_part_proven",
+            "series_proven",
+            "production_ready"
+          ]
+        },
+        "statorVanePattern": {
+          "enum": [
+            "experimental",
+            "single_part_proven",
+            "series_proven",
+            "production_ready"
+          ]
+        },
+        "statorSupportRing": {
+          "enum": [
+            "experimental",
+            "single_part_proven",
+            "series_proven",
+            "production_ready"
+          ]
+        }
+      }
+    },
+    "seriesRollout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skipExperimentalFeatures",
+        "representativeStageIndices"
+      ],
+      "properties": {
+        "skipExperimentalFeatures": {
+          "type": "boolean"
+        },
+        "allowExperimentalFeatureOverride": {
+          "type": "boolean"
+        },
+        "representativeStageIndices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

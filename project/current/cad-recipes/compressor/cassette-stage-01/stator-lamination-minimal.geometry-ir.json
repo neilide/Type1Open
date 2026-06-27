@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET",
+  "backend": "build123d",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "coordinateSystem": {
+    "origin": "machine_center",
+    "sketchPlane": "front_xy",
+    "extrudeAxis": "z_axial",
+    "polarMapping": {
+      "x": "radius_times_sin_angle",
+      "y": "radius_times_cos_angle"
+    }
+  },
+  "material": {
+    "name": "M19 silicon steel lamination",
+    "densityKgM3": 7850.0
+  },
+  "operations": [
+    {
+      "op": "annulus_extrude",
+      "id": "lamination_annulus",
+      "innerRadiusMm": 110.0,
+      "outerRadiusMm": 250.0,
+      "thicknessMm": 0.35,
+      "midPlane": true
+    },
+    {
+      "op": "polar_profile_cut",
+      "id": "stator_slot_seed",
+      "centerAngleDeg": 0.0,
+      "arcSegments": 8,
+      "throughAll": true,
+      "segments": [
+        {
+          "kind": "radial_line",
+          "angleDeg": -2.407,
+          "startRadiusMm": 188.0,
+          "endRadiusMm": 242.0
+        },
+        {
+          "kind": "concentric_arc",
+          "startAngleDeg": -2.407,
+          "endAngleDeg": 2.407,
+          "radiusMm": 242.0
+        },
+        {
+          "kind": "radial_line",
+          "angleDeg": 2.407,
+          "startRadiusMm": 242.0,
+          "endRadiusMm": 188.0
+        },
+        {
+          "kind": "concentric_arc",
+          "startAngleDeg": 2.407,
+          "endAngleDeg": -2.407,
+          "radiusMm": 188.0
+        }
+      ]
+    },
+    {
+      "op": "circular_pattern",
+      "id": "stator_slot_pattern",
+      "targetOpId": "stator_slot_seed",
+      "count": 36,
+      "fullAngleDeg": 360.0,
+      "axis": "z"
+    }
+  ],
+  "validationHints": {
+    "expectedSlotCount": 36,
+    "goldenMassKg": 0.047,
+    "goldenMassToleranceFraction": 0.35,
+    "boundingBoxMm": {
+      "xMin": -250.0,
+      "xMax": 250.0,
+      "yMin": -250.0,
+      "yMax": 250.0,
+      "zMin": -0.2,
+      "zMax": 0.2
+    }
+  },
+  "provenance": {
+    "sourceRequest": "project/current/cad-recipes/compressor/cassette-stage-01/cassette-stage-01-stator-full-ring-lamination-sheet-solidworks-request.json",
+    "notes": "Project-local Geometry IR for cassette stage 01 stator lamination sheet pilot."
+  }
+}

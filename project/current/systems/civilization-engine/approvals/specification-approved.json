@@ -11,7 +11,9 @@
     "TF-SPEC-000004",
     "TF-SPEC-000005",
     "TF-SPEC-000006",
-    "TF-SPEC-000007"
+    "TF-SPEC-000007",
+    "TF-SPEC-000008",
+    "TF-SPEC-000009"
   ],
-  "notes": "Previously approved specification set has been extended with TF-SPEC-000007. Review and approve the ElectricCompressorTrain component specification before treating this gate as approved again."
+  "notes": "Previously approved specification set has been extended through TF-SPEC-000009. TF-SPEC-000009 (CassetteCompressorTrain) is the sole active compressor design authority: 6 installed / 4 running / 2 standby, 17 stage cassettes, one 4.16 kV embedded motor per stage. TF-SPEC-000007 (ElectricCompressorTrain / Option B) and linked Option B calculations/CAD (TF-CALC-000002 through TF-CALC-000025 except shared/rejected items; TF-CADREC-000001 through TF-CADREC-000003) are superseded historical references. See calculations/compressor/README.md and cad-recipes/compressor/README.md. TF-SPEC-000008 remains the active turbine-side component spec."
 }

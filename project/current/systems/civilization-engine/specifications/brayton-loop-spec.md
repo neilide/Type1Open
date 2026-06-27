@@ -188,6 +188,8 @@ If a simulation or layout needs a reactor heat-source size proxy, it must use a 
 
 ## 7. Compressor Package
 
+> **Active component specification:** `TF-SPEC-000009` (`CassetteCompressorTrain`) — `17` stage cassettes, **one embedded induction motor per stage**. **`TF-SPEC-000007` (`ElectricCompressorTrain` / Option B single-motor train) is superseded** and kept only as a historical reference.
+
 ### 7.1 Configuration
 
 ```text
@@ -202,12 +204,13 @@ Four compressors normally share the required helium mass flow. Two standby compr
 
 ### 7.3 Compressor Drive
 
-Each compressor is electrically driven by a high-speed motor.
+Each running compressor train is electrically driven. The settled architecture uses **embedded stage motors** inside **`17` powered cassettes per train** (`TF-SPEC-000009`), not one external motor per whole compressor train.
 
 Preferred conceptual architecture:
 
 ```text
-Hermetic / canned / sealed electric compressor module
+Hermetic / canned / sealed cassette compressor module
+(one embedded induction motor per stage cassette)
 ```
 
 Design priorities:
@@ -220,16 +223,17 @@ Design priorities:
 - compressor trip isolation valves;
 - anti-surge bypass loop.
 
-Post-baseline turbine-driven contingency note: `TF-CALC-000024` screens and rejects both turbine-electric compressor power islands and direct turbine-compressor modules for the current path. The commercial-electric baseline remains lower-speed Option B. The compact `10,900 RPM` compressor remains a mechanical reference, but turbine-driven compressor drive should not be reopened unless a new cycle or controls reason justifies the added map-matching, rotor-dynamic, startup, bypass, anti-surge, overspeed, and trip-transient burden.
+Post-baseline turbine-driven contingency note: `TF-CALC-000024` screens and rejects both turbine-electric compressor power islands and direct turbine-compressor modules for the current path. The **active** commercial-electric baseline is the **cassette compressor** per `TF-SPEC-000009`. The earlier **Option B** single-motor train in `TF-SPEC-000007` is superseded. The compact `10,900 RPM` compressor remains a mechanical reference only.
 
 ### 7.4 Compressor Power
 
 ```text
-Total compressor electric load: 80-150 MWe
-Per running compressor load with four online: 20-40 MWe
+Total compressor electric load (4 running trains): ~347 MWe
+Per running compressor train (TF-SPEC-000009): ~86.7 MWe
+Per stage cassette motor (17 per train): ~5.10 MWe
 ```
 
-These are first-pass ranges. Actual values depend on mass flow, pressure ratio, compressor efficiency, recuperator performance, heat rejection temperature, and helium property modeling.
+These values follow the **`6` installed / `4` running / `2` standby** cassette basis in `TF-SPEC-000009`. Earlier first-pass ranges (`80-150 MWe` total, `20-40 MWe` per train) belonged to the superseded Option B single-motor train screen.
 
 ### 7.5 Compressor Control Modes
 
@@ -261,7 +265,7 @@ The current architecture defines the compressor train count, operating mode, pre
 - motor voltage/current;
 - cooling method details.
 
-These fields belong in a follow-on `ElectricCompressorTrain` component specification and should remain unresolved until the Brayton component schema and simulation scaffold exist.
+These fields belong in the follow-on **`CassetteCompressorTrain`** component specification (`TF-SPEC-000009`) and should remain unresolved until the Brayton component schema and simulation scaffold exist. Do not extend unresolved fields from the superseded **`ElectricCompressorTrain`** specification (`TF-SPEC-000007`).
 
 ## 8. Turbine-Generator Package
 
@@ -576,12 +580,12 @@ ColdRecuperatorSide
 SteamGeneratorOptional
 FinalHeliumCooler
 CompressorSuctionManifold
-ElectricCompressorTrain1
-ElectricCompressorTrain2
-ElectricCompressorTrain3
-ElectricCompressorTrain4
-ElectricCompressorTrain5
-ElectricCompressorTrain6
+CassetteCompressorTrain1
+CassetteCompressorTrain2
+CassetteCompressorTrain3
+CassetteCompressorTrain4
+CassetteCompressorTrain5
+CassetteCompressorTrain6
 CompressorDischargeManifold
 ReactorInletManifold
 HeliumInventoryControl

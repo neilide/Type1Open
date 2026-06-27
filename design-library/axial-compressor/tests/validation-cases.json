@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "0.1",
+  "moduleId": "axial-compressor",
+  "cases": [
+    {
+      "id": "feature-maturity-required",
+      "description": "Full stack rollout must declare feature maturity for root fillet, stator vane pattern, and stator support ring.",
+      "expected": "pass"
+    },
+    {
+      "id": "experimental-root-fillet-skipped",
+      "description": "When integrated root fillet maturity is experimental and skip_experimental_features is true, the SolidWorks driver must skip the root fillet during stack rollout.",
+      "expected": "pass"
+    },
+    {
+      "id": "representative-stages-present",
+      "description": "A full stack rollout must include representative stage indices that cover first, middle, transition, and final stage geometry.",
+      "expected": "pass",
+      "representativeStageIndices": [
+        1,
+        16,
+        20,
+        24,
+        32
+      ]
+    },
+    {
+      "id": "stator-support-ring-not-patterned",
+      "description": "Stator generation must copy only seed_vane bodies and add support_ring after vane body patterning.",
+      "expected": "pass"
+    },
+    {
+      "id": "stator-vane-envelope-inside-ring",
+      "description": "Stator vane tip radius must not exceed casing inner radius, and support ring axial depth must contain the vane axial envelope.",
+      "expected": "pass"
+    }
+  ]
+}

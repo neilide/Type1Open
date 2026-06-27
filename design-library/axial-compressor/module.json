@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "0.1",
+  "moduleId": "axial-compressor",
+  "moduleSerial": "TF-MOD-000001",
+  "name": "Axial Compressor Design Module",
+  "version": "0.1.0",
+  "maturity": "draft",
+  "description": "Generates specifications, calculations, CAD recipes, and analysis handoff artifacts for axial compressor rotor/stator conceptual design.",
+  "supportedDesignTargets": [
+    "compressor"
+  ],
+  "supportedWorkflowModes": [
+    "specification",
+    "planning",
+    "calculation",
+    "model",
+    "analysis"
+  ],
+  "supportedCadTargets": [
+    {
+      "driver": "solidworks",
+      "documentTypes": [
+        "part",
+        "assembly"
+      ],
+      "recipe": "solidworks.recipe.json"
+    }
+  ],
+  "parameterSchema": "parameters.schema.json",
+  "entrypoints": {
+    "readme": "README.md",
+    "cadRecipe": "solidworks.recipe.json",
+    "examples": "examples/",
+    "tests": "tests/"
+  },
+  "expectedArtifacts": [
+    "specification",
+    "calculation_report",
+    "cad_recipe",
+    "cad_part",
+    "cad_assembly",
+    "parasolid",
+    "stl",
+    "geometry_manifest",
+    "analysis_package"
+  ],
+  "provenance": {
+    "createdAt": "2026-06-14T00:00:00.000Z",
+    "createdBy": "TurboForge AI",
+    "sourceDocuments": [
+      "SPEC.md",
+      "PROJECT_LOG.md",
+      "project/current/specifications/CAD_learning_notes.md"
+    ],
+    "revisionHistory": [
+      {
+        "version": "0.1.0",
+        "date": "2026-06-14",
+        "reason": "Package compressor CAD lessons into a reusable module scaffold with rollout discipline."
+      }
+    ]
+  },
+  "validation": {
+    "status": "not_validated",
+    "lastRunId": null,
+    "lastRunAt": null,
+    "knownGoodExamples": [
+      "examples/option-b-stack-request.json"
+    ],
+    "requiredChecks": [
+      "schema_valid",
+      "recipe_valid",
+      "representative_stage_envelopes_valid",
+      "cad_build_completes",
+      "expected_outputs_exist"
+    ]
+  },
+  "limits": {
+    "supportedUnits": {
+      "length": [
+        "mm"
+      ],
+      "angle": [
+        "deg"
+      ]
+    },
+    "unsupportedFeatures": [
+      "build-ready compressor hardware",
+      "CFD-derived airfoils",
+      "FEA stress validation",
+      "rotor dynamics validation",
+      "casing thermal-growth validation"
+    ]
+  }
+}

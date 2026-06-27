@@ -93,6 +93,7 @@ TurboForge currently includes:
 - A .NET 6 Windows SolidWorks driver using SolidWorks COM automation.
 - Rotor, blade, and rotor assembly generation for the current compressor rotor path.
 - SolidWorks native output, Parasolid export, STL export, design justification output, build result output, and CAD learning notes.
+- A draft axial-compressor design module scaffold under `design-library/axial-compressor/`, including module metadata, parameter schema, SolidWorks recipe outline, example pointer, and validation cases.
 - Scaffolded FEA, CFD, and neutron transport job packages that write deterministic artifacts but do not yet run real solver physics.
 
 Important current limitation: the app has broader UI intent than implemented CAD capability. The only real CAD generation path today is the first-pass axial compressor rotor/assembly flow. Other design targets are product direction and UI scaffolding until their own validated modules exist.
@@ -466,7 +467,7 @@ Design modules should have maturity levels:
 - `certified`: user-approved as reusable for future work.
 - `deprecated`: replaced by a better module or no longer recommended.
 
-For the current compressor work, TurboForge should evolve from one fixed rotor request into an axial compressor design module. That module can own compressor-specific specifications, calculations, schemas, CAD recipes, examples, and validation history. Future modules should follow the same pattern for 2D CAD and diagram drivers, with Microsoft Visio Professional as the first diagram target for P&IDs, PFDs, electrical diagrams, loop sheets, and system diagrams.
+For the current compressor work, TurboForge is evolving from one fixed rotor request into an axial compressor design module. The first draft lives at `design-library/axial-compressor/` and owns compressor-specific module metadata, parameter schema, SolidWorks recipe outline, examples, validation cases, and rollout rules. Future modules should follow the same pattern for 2D CAD and diagram drivers, with Microsoft Visio Professional as the first diagram target for P&IDs, PFDs, electrical diagrams, loop sheets, and system diagrams.
 
 ## CAD Recipe Provenance And Part History
 
@@ -547,6 +548,18 @@ SolidWorks is the first-class CAD target. TurboForge should use SolidWorks autom
 - Simplified shells, envelopes, and lightweight representations.
 - Parasolid, STL, STEP, drawing, and other exports when supported.
 - Design tables or configuration-driven variants where useful.
+
+### Geometry IR And Kernel Authoring (Primary Path)
+
+TurboForge is adopting a **Geometry IR → Python kernel → artifact exports → browser preview → thin SolidWorks import** pipeline as the primary CAD authoring path for new work.
+
+- **Geometry IR** (`*.geometry-ir.json`, schema at `schemas/geometry-ir.schema.json`) is the language-neutral build recipe produced by calculations, agents, or human authors.
+- **geometry-kernels** (`geometry-kernels/`) validates IR and executes it through pluggable B-rep backends (first backend: `build123d`).
+- Kernel outputs are auditable files: `part.step`, `part.stl`, `metrics.json`, optional `preview.png`, and `kernel_build_result.json`.
+- **Browser preview** is served from the preserved Electron/Vite dev app at `/preview/geometry?artifactRoot=...` for agent-visible geometry feedback without SolidWorks viewport access.
+- **SolidWorks COM sketch authoring** remains available for legacy paths, but new releases should prefer `cad_construction.mode = kernel_geometry_release`, which imports kernel STEP and saves native `.SLDPRT`, Parasolid, and STL only.
+
+Do not merge Geometry IR into geometry manifests. IR is the build recipe; `geometry-manifests/` remains the output index for analysis and CAD handoff.
 
 Future CAD-related capabilities:
 

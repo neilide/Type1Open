@@ -4,7 +4,8 @@
   "recipeSerial": "TF-CADREC-000001",
   "generatedAt": "2026-06-13T19:18:00.000Z",
   "generatedBy": "TurboForge agent via SolidWorks bridge workflow",
-  "status": "ready-for-review",
+  "status": "superseded",
+  "designAuthorityNote": "Superseded by TF-SPEC-000009 cassette compressor CAD. Historical Option B 32-stage reference only.",
   "target": {
     "driver": "solidworks-driver",
     "documentType": "conceptual-public-domain-compressor-cad",
@@ -59,6 +60,13 @@
       "id": "option-b-revised-aero-geometry",
       "serial": "TF-CALC-000025",
       "path": "calculations/compressor/brayton-compressor-option-b-revised-aero-geometry.md",
+      "revision": "A"
+    },
+    {
+      "type": "calculation_report",
+      "id": "option-b-assembly-architecture",
+      "serial": "TF-CALC-000026",
+      "path": "calculations/compressor/brayton-compressor-assembly-architecture.md",
       "revision": "A"
     }
   ],
@@ -155,6 +163,24 @@
       "type": "design_remaining_rotor_rows",
       "status": "recipe-files-generated-not-built",
       "description": "Generate stage-specific integrated-blisk request files for stages 02-32 using the accepted Stage 01 construction method and the Option B revised aero annulus."
+    },
+    {
+      "id": "op-005",
+      "type": "build_compressor_stack_assembly",
+      "status": "bridge-succeeded-conceptual",
+      "description": "Build the 32-stage compressor as rotor row parts, lofted stator row parts, four 8-stage subassemblies, and a top SolidWorks assembly with Parasolid/STL exports."
+    },
+    {
+      "id": "op-006",
+      "type": "define_physical_assembly_architecture",
+      "status": "report-complete-not-cad-implemented",
+      "description": "Use TF-CALC-000026 to define horizontal split-casing/cartridge assembly, central torque path, rotor module pilots, stator carriers, inner shrouds, interstage seals, casing split placeholders, and calculated rotor/stator spacing before physical assembly CAD rollout."
+    },
+    {
+      "id": "op-007",
+      "type": "build_representative_physical_assembly_module",
+      "status": "bridge-succeeded-conceptual-not-interference-checked",
+      "description": "Build stages 01-04 as a representative physical assembly module with calculated 15 mm provisional axial gaps, stator inner shrouds, central torque path, rotor module pilots, face-coupling placeholders, stator carrier sleeves, seal lands, and stationary interstage seal placeholders."
     }
   ],
   "cadReadiness": {
@@ -165,24 +191,133 @@
       "CFD/FEA or equivalent solver evidence",
       "rotor dynamics",
       "casing clearance stack-up",
+      "physical assembly architecture implemented in CAD",
+      "central torque path and rotor module interface definition",
+      "stator inner shrouds and interstage leakage-control seals",
+      "row-by-row rotor/stator axial gap table",
       "material and inspection definition",
       "CAD recipe approval gate"
     ]
   },
+  "assemblyArchitecture": {
+    "status": "representative-module-built-conceptual-not-interference-checked",
+    "reportPath": "calculations/compressor/brayton-compressor-assembly-architecture.md",
+    "baseline": "horizontal split-casing or cartridge compressor with pre-balanced rotor drum/blisk modules on a central torque path",
+    "torquePath": {
+      "nominalTorqueNm": 84900,
+      "placeholderDiameterMm": 250,
+      "preferredInterface": "precision pilots plus bolted/curvic-style face coupling",
+      "rejectedAsBaseline": [
+        "long loose spline shaft through all disks",
+        "keyed disks",
+        "outer-stator-ring-only support"
+      ]
+    },
+    "rotorStatorGap": {
+      "basis": "calculated clearance stack-up, not midpoint CAD placement",
+      "provisionalColdAxialGapMm": 15.0,
+      "currentCadMidpointGapStatus": "conceptual placeholder, below provisional architecture gap"
+    },
+    "requiredNextCadFeatures": [
+      "central torque-path shaft or drum body",
+      "rotor module pilots and face-coupling placeholders",
+      "bearing journals and seal runners",
+      "stator outer carrier rings",
+      "stator inner shrouds or diaphragms",
+      "rotor seal lands",
+      "interstage seal placeholders",
+      "casing split and service-access placeholders",
+      "row-by-row axial spacing metadata"
+    ]
+  },
+  "physicalAssemblyModuleBuild": {
+    "status": "succeeded-conceptual-not-interference-checked",
+    "completedAt": "2026-06-14T14:25:00.000Z",
+    "requestPath": "cad-recipes/compressor/stack-assembly/option-b-stage-01-04-physical-module-solidworks-request.json",
+    "resultPath": "cad-recipes/compressor/stack-assembly/option-b-stage-01-04-physical-module-build_result.json",
+    "stageRange": "01-04",
+    "spacing": {
+      "stagePitchMm": 113.0,
+      "rotorStatorOffsetMm": 56.5,
+      "provisionalColdAxialGapMm": 15.0
+    },
+    "outputs": {
+      "assembly": "CAD files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.SLDASM",
+      "parasolid": "CAD files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.x_t",
+      "stl": "STL files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.stl",
+      "physicalAssemblyPart": "CAD files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/physical assembly/COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_PLACEHOLDERS.SLDPRT",
+      "rotorRowsDirectory": "CAD files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/rotor rows",
+      "statorRowsDirectory": "CAD files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/stator rows"
+    },
+    "counts": {
+      "rotorRows": 4,
+      "loftedStatorRows": 4,
+      "physicalAssemblyPlaceholderParts": 1,
+      "stageModules": 1,
+      "topAssemblyComponents": 1
+    },
+    "construction": "Rows are saved as separate integrated-blisk rotor and lofted stator parts. Physical-module stators add inner shrouds after vane copying and outer support-ring creation. A separate physical assembly placeholder part adds central torque path, module pilots, face-coupling placeholders, stator carrier sleeves, rotor seal lands, and stationary interstage seal placeholders.",
+    "warnings": [
+      "Optional high-radius casing/service marker ring extrusions were skipped after SolidWorks FeatureExtrusion2 returned null.",
+      "Curvic/Hirth teeth, split casing, seal teeth, brush/honeycomb details, pressure-boundary design, and interference validation remain placeholders or missing.",
+      "Full 32-stage physical assembly rollout remains blocked until the representative module is reviewed."
+    ]
+  },
   "remainingStageDesign": {
-    "status": "designed-not-built",
+    "status": "solidworks-built-conceptual-stack",
     "stageRange": "02-32",
     "requestDirectory": "cad-recipes/compressor/stages-02-32",
     "designReportPath": "calculations/compressor/brayton-compressor-option-b-stages-02-32-cad-design.md",
     "stageCount": 31,
     "construction": "single-row integrated_blisk requests using the accepted Stage 01 copied-body blisk construction, adjusted hub radius, and adjusted root stagger per stage",
     "notIncluded": [
-      "SolidWorks builds for stages 02-32",
-      "stator rows",
-      "full axial stack assembly",
-      "casing and interstage gaps in CAD",
-      "interference detection",
-      "solver-backed airfoil sections"
+      "true SolidWorks interference detection report",
+      "solver-backed airfoil sections",
+      "CFD/FEA validation",
+      "rotor dynamics and casing clearance growth validation"
     ]
+  },
+  "stackAssemblyBuild": {
+    "status": "succeeded-conceptual-not-interference-checked",
+    "completedAt": "2026-06-14T01:36:56.000Z",
+    "requestPath": "cad-recipes/compressor/stack-assembly/option-b-32-stage-rotor-stator-stack-solidworks-request.json",
+    "resultPath": "cad-recipes/compressor/stack-assembly/build_result.json",
+    "statorDesignPath": "calculations/compressor/brayton-compressor-option-b-stator-row-design.md",
+    "outputs": {
+      "assembly": "CAD files/TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01/COMPRESSOR_OPTION_B_32_STAGE_ROTOR_STATOR_STACK.SLDASM",
+      "parasolid": "CAD files/TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01/COMPRESSOR_OPTION_B_32_STAGE_ROTOR_STATOR_STACK.x_t",
+      "stl": "STL files/TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01/COMPRESSOR_OPTION_B_32_STAGE_ROTOR_STATOR_STACK.stl",
+      "rotorRowsDirectory": "CAD files/TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01/rotor rows",
+      "statorRowsDirectory": "CAD files/TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01/stator rows",
+      "stageModulesDirectory": "CAD files/TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01/stage modules"
+    },
+    "counts": {
+      "rotorRows": 32,
+      "loftedStatorRows": 32,
+      "stageModules": 4,
+      "topAssemblyComponents": 4
+    },
+    "construction": "Rows are saved as separate rotor/stator part files. Stators use lofted seed vanes with guide splines and copied-body circular row generation. Four 8-stage subassemblies are inserted into the top assembly to avoid SolidWorks component insertion instability.",
+    "warnings": [
+      "Integrated root fillet is experimental and is excluded from full stack rollout until edge-scoped and series-validated.",
+      "Stator support ring generation is experimental and must remain separate from vane body copying.",
+      "The assembly is conceptual and not interference checked."
+    ],
+    "featureMaturity": {
+      "integrated_root_fillet": "experimental",
+      "stator_vane_pattern": "single_part_proven",
+      "stator_support_ring": "experimental"
+    },
+    "seriesRollout": {
+      "skip_experimental_features": true,
+      "allow_experimental_feature_override": false,
+      "representative_stage_indices": [
+        1,
+        16,
+        20,
+        24,
+        32
+      ]
+    }
   }
 }

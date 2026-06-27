@@ -1,5 +1,7 @@
 # Option B Stages 02-32 Integrated Blisk CAD Requests
 
+> **Record status: superseded for go-forward design.** Option B / 32-stage / single-motor-per-train CAD (`TF-SPEC-000007`, `TF-CADREC-000001`–`000003`). Active cassette CAD: **`cassette-stage-01/`** under **`TF-SPEC-000009`**.
+
 These request files extend the accepted Stage 01 conceptual integrated-blisk recipe across the remaining 31 compressor stages.
 
 Boundary: public-safe conceptual compressor CAD only. These files are not build-ready manufacturing geometry and do not include stators, casing, dynamic growth, solver-backed airfoils, or interference-cleared assembly evidence.

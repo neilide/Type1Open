@@ -1,0 +1,29 @@
+{
+  "description": "Known-good conceptual Option B compressor stack request generated during the 2026-06-13 SolidWorks rollout.",
+  "requestPath": "project/current/cad-recipes/compressor/stack-assembly/option-b-32-stage-rotor-stator-stack-solidworks-request.json",
+  "resultPath": "project/current/cad-recipes/compressor/stack-assembly/build_result.json",
+  "expectedOutputs": {
+    "rotorRows": 32,
+    "statorRows": 32,
+    "stageModules": 4,
+    "topAssembly": "project/current/CAD files/TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01/COMPRESSOR_OPTION_B_32_STAGE_ROTOR_STATOR_STACK.SLDASM",
+    "parasolid": "project/current/CAD files/TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01/COMPRESSOR_OPTION_B_32_STAGE_ROTOR_STATOR_STACK.x_t",
+    "stl": "project/current/STL files/TurboForge_Option_B_Compressor_32StageRotorStatorStack_V01/COMPRESSOR_OPTION_B_32_STAGE_ROTOR_STATOR_STACK.stl"
+  },
+  "featureMaturity": {
+    "integratedRootFillet": "experimental",
+    "statorVanePattern": "single_part_proven",
+    "statorSupportRing": "experimental"
+  },
+  "seriesRollout": {
+    "skipExperimentalFeatures": true,
+    "allowExperimentalFeatureOverride": false,
+    "representativeStageIndices": [
+      1,
+      16,
+      20,
+      24,
+      32
+    ]
+  }
+}

@@ -79,6 +79,126 @@ try
     var exporter = new ParasolidExporter();
     var outputPaths = MeasurePhase("Resolve output paths", () => exporter.GetOutputPaths(request), phaseTimings);
     var isIntegratedBlisk = request.CadConstruction.Mode == "integrated_blisk";
+    var isStackAssembly = request.CadConstruction.Mode == "compressor_stack_assembly";
+    var isMotorSection = request.CadConstruction.Mode == "cassette_motor_section";
+    var isKernelGeometryRelease = request.CadConstruction.Mode == "kernel_geometry_release";
+
+    if (isKernelGeometryRelease)
+    {
+        var kernelBuilder = new KernelGeometryReleaseBuilder(connector, exporter);
+        var kernelOutputs = MeasurePhase(
+            "Import kernel STEP and release native CAD",
+            () => kernelBuilder.Build(request, outputPaths, result.Warnings),
+            phaseTimings);
+
+        result.Success = true;
+        result.NativePart = kernelOutputs.NativePartPath;
+        result.RotorPart = kernelOutputs.NativePartPath;
+        result.Parasolid = kernelOutputs.ParasolidPath;
+        result.Stl = kernelOutputs.StlPath;
+        result.CadValidationReport = KernelGeometryReleaseValidationReportWriter.Write(
+            request,
+            result,
+            kernelOutputs,
+            result.Warnings);
+        TryWriteCadLearningNote(request, result, phaseTimings, totalStopwatch.Elapsed, resultPath);
+
+        await WriteResultAsync(resultPath, result, jsonOptions);
+        Console.WriteLine($"Kernel geometry release complete. Result written to {resultPath}");
+        return;
+    }
+
+    if (isStackAssembly)
+    {
+        var stackBuilder = new CompressorStackAssemblyBuilder(connector, exporter);
+        var stackOutputs = MeasurePhase(
+            "Build 32-stage compressor rotor/stator stack assembly",
+            () => stackBuilder.Build(request, outputPaths, result.Warnings),
+            phaseTimings);
+
+        var stackJustificationWriter = new DesignJustificationWriter();
+        var stackDesignJustificationPath = MeasurePhase(
+            "Write design justification",
+            () => stackJustificationWriter.Write(
+                request,
+                derived ?? RequestValidator.CalculateDerivedParameters(request)),
+            phaseTimings);
+
+        var stackValidationReportWriter = new CadValidationReportWriter();
+        var stackCadValidationReportPath = MeasurePhase(
+            "Write CAD validation report",
+            () => stackValidationReportWriter.Write(
+                request,
+                derived ?? RequestValidator.CalculateDerivedParameters(request)),
+            phaseTimings);
+
+        result.Success = true;
+        result.NativePart = stackOutputs.AssemblyPath;
+        result.Assembly = stackOutputs.AssemblyPath;
+        result.RotorPart = stackOutputs.RotorPartPaths.FirstOrDefault();
+        result.RotorParts = stackOutputs.RotorPartPaths;
+        result.StatorParts = stackOutputs.StatorPartPaths;
+        result.PhysicalAssemblyParts = stackOutputs.PhysicalAssemblyPartPaths;
+        result.Parasolid = stackOutputs.ParasolidPath;
+        result.Stl = stackOutputs.StlPath;
+        result.DesignJustification = stackDesignJustificationPath;
+        result.CadValidationReport = stackCadValidationReportPath;
+        TryWriteCadLearningNote(request, result, phaseTimings, totalStopwatch.Elapsed, resultPath);
+
+        await WriteResultAsync(resultPath, result, jsonOptions);
+        Console.WriteLine($"Build complete. Result written to {resultPath}");
+        return;
+    }
+
+    if (isMotorSection)
+    {
+        var motorSectionBuilder = new CassetteMotorSectionBuilder(connector, exporter);
+        var motorOutputs = MeasurePhase(
+            "Build cassette motor rotor/stator section",
+            () => motorSectionBuilder.Build(request, outputPaths, result.Warnings),
+            phaseTimings);
+
+        result.Success = true;
+        result.NativePart = motorOutputs.AssemblyPath;
+        result.MotorStatorPart = motorOutputs.MotorStatorPartPath;
+        if (request.MotorSection.BuildScope == "stator_unit_cell")
+        {
+            result.Assembly = motorOutputs.AssemblyPath;
+            result.MotorStatorPart = motorOutputs.MotorStatorPartPath;
+            result.BladePart = motorOutputs.MotorStatorPartPath;
+            result.RotorPart = motorOutputs.MotorRotorPartPath;
+            result.MotorCoilPart = motorOutputs.MotorRotorPartPath;
+        }
+        else if (request.MotorSection.BuildScope == "stator_lamination_sheet")
+        {
+            result.NativePart = motorOutputs.MotorStatorPartPath;
+            result.MotorStatorPart = motorOutputs.MotorStatorPartPath;
+            result.BladePart = motorOutputs.MotorStatorPartPath;
+            result.Assembly = motorOutputs.AssemblyPath;
+        }
+        else
+        {
+            result.Assembly = motorOutputs.AssemblyPath;
+            result.MotorRotorPart = motorOutputs.MotorRotorPartPath;
+            result.RotorPart = motorOutputs.MotorRotorPartPath;
+        }
+        result.Parasolid = motorOutputs.ParasolidPath;
+        result.Stl = motorOutputs.StlPath;
+        if (request.MotorSection.BuildScope == "stator_unit_cell")
+        {
+            var unitCellValidationWriter = new StatorUnitCellCadValidationReportWriter();
+            result.CadValidationReport = unitCellValidationWriter.Write(request, result, result.Warnings);
+        }
+        else if (request.MotorSection.BuildScope == "stator_lamination_sheet")
+        {
+            result.CadValidationReport = StatorFullRingLaminationValidationReportWriter.Write(request, result, result.Warnings);
+        }
+        TryWriteCadLearningNote(request, result, phaseTimings, totalStopwatch.Elapsed, resultPath);
+
+        await WriteResultAsync(resultPath, result, jsonOptions);
+        Console.WriteLine($"Build complete. Result written to {resultPath}");
+        return;
+    }
 
     var rotorPart = MeasurePhase("Create rotor part document", connector.CreatePart, phaseTimings);
     var rotorBuilder = new RotorBuilder(connector);

@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "native_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01\\COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET.SLDPRT",
+  "rotor_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01\\COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET.SLDPRT",
+  "parasolid": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01\\COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET.x_t",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\STL files\\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01\\COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET.stl",
+  "cad_validation_report": "C:\\Software Dev\\AutoWorks\\project\\current\\calculation reports\\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01_KERNEL_GEOMETRY_RELEASE_VALIDATION_REPORT.md",
+  "cad_learning_notes": "C:\\Software Dev\\AutoWorks\\project\\current\\specifications\\CAD_learning_notes.md",
+  "warnings": [
+    "Preview PNG was not generated; STL export remains available.",
+    "SolidWorks Extension.SaveAs failed for Parasolid export; retrying with SaveAs3: Type mismatch. (0x80020005 (DISP_E_TYPEMISMATCH))"
+  ],
+  "errors": []
+}

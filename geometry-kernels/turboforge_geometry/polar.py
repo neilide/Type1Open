@@ -1,0 +1,93 @@
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Any
+
+
+def polar_xy(angle_deg: float, radius_mm: float) -> tuple[float, float]:
+    angle_rad = math.radians(angle_deg)
+    return radius_mm * math.sin(angle_rad), radius_mm * math.cos(angle_rad)
+
+
+def tessellate_segments(
+    segments: list[dict[str, Any]],
+    center_angle_deg: float,
+    arc_segments: int = 8,
+) -> list[tuple[float, float]]:
+    points: list[tuple[float, float]] = []
+
+    def append(angle_deg: float, radius_mm: float) -> None:
+        x, y = polar_xy(center_angle_deg + angle_deg, radius_mm)
+        if points and abs(points[-1][0] - x) < 1e-9 and abs(points[-1][1] - y) < 1e-9:
+            return
+        points.append((x, y))
+
+    for segment in segments:
+        kind = segment["kind"]
+        if kind == "radial_line":
+            append(segment["angleDeg"], segment["startRadiusMm"])
+            append(segment["angleDeg"], segment["endRadiusMm"])
+        elif kind == "concentric_arc":
+            start = segment["startAngleDeg"]
+            end = segment["endAngleDeg"]
+            radius_mm = segment["radiusMm"]
+            delta = end - start
+            while delta <= -180.0:
+                delta += 360.0
+            while delta > 180.0:
+                delta -= 360.0
+            steps = max(2, arc_segments)
+            for index in range(steps + 1):
+                angle = start + delta * index / steps
+                append(angle, radius_mm)
+        else:
+            raise ValueError(f"Unsupported segment kind: {kind}")
+
+    if len(points) < 3:
+        raise ValueError("Profile tessellation produced fewer than three points.")
+
+    if points[0] != points[-1]:
+        points.append(points[0])
+
+    return points
+
+
+@dataclass(frozen=True)
+class BoundingBoxMm:
+    x_min: float
+    x_max: float
+    y_min: float
+    y_max: float
+    z_min: float
+    z_max: float
+
+    def as_dict(self) -> dict[str, float]:
+        return {
+            "xMin": self.x_min,
+            "xMax": self.x_max,
+            "yMin": self.y_min,
+            "yMax": self.y_max,
+            "zMin": self.z_min,
+            "zMax": self.z_max,
+        }
+
+
+@dataclass(frozen=True)
+class GeometryMetrics:
+    mass_kg: float
+    volume_mm3: float
+    bounding_box_mm: BoundingBoxMm
+    slot_count: int | None = None
+    warnings: tuple[str, ...] = ()
+
+    def as_dict(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "massKg": self.mass_kg,
+            "volumeMm3": self.volume_mm3,
+            "boundingBoxMm": self.bounding_box_mm.as_dict(),
+            "warnings": list(self.warnings),
+        }
+        if self.slot_count is not None:
+            payload["slotCount"] = self.slot_count
+        return payload

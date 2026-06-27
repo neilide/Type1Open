@@ -7,7 +7,6 @@ public sealed class BladeBuilder
 {
     private const double IntegratedRootOverbuildFraction = 0.04;
     private const double IntegratedTipOverbuildFraction = 0.04;
-    private const double DefaultIntegratedRootFilletMm = 2.0;
     private static readonly double[] SpanStations = { -0.04, 0.0, 0.25, 0.5, 0.75, 1.0 };
     private static readonly string[] GuideNames =
     {
@@ -218,10 +217,30 @@ public sealed class BladeBuilder
 
     private static void TryAddIntegratedRootFillet(ComObject part, BuildRequest request, List<string> warnings)
     {
-        var rootFilletMm = request.Rotor.Blade.RootFilletMm > 0.0
-            ? request.Rotor.Blade.RootFilletMm
-            : DefaultIntegratedRootFilletMm;
+        var rootFilletMm = request.Rotor.Blade.RootFilletMm;
+        if (rootFilletMm <= 0.0)
+        {
+            warnings.Add("Integrated blisk root fillet skipped because blade.root_fillet_mm is 0; no hidden default fillet is applied during rollout.");
+            return;
+        }
+
+        var maturity = request.CadConstruction.FeatureMaturity.IntegratedRootFillet;
+        var rollout = request.CadConstruction.SeriesRollout;
+        if (rollout.SkipExperimentalFeatures &&
+            !rollout.AllowExperimentalFeatureOverride &&
+            !IsSeriesProvenFeature(maturity))
+        {
+            warnings.Add($"Integrated blisk root fillet skipped because feature maturity is '{maturity}', and experimental/single-part features are excluded from series rollout.");
+            return;
+        }
+
         TryAddRootFillet(part, rootFilletMm, warnings, "Blisk_Seed_Blade_Loft");
+    }
+
+    private static bool IsSeriesProvenFeature(string maturity)
+    {
+        return maturity.Equals("series_proven", StringComparison.OrdinalIgnoreCase) ||
+               maturity.Equals("production_ready", StringComparison.OrdinalIgnoreCase);
     }
 
     private static void TryCutTemporaryBladeHub(ComObject part, BuildRequest request, List<string> warnings)

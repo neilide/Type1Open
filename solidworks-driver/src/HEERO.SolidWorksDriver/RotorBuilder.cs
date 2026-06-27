@@ -23,11 +23,11 @@ public sealed class RotorBuilder
         {
             _bladeBuilder.CreateIntegratedBliskSeedBlade(part, request, warnings);
             _bladeBuilder.PatternBlade(part, request.Rotor.BladeCount, warnings);
-            CreateHubDiskWithBore(part, request);
+            CreateHubDiskWithBore(part, request, warnings);
         }
         else
         {
-            CreateHubDiskWithBore(part, request);
+            CreateHubDiskWithBore(part, request, warnings);
             _bladeBuilder.CreateBlade(part, request, warnings);
             _bladeBuilder.PatternBlade(part, request.Rotor.BladeCount, warnings);
         }
@@ -44,7 +44,7 @@ public sealed class RotorBuilder
     public void BuildIntegratedBliskHubPart(ComObject part, BuildRequest request, List<string> warnings)
     {
         TrySetDisplayUnits(part, warnings);
-        CreateHubDiskWithBore(part, request);
+        CreateHubDiskWithBore(part, request, warnings);
         part.CallRaw("ForceRebuild3", false);
     }
 
@@ -154,7 +154,7 @@ public sealed class RotorBuilder
         }
     }
 
-    private static void CreateHubDiskWithBore(ComObject part, BuildRequest request)
+    private static void CreateHubDiskWithBore(ComObject part, BuildRequest request, List<string>? warnings = null)
     {
         var rotor = request.Rotor;
         var hubRadius = CadMath.MmToMeters(rotor.HubRadiusMm);
@@ -171,33 +171,66 @@ public sealed class RotorBuilder
         sketchManager.CallRaw("CreateCircleByRadius", 0, 0, 0, boreRadius);
         sketchManager.CallRaw("InsertSketch", true);
 
-        var feature = featureManager.CallObject(
-            "FeatureExtrusion2",
-            true,
-            false,
-            false,
-            6,
-            0,
-            thickness,
-            0.0,
-            false,
-            false,
-            false,
-            false,
-            0.0,
-            0.0,
-            false,
-            false,
-            false,
-            false,
-            true,
-            true,
-            true,
-            0,
-            0.0,
-            false);
+        var feature = TryCreateHubDiskExtrusion(featureManager, thickness, merge: true)
+            ?? TryCreateHubDiskExtrusion(featureManager, thickness, merge: false);
+        if (feature is null)
+        {
+            throw new InvalidOperationException("SolidWorks could not create the rotor hub disk extrusion with merge enabled or disabled.");
+        }
+
+        if (warnings is not null && request.CadConstruction.Mode == "integrated_blisk")
+        {
+            try
+            {
+                var bodies = part.CallRaw("GetBodies2", 0, false);
+                if (bodies is Array bodyArray && bodyArray.Length > 1)
+                {
+                    warnings.Add($"Integrated blisk hub disk was created as part of a multi-body row ({bodyArray.Length} bodies) because SolidWorks did not merge all copied blade bodies into one solid.");
+                }
+            }
+            catch
+            {
+                // Body count is only a diagnostic.
+            }
+        }
 
         feature.Set("Name", "Rotor_Hub_Revolve");
+    }
+
+    private static ComObject? TryCreateHubDiskExtrusion(ComObject featureManager, double thickness, bool merge)
+    {
+        try
+        {
+            return featureManager.CallObject(
+                "FeatureExtrusion2",
+                true,
+                false,
+                false,
+                6,
+                0,
+                thickness,
+                0.0,
+                false,
+                false,
+                false,
+                false,
+                0.0,
+                0.0,
+                false,
+                false,
+                false,
+                false,
+                merge,
+                true,
+                true,
+                0,
+                0.0,
+                false);
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private static void CreatePrinterBuildPlateCut(ComObject part, BuildRequest request, List<string> warnings)

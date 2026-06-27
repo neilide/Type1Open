@@ -45,20 +45,37 @@ public sealed class SolidWorksConnector
 
     public ComObject OpenPart(string path)
     {
+        return OpenDocument(path, 1);
+    }
+
+    public ComObject OpenDocument(string path)
+    {
+        var extension = Path.GetExtension(path);
+        var documentType = extension.Equals(".sldasm", StringComparison.OrdinalIgnoreCase)
+            ? 2
+            : 1;
+        return OpenDocument(path, documentType);
+    }
+
+    private ComObject OpenDocument(string path, int documentType)
+    {
         const int swDocPart = 1;
         const int swOpenDocOptionsSilent = 1;
-        object?[] args = { path, swDocPart, swOpenDocOptionsSilent, "", 0, 0 };
+        object?[] args = { path, documentType, swOpenDocOptionsSilent, "", 0, 0 };
         var opened = Application.CallRawWithRefs("OpenDoc6", args, 4, 5);
         if (opened is not null)
         {
             return ComObject.Wrap(opened, "OpenDoc6");
         }
 
-        object?[] importArgs = { path, "r", ComObject.NullDispatch, 0 };
-        var imported = Application.CallRawWithRefs("LoadFile4", importArgs, 3);
-        if (imported is not null)
+        if (documentType == swDocPart)
         {
-            return ComObject.Wrap(imported, "LoadFile4");
+            object?[] importArgs = { path, "r", ComObject.NullDispatch, 0 };
+            var imported = Application.CallRawWithRefs("LoadFile4", importArgs, 3);
+            if (imported is not null)
+            {
+                return ComObject.Wrap(imported, "LoadFile4");
+            }
         }
 
         try
@@ -67,7 +84,7 @@ public sealed class SolidWorksConnector
         }
         catch (Exception ex)
         {
-            throw new InvalidOperationException($"SolidWorks could not open or import part file '{path}'. OpenDoc6 errors={args[4]}, warnings={args[5]}; LoadFile4 errors={importArgs[3]}; active document lookup failed: {ex.Message}", ex);
+            throw new InvalidOperationException($"SolidWorks could not open document '{path}'. OpenDoc6 errors={args[4]}, warnings={args[5]}; active document lookup failed: {ex.Message}", ex);
         }
     }
 

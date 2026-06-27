@@ -1,0 +1,59 @@
+{
+  "success": true,
+  "native_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.SLDASM",
+  "rotor_part": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\rotor rows\\COMP_STAGE_01_INTEGRATED_BLISK.SLDPRT",
+  "assembly": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.SLDASM",
+  "rotor_parts": [
+    "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\rotor rows\\COMP_STAGE_01_INTEGRATED_BLISK.SLDPRT",
+    "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\rotor rows\\COMP_STAGE_02_INTEGRATED_BLISK.SLDPRT",
+    "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\rotor rows\\COMP_STAGE_03_INTEGRATED_BLISK.SLDPRT",
+    "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\rotor rows\\COMP_STAGE_04_INTEGRATED_BLISK.SLDPRT"
+  ],
+  "stator_parts": [
+    "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\stator rows\\COMP_STAGE_01_STATOR_ROW.SLDPRT",
+    "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\stator rows\\COMP_STAGE_02_STATOR_ROW.SLDPRT",
+    "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\stator rows\\COMP_STAGE_03_STATOR_ROW.SLDPRT",
+    "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\stator rows\\COMP_STAGE_04_STATOR_ROW.SLDPRT"
+  ],
+  "physical_assembly_parts": [
+    "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\physical assembly\\COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_PLACEHOLDERS.SLDPRT"
+  ],
+  "parasolid": "C:\\Software Dev\\AutoWorks\\project\\current\\CAD files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.x_t",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\STL files\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01\\COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.stl",
+  "design_justification": "C:\\Software Dev\\AutoWorks\\project\\current\\calculation reports\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01_COMP_STAGE_01_ROTOR_DESIGN_JUSTIFICATION.md",
+  "cad_validation_report": "C:\\Software Dev\\AutoWorks\\project\\current\\calculation reports\\TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01_COMP_STAGE_01_CAD_PLACEMENT_VALIDATION_REPORT.md",
+  "cad_learning_notes": "C:\\Software Dev\\AutoWorks\\project\\current\\specifications\\CAD_learning_notes.md",
+  "warnings": [
+    "Integrated root fillet maturity is \u0027experimental\u0027; root fillets will be skipped during full stack rollout.",
+    "Stage 01 physical axial gap check: rotor-to-stator=15 mm, required=15 mm.",
+    "Stage 02 physical axial gap check: rotor-to-stator=15 mm, required=15 mm.",
+    "Stage 03 physical axial gap check: rotor-to-stator=15 mm, required=15 mm.",
+    "Stage 04 physical axial gap check: rotor-to-stator=15 mm, required=15 mm.",
+    "Physical assembly representative module validation enabled for stages 01-04; full 32-stage physical rollout remains blocked until this module is reviewed.",
+    "Compressor stack assembly mode selected; dovetail socket fit checks are intentionally bypassed for integrated blisk rotor rows.",
+    "Solidity estimate is 1.34. Looks reasonable for first-pass geometry.",
+    "Compressor stack rollout representative geometry stages: 01, 04.",
+    "Stage 01 representative envelope check: rotor span=62.631 mm, stator span=63.631 mm, stator tip/casing inner=415/415 mm.",
+    "Stage 04 representative envelope check: rotor span=60.576 mm, stator span=61.576 mm, stator tip/casing inner=415/415 mm.",
+    "Stage 01 integrated blisk rotor row already exists; reusing saved row part for stack assembly.",
+    "Stage 01 lofted stator row already exists; reusing saved row part for stack assembly.",
+    "Stage 01 rotor/stator row parts saved for stack assembly.",
+    "Stage 02 integrated blisk rotor row already exists; reusing saved row part for stack assembly.",
+    "Stage 02 lofted stator row already exists; reusing saved row part for stack assembly.",
+    "Stage 02 rotor/stator row parts saved for stack assembly.",
+    "Stage 03 integrated blisk rotor row already exists; reusing saved row part for stack assembly.",
+    "Stage 03 lofted stator row already exists; reusing saved row part for stack assembly.",
+    "Stage 03 rotor/stator row parts saved for stack assembly.",
+    "Stage 04 integrated blisk rotor row already exists; reusing saved row part for stack assembly.",
+    "Stage 04 lofted stator row already exists; reusing saved row part for stack assembly.",
+    "Stage 04 rotor/stator row parts saved for stack assembly.",
+    "PHYSICAL_FRONT_CASING_SPLIT_SERVICE_MARKER casing/service marker placeholder was skipped after SolidWorks failed to create its extrusion: SolidWorks COM member \u0027FeatureExtrusion2\u0027 returned null.",
+    "PHYSICAL_REAR_CASING_SPLIT_SERVICE_MARKER casing/service marker placeholder was skipped after SolidWorks failed to create its extrusion: SolidWorks COM member \u0027FeatureExtrusion2\u0027 returned null.",
+    "Physical assembly placeholder module created for stages 01-04: central torque path, module pilots, face-coupling placeholders, stator carriers, seal lands, stationary seals, and casing/service markers.",
+    "Physical assembly curvic/Hirth coupling, split casing, seal teeth, brush/honeycomb details, and interference validation remain placeholders only.",
+    "Compressor stage module 01-04 saved with 8 row component(s) and 1 physical assembly placeholder component(s).",
+    "SolidWorks Extension.SaveAs failed for Parasolid export; retrying with SaveAs3: Type mismatch. (0x80020005 (DISP_E_TYPEMISMATCH))",
+    "Compressor stack assembly inserted 1 stage-module subassembly component(s) containing 4 rotor row part(s), 4 lofted stator row part(s), and 1 physical assembly placeholder part(s)."
+  ],
+  "errors": []
+}

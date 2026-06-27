@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET",
+  "generatedAt": "2026-06-27T19:52:24.543950+00:00",
+  "massKg": 0.3383662581601112,
+  "volumeMm3": 43103.981931224356,
+  "boundingBoxMm": {
+    "xMin": -250.0,
+    "xMax": 250.0,
+    "yMin": -249.92230224609375,
+    "yMax": 249.92230224609375,
+    "zMin": -0.17499999701976776,
+    "zMax": 0.17499999701976776
+  },
+  "warnings": [
+    "Preview PNG was not generated; STL export remains available."
+  ],
+  "slotCount": 36
+}

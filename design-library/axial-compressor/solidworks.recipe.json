@@ -1,0 +1,69 @@
+{
+  "recipeVersion": "0.1",
+  "recipeId": "axial-compressor-solidworks-recipe",
+  "recipeSerial": "TF-CADREC-MOD-000001",
+  "moduleId": "axial-compressor",
+  "driver": "solidworks",
+  "status": "draft",
+  "description": "Reusable SolidWorks recipe outline for conceptual axial compressor rotor/stator CAD generation.",
+  "featureMaturity": {
+    "integrated_root_fillet": "experimental",
+    "stator_vane_pattern": "single_part_proven",
+    "stator_support_ring": "experimental"
+  },
+  "seriesRollout": {
+    "skip_experimental_features": true,
+    "allow_experimental_feature_override": false,
+    "representative_stage_indices": [
+      1,
+      16,
+      20,
+      24,
+      32
+    ]
+  },
+  "bodyRoles": [
+    "seed_blade",
+    "blade_copy",
+    "hub",
+    "trimmed_od",
+    "seed_vane",
+    "vane_copy",
+    "support_ring",
+    "stage_module"
+  ],
+  "operations": [
+    {
+      "id": "op-001",
+      "type": "validate_representative_stage_envelopes",
+      "description": "Check early, middle, transition, and late stages before permitting full rollout."
+    },
+    {
+      "id": "op-002",
+      "type": "build_rotor_row",
+      "description": "Loft one integrated-blisk seed blade, trim construction root/tip geometry, copy blade bodies around the row, then add the hub body."
+    },
+    {
+      "id": "op-003",
+      "type": "build_stator_row",
+      "description": "Loft one blade-only stator seed vane, copy only vane bodies around the row, then add a separate support ring."
+    },
+    {
+      "id": "op-004",
+      "type": "build_stage_modules",
+      "description": "Group saved rotor/stator row parts into smaller stage-module assemblies."
+    },
+    {
+      "id": "op-005",
+      "type": "build_top_assembly",
+      "description": "Insert stage modules into the top-level compressor stack assembly and export native, Parasolid, and STL artifacts."
+    }
+  ],
+  "requiredChecks": [
+    "feature_maturity_valid",
+    "representative_stage_indices_valid",
+    "stator_vane_tip_not_outside_support_ring",
+    "stator_support_ring_not_patterned_with_vanes",
+    "saved_files_nonzero"
+  ]
+}

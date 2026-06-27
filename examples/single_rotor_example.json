@@ -11,6 +11,21 @@
     "export_parasolid": true,
     "output_directory": "C:/HEERO_TurboForge/output"
   },
+  "cad_construction": {
+    "mode": "separate_blade_assembly",
+    "feature_maturity": {
+      "integrated_root_fillet": "experimental",
+      "stator_vane_pattern": "single_part_proven",
+      "stator_support_ring": "experimental"
+    },
+    "series_rollout": {
+      "skip_experimental_features": true,
+      "allow_experimental_feature_override": false,
+      "representative_stage_indices": [
+        1
+      ]
+    }
+  },
   "rotor": {
     "stage_index": 1,
     "blade_count": 54,

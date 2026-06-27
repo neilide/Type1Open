@@ -1,5 +1,8 @@
 # Brayton Helium Compressor Trade-Space Pain Chart
 
+> **Record status: superseded for go-forward design.** Option B / single-motor-per-train baseline (TF-SPEC-000007). Active authority: **TF-SPEC-000009** — **6 installed / 4 running / 2 standby**, **17 stage cassettes**, **one embedded motor per stage**.
+
+
 ## Table Of Contents
 
 - [Purpose](#purpose)
@@ -23,6 +26,7 @@
 - [Option B Mean-Line And Blade-CAD Readiness Update](#option-b-mean-line-and-blade-cad-readiness-update)
 - [Option B Revised Aero Geometry Update](#option-b-revised-aero-geometry-update)
 - [Option B Conceptual CAD Bridge Update](#option-b-conceptual-cad-bridge-update)
+- [Option B Assembly Architecture Update](#option-b-assembly-architecture-update)
 - [Turbine-Driven Contingency Update](#turbine-driven-contingency-update)
 - [Compressor Map Placeholder](#compressor-map-placeholder)
 - [Running Compressor Architecture Comparison](#running-compressor-architecture-comparison)
@@ -49,6 +53,7 @@ This is a public-safe conceptual engineering artifact. It is not a build-ready c
 - `TF-CALC-000019`: `calculations/compressor/brayton-compressor-option-b-physical-geometry.md`
 - `TF-CALC-000022`: `calculations/compressor/brayton-compressor-option-b-meanline-velocity-triangles.md`
 - `TF-CALC-000025`: `calculations/compressor/brayton-compressor-option-b-revised-aero-geometry.md`
+- `TF-CALC-000026`: `calculations/compressor/brayton-compressor-assembly-architecture.md`
 - `TF-CADREC-000001`: `cad-recipes/compressor/option-b-revised-aero.recipe.json`
 
 ## Fixed Sizing Basis
@@ -684,7 +689,49 @@ Round 31 uses integrated blisk construction instead of the separate dovetail bla
 
 Round 31 generated the full-scale aero integrated blisk artifact, Parasolid, STL, design justification, CAD validation report, and a separate 1:10 3D-printer CAD/STL pair after an `8 mm` build-plate flat cut. Round 28 proved the 1:10 scaling path but placed the flat cut on Front Plane, which sliced the rotor row from the center. Round 30 moved the cut to an offset surface. Round 31 supersedes both by making the printer-prep cut only on a separate copied-body printer-prep document, leaving the saved main aero part uncut. Saved-file inspection showed the main part has one solid body, full `45 mm` Z width, and no printer feature; the printer output has a `3.99 mm` scaled Z span and `82.618 mm` max body-box span. It preserves the Round 24 improvement over Round 23: the prior `43 mm` tip chord left a visible triangular line-of-sight gap between blade tips, while the `50 mm` tip chord produces positive tip overlap in the projected tangential envelope. Manual SolidWorks reverse-engineering confirmed the ideal feature tree can use a true `CirPattern1`, but the COM creation path remained unreliable; copied bodies are accepted because the resulting conceptual geometry is equivalent for this stage. It remains conceptual / non-build until true SolidWorks interference detection, stator row, casing, interstage gaps, full `32` stage stack, dynamic growth, and solver-backed airfoil sections exist.
 
-The remaining rotor-row CAD design is now captured in `TF-CADREC-000002`. It creates `31` stage-specific request files for stages `02-32` under `cad-recipes/compressor/stages-02-32/` and documents the row taper in `calculations/compressor/brayton-compressor-option-b-stages-02-32-cad-design.md`. These requests keep the accepted `50.0 / 50.0 mm` root/tip chord and `64` blade count while increasing hub radius from `350.6 mm` to `370.1 mm`, reducing blade span from `61.9 mm` to `42.4 mm`, and increasing root stagger from `53.4 deg` to `55.1 deg`. They are design request files only; SolidWorks builds for stages `02-32` and the full compressor stack remain future work.
+The remaining rotor-row CAD design is captured in `TF-CADREC-000002`, and the full conceptual rotor/stator stack is now built by `TF-CADREC-000003`. The stack request `cad-recipes/compressor/stack-assembly/option-b-32-stage-rotor-stator-stack-solidworks-request.json` produced `32` integrated-blisk rotor row parts, `32` lofted stator row parts, four 8-stage module subassemblies, and the top assembly `COMPRESSOR_OPTION_B_32_STAGE_ROTOR_STATOR_STACK.SLDASM`, with Parasolid and STL exports. The stators are no longer flat plates; each row uses a lofted seed vane with guide splines and copied-body circular generation.
+
+The CAD architecture review added a stricter rollout policy. Integrated root fillets are `experimental` and excluded from full-stack rollout until edge-scoped and representative-stage validated. Stator support rings must be added after vane copies, not copied with the seed vane body. The compressor work is now packaged as draft reusable module `TF-MOD-000001` in `design-library/axial-compressor/`. This is still conceptual / non-build: no interference, CFD, FEA, rotor dynamics, casing growth, or manufacturing validation has been performed.
+
+## Option B Assembly Architecture Update
+
+`TF-CALC-000026` is the next real design pass after the conceptual stack build. It selects a horizontal split-casing or cartridge-style baseline and shifts the CAD target from visual rotor/stator stacking toward physical assembly functions.
+
+First-pass assembly architecture:
+
+| Topic | Selected Basis |
+| --- | --- |
+| Assembly orientation | horizontal split casing or removable cartridge |
+| Rotor architecture | pre-balanced integrated blisk/drum modules on a central torque path |
+| Torque path | `0.25 m` shaft/drum placeholder carrying `84.9 kN-m` nominal torque |
+| Module interface | precision pilots plus bolted/curvic-style face coupling as the leading candidate |
+| Stator architecture | outer carrier rings plus inner shrouds or diaphragms |
+| Leakage control | rotor seal lands, interstage seal placeholders, casing/carrier bypass seals, and split-line seal strategy |
+| Rotor/stator axial gap | calculated clearance stack-up, provisionally `15 mm` cold gap, not midpoint CAD placement |
+
+Rejected or deferred directions:
+
+- Do not default to a long spline shaft through many loose disks unless it beats piloted face-coupled modules on stress, fretting, service, balance, and axial positioning.
+- Do not use keyed disks as the high-speed baseline.
+- Do not treat outer stator rings alone as enough stator support; hub-side shrouds and seals are required to block helium bypass.
+- Do not treat the current `54.15 mm` midpoint stator placement as an approved axial clearance rule.
+
+This update makes the current SolidWorks stack explicitly incomplete for physical compressor architecture. The next CAD work should add torque-path bodies, rotor module pilots, stator carriers, inner shrouds, interstage seals, bearing/seal interfaces, casing split placeholders, and a row-by-row spacing table before cosmetic refinement.
+
+The first representative physical CAD module now exists for stages `01-04`:
+
+| Module Result | Value |
+| --- | --- |
+| Request | `cad-recipes/compressor/stack-assembly/option-b-stage-01-04-physical-module-solidworks-request.json` |
+| Result | `cad-recipes/compressor/stack-assembly/option-b-stage-01-04-physical-module-build_result.json` |
+| Native assembly | `CAD files/TurboForge_Option_B_Compressor_PhysicalModule_Stages01_04_V01/COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_MODULE.SLDASM` |
+| Rotor/stator row count | `4` rotor rows + `4` lofted stator rows |
+| Physical placeholder part | `physical assembly/COMPRESSOR_OPTION_B_STAGE_01_04_PHYSICAL_ASSEMBLY_PLACEHOLDERS.SLDPRT` |
+| Physical placeholders included | central torque path, module pilots, face-coupling placeholders, stator carrier sleeves, inner shrouds, rotor seal lands, stationary interstage seals |
+| Axial spacing | `113.0 mm` pitch and `56.5 mm` rotor-stator offset, producing `15.0 mm` provisional cold gaps |
+| Remaining CAD warning | optional high-radius casing/service marker ring extrusions were skipped after SolidWorks returned null |
+
+This proves the driver can move beyond visual row stacking into representative physical assembly placeholders. It does not prove full-stack physical rollout, interference clearance, seal leakage, real curvic/Hirth coupling teeth, pressure casing, rotor dynamics, casing growth, CFD, FEA, or manufacturing readiness.
 
 ## Turbine-Driven Contingency Update
 
@@ -828,6 +875,7 @@ The first follow-on artifacts from this trade-space are now:
 | `TF-CALC-000022` | `calculations/compressor/brayton-compressor-option-b-meanline-velocity-triangles.md` | Option B mean-line and velocity-triangle screen that blocks real blade CAD until the aero package is revised. |
 | `TF-CALC-000024` | `calculations/compressor/brayton-compressor-turbine-electric-drive-contingency.md` | Rejected turbine-driven contingency screen comparing turbine-electric compressor power islands, direct turbine-compressor modules, and startup / decay-flow compressor placeholders. |
 | `TF-CALC-000025` | `calculations/compressor/brayton-compressor-option-b-revised-aero-geometry.md` | Revised `32` stage Option B aero geometry passing the first loading screen and enabling non-build conceptual blade surface CAD. |
+| `TF-CALC-000026` | `calculations/compressor/brayton-compressor-assembly-architecture.md` | First physical assembly architecture for torque path, rotor modules, stator carriers, axial gaps, seals, leakage control, and service sequence. |
 | `TF-CADREC-000001` | `cad-recipes/compressor/option-b-revised-aero.recipe.json` | Conceptual SolidWorks bridge recipe for the public-domain Option B compressor representative rotor row. |
 | `TF-CADREC-HIST-000001` | `cad-recipes/compressor/option-b-revised-aero.recipe.history/revision-a.md` | Recipe history and CAD boundary notes for the successful representative rotor-row bridge run. |
 
@@ -842,6 +890,6 @@ The next safe baby steps after these artifacts are:
 - Replace normalized compressor-map placeholders with synthetic or vendor-cleared map data.
 - Add a cycle-level efficiency update using the selected compressor candidate.
 - Re-run compressor map, rotor-dynamic, casing clearance, and motor-generator artifacts for the revised `32` stage aero baseline.
-- Extend the SolidWorks bridge from representative rotor-row output to stator rows, casing envelope, stage stack, and multistage assembly output.
+- Review the stages `01-04` representative physical assembly module, fix the skipped casing/service marker placeholder path, then extend physical assembly features from `TF-CALC-000026` to a full `32` stage rollout only after representative clearance/body-role checks are accepted.
 - Keep the compact `10,900 RPM`, `0.70 m`, `10` stage compressor as a mechanical reference only; the turbine-driven path is explored and rejected unless a new cycle or controls reason reopens it.
 - Model startup, shutdown, trip, standby transition, and maintenance sequencing for the recommended `6 running + 2 standby` architecture.

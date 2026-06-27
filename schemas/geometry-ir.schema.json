@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turboforge.local/schemas/geometry-ir.schema.json",
+  "title": "TurboForge Geometry IR",
+  "description": "Language-neutral parametric geometry build recipe for geometry-kernels runners.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "partId", "units", "coordinateSystem", "material", "operations"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "partId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "backend": {
+      "type": "string",
+      "enum": ["build123d"],
+      "default": "build123d"
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length", "angle"],
+      "properties": {
+        "length": {
+          "const": "mm"
+        },
+        "angle": {
+          "const": "deg"
+        }
+      }
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin", "sketchPlane", "extrudeAxis"],
+      "properties": {
+        "origin": {
+          "const": "machine_center"
+        },
+        "sketchPlane": {
+          "const": "front_xy"
+        },
+        "extrudeAxis": {
+          "const": "z_axial"
+        },
+        "polarMapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "const": "radius_times_sin_angle"
+            },
+            "y": {
+              "const": "radius_times_cos_angle"
+            }
+          }
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "densityKgM3"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "densityKgM3": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/operation"
+      }
+    },
+    "validationHints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedSlotCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "goldenMassKg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "goldenMassToleranceFraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "boundingBoxMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["xMin", "xMax", "yMin", "yMax", "zMin", "zMax"],
+          "properties": {
+            "xMin": { "type": "number" },
+            "xMax": { "type": "number" },
+            "yMin": { "type": "number" },
+            "yMax": { "type": "number" },
+            "zMin": { "type": "number" },
+            "zMax": { "type": "number" }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "operation": {
+      "oneOf": [
+        { "$ref": "#/$defs/annulusExtrude" },
+        { "$ref": "#/$defs/polarProfileCut" },
+        { "$ref": "#/$defs/circularPattern" }
+      ]
+    },
+    "annulusExtrude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "innerRadiusMm", "outerRadiusMm", "thicknessMm", "midPlane"],
+      "properties": {
+        "op": { "const": "annulus_extrude" },
+        "id": { "type": "string", "minLength": 1 },
+        "innerRadiusMm": { "type": "number", "exclusiveMinimum": 0 },
+        "outerRadiusMm": { "type": "number", "exclusiveMinimum": 0 },
+        "thicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+        "midPlane": { "type": "boolean" }
+      }
+    },
+    "polarProfileCut": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "centerAngleDeg", "segments", "throughAll"],
+      "properties": {
+        "op": { "const": "polar_profile_cut" },
+        "id": { "type": "string", "minLength": 1 },
+        "centerAngleDeg": { "type": "number" },
+        "segments": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/profileSegment" }
+        },
+        "arcSegments": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 8
+        },
+        "throughAll": { "type": "boolean" }
+      }
+    },
+    "circularPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "targetOpId", "count", "fullAngleDeg"],
+      "properties": {
+        "op": { "const": "circular_pattern" },
+        "id": { "type": "string", "minLength": 1 },
+        "targetOpId": { "type": "string", "minLength": 1 },
+        "count": { "type": "integer", "minimum": 2 },
+        "fullAngleDeg": { "type": "number", "exclusiveMinimum": 0 },
+        "axis": {
+          "const": "z"
+        }
+      }
+    },
+    "profileSegment": {
+      "oneOf": [
+        { "$ref": "#/$defs/radialLine" },
+        { "$ref": "#/$defs/concentricArc" }
+      ]
+    },
+    "radialLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "angleDeg", "startRadiusMm", "endRadiusMm"],
+      "properties": {
+        "kind": { "const": "radial_line" },
+        "angleDeg": { "type": "number" },
+        "startRadiusMm": { "type": "number", "minimum": 0 },
+        "endRadiusMm": { "type": "number", "minimum": 0 }
+      }
+    },
+    "concentricArc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "startAngleDeg", "endAngleDeg", "radiusMm"],
+      "properties": {
+        "kind": { "const": "concentric_arc" },
+        "startAngleDeg": { "type": "number" },
+        "endAngleDeg": { "type": "number" },
+        "radiusMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

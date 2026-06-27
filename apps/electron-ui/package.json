@@ -22,6 +22,7 @@
     "lucide-react": "^1.17.0",
     "react": "latest",
     "react-dom": "latest",
+    "three": "^0.175.0",
     "typescript": "latest",
     "vite": "latest",
     "zod": "^4.4.3"
@@ -30,6 +31,7 @@
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "@types/three": "^0.175.0",
     "vitest": "latest"
   }
 }

@@ -81,6 +81,8 @@ public sealed class CadLearningNoteWriter
         builder.AppendLine();
         AppendOptionalPath(builder, "Native part", result.NativePart);
         AppendOptionalPath(builder, "Rotor part", result.RotorPart);
+        AppendOptionalPath(builder, "Motor rotor part", result.MotorRotorPart);
+        AppendOptionalPath(builder, "Motor stator part", result.MotorStatorPart);
         AppendOptionalPath(builder, "Blade part", result.BladePart);
         AppendOptionalPath(builder, "Assembly", result.Assembly);
         AppendOptionalPath(builder, "Parasolid", result.Parasolid);

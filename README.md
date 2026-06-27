@@ -28,6 +28,7 @@ The project still contains the earlier Electron/React/Vite application and a .NE
 - `apps/electron-ui` contains the TypeScript application, shared TurboForge tool service, CLI, MCP server, tests, and preserved Electron frontend.
 - `solidworks-driver` contains the .NET 6 Windows SolidWorks COM driver.
 - `analysis-runners` contains deterministic mock runner entry points for FEA, CFD, and neutron transport scaffolds.
+- `geometry-kernels` contains Geometry IR validation and Python B-rep kernel runners.
 - `schemas` contains JSON file-contract schemas.
 - `examples` contains sample build requests.
 - `project/current` contains the current local project workspace and generated state.

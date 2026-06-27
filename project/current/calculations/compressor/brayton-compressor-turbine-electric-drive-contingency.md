@@ -1,5 +1,8 @@
 # Brayton Compressor Turbine-Driven Contingency
 
+> **Record status: rejected contingency.** Not part of the active or superseded compressor baseline.
+
+
 Serial: `TF-CALC-000024`
 Status: rejected
 Source artifacts: `TF-SPEC-000003`, `TF-SPEC-000004`, `TF-SPEC-000006`, `TF-SPEC-000007`, `TF-SPEC-000008`, `TF-CALC-000001`, `TF-CALC-000002`, `TF-CALC-000005`, `TF-CALC-000010`, `TF-CALC-000012`, `TF-CALC-000013`, `TF-CALC-000015`, `TF-CALC-000019`, `TF-CALC-000022`
