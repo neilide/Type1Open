@@ -13,8 +13,8 @@
   },
   "cad_construction": {
     "mode": "kernel_geometry_release",
-    "kernel_build_result_path": "C:/Software Dev/AutoWorks/project/current/cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination/kernel_build_result.json",
-    "geometry_ir_path": "C:/Software Dev/AutoWorks/geometry-kernels/turboforge_geometry/examples/stator_lamination_minimal.geometry-ir.json"
+    "kernel_build_result_path": "C:/Software Dev/AutoWorks/project/current/cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-scale/kernel_build_result.json",
+    "geometry_ir_path": "C:/Software Dev/AutoWorks/project/current/cad-recipes/compressor/cassette-stage-01/stator-lamination-full-scale.geometry-ir.json"
   },
   "kernel_release": {
     "part_basename": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET"

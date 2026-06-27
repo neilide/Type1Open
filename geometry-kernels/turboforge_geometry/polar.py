@@ -53,6 +53,31 @@ def tessellate_segments(
     return points
 
 
+def resolve_profile_points(
+    operation: dict[str, Any],
+    *,
+    arc_segments: int = 8,
+) -> list[tuple[float, float]]:
+    center_angle_deg = float(operation["centerAngleDeg"])
+    vertices = operation.get("vertices")
+    if vertices:
+        points: list[tuple[float, float]] = []
+        for vertex in vertices:
+            x, y = polar_xy(center_angle_deg + float(vertex["angleDeg"]), float(vertex["radiusMm"]))
+            if points and abs(points[-1][0] - x) < 1e-9 and abs(points[-1][1] - y) < 1e-9:
+                continue
+            points.append((x, y))
+        if len(points) < 3:
+            raise ValueError("Vertex profile produced fewer than three points.")
+        return points
+
+    segments = operation.get("segments")
+    if not segments:
+        raise ValueError("polar_profile_cut requires segments or vertices.")
+    tessellated = tessellate_segments(segments, center_angle_deg, arc_segments=arc_segments)
+    return tessellated[:-1] if tessellated and tessellated[0] == tessellated[-1] else tessellated
+
+
 @dataclass(frozen=True)
 class BoundingBoxMm:
     x_min: float

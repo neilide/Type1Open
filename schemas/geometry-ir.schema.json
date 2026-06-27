@@ -99,6 +99,17 @@
           "exclusiveMinimum": 0,
           "maximum": 1
         },
+        "referenceDemoScale": {
+          "type": "string"
+        },
+        "referenceDemoMassKg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "computedAnglesDeg": {
+          "type": "object",
+          "additionalProperties": true
+        },
         "boundingBoxMm": {
           "type": "object",
           "additionalProperties": false,
@@ -143,7 +154,7 @@
     "polarProfileCut": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["op", "id", "centerAngleDeg", "segments", "throughAll"],
+      "required": ["op", "id", "centerAngleDeg", "throughAll"],
       "properties": {
         "op": { "const": "polar_profile_cut" },
         "id": { "type": "string", "minLength": 1 },
@@ -153,13 +164,22 @@
           "minItems": 3,
           "items": { "$ref": "#/$defs/profileSegment" }
         },
+        "vertices": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/polarVertex" }
+        },
         "arcSegments": {
           "type": "integer",
           "minimum": 2,
           "default": 8
         },
         "throughAll": { "type": "boolean" }
-      }
+      },
+      "oneOf": [
+        { "required": ["segments"] },
+        { "required": ["vertices"] }
+      ]
     },
     "circularPattern": {
       "type": "object",
@@ -181,6 +201,15 @@
         { "$ref": "#/$defs/radialLine" },
         { "$ref": "#/$defs/concentricArc" }
       ]
+    },
+    "polarVertex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["angleDeg", "radiusMm"],
+      "properties": {
+        "angleDeg": { "type": "number" },
+        "radiusMm": { "type": "number", "minimum": 0 }
+      }
     },
     "radialLine": {
       "type": "object",

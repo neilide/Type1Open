@@ -66,6 +66,21 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (area === "geometry" && action === "build" && value) {
+    const outputDir = rest[0];
+    if (!outputDir) {
+      throw new Error("geometry build requires: turboforge geometry build <geometry-ir.json> <output-dir>");
+    }
+    printResult(
+      await service.buildGeometry({
+        geometryIrPath: value,
+        outputDir
+      }),
+      parsed.options.json
+    );
+    return;
+  }
+
   throw new Error(`Unknown command: ${parsed.command.join(" ")}`);
 }
 
@@ -137,6 +152,7 @@ Usage:
   turboforge requirements get <id>
   turboforge gates list
   turboforge gates check <gate>
+  turboforge geometry build <geometry-ir.json> <output-dir>
   turboforge audit append <summary>
 
 Options:

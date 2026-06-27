@@ -2,7 +2,7 @@
   "schemaVersion": "0.1",
   "projectName": "Civilization Engine",
   "generatedAt": "2026-06-12T23:06:34.964Z",
-  "updatedAt": "2026-06-27T18:46:31.885413+00:00",
+  "updatedAt": "2026-06-27T20:03:58.780920+00:00",
   "entries": [
     {
       "serial": "TF-PROJ-000001",
@@ -841,6 +841,20 @@
       "generatedAt": "2026-06-27T18:46:31.885413+00:00",
       "status": "ready-for-review",
       "description": "Geometry IR v1 pilot for cassette Stage 01 stator full-ring lamination sheet (36-slot body-only slot profile)."
+    },
+    {
+      "serial": "TF-GEOMIR-000002",
+      "type": "geometry_ir",
+      "path": "cad-recipes/compressor/cassette-stage-01/stator-lamination-full-scale.geometry-ir.json",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000036",
+        "TF-GEOMIR-000001"
+      ],
+      "generatedAt": "2026-06-27T20:03:58.780920+00:00",
+      "status": "ready-for-review",
+      "description": "Calc-generated full-scale cassette Stage 01 stator lamination Geometry IR with T-slot OD mouth vertices and 36-slot circular pattern."
     },
     {
       "serial": "TF-CADREC-000006",

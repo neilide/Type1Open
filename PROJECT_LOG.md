@@ -2,6 +2,19 @@
 
 Newest entries stay at the top. The Forge agent and TurboForge agent use this log as running memory for recent work, validation state, known limitations, and likely next steps.
 
+## 2026-06-27 - Full-scale stator lamination Geometry IR (Phase 6 start)
+
+### Summary
+Added calc-driven full-scale stator lamination Geometry IR generation with T-slot OD mouth vertices, `turboforge geometry build` CLI, and kernel build for cassette Stage 01.
+
+### Implementation Notes
+- Generator: `geometry-kernels/turboforge_geometry/generators/stator_lamination_full_scale.py`
+- Calc entrypoint: `brayton_compressor_cassette_stator_lamination_geometry_ir.py`
+- IR: `stator-lamination-full-scale.geometry-ir.json` (36-slot, T-slot vertices, full-scale radii)
+- Kernel output: `kernel-output/stator-lamination-full-scale/` (`mass_kg` ~0.438)
+- Demo reference part is 1/10 scale (~47 g); full-scale mass comparison is not a release gate
+- CLI: `turboforge geometry build <geometry-ir.json> <output-dir>`
+
 ## 2026-06-27 - Geometry IR → Kernel → Preview → Thin SW Import (framework v1)
 
 ### Summary

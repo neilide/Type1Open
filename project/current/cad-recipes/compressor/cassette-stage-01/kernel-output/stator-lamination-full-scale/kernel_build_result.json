@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "part_id": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET",
+  "geometry_ir": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\stator-lamination-full-scale.geometry-ir.json",
+  "output_directory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale",
+  "step": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\part.step",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\part.stl",
+  "preview": null,
+  "metrics": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\metrics.json",
+  "mass_kg": 0.4383143419016541,
+  "warnings": [
+    "Preview PNG was not generated; STL export remains available."
+  ],
+  "errors": [],
+  "artifacts": [
+    {
+      "label": "STEP export",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\part.step",
+      "type": "step"
+    },
+    {
+      "label": "STL export",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\part.stl",
+      "type": "stl"
+    },
+    {
+      "label": "Geometry metrics",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\metrics.json",
+      "type": "metrics"
+    }
+  ],
+  "generated_at": "2026-06-27T20:03:58.780920+00:00"
+}

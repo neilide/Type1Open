@@ -1,6 +1,7 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { appendFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import {
   phaseOneApprovalGates,
   type ApprovalGate,
@@ -110,6 +111,22 @@ export interface AuditAppendResult extends AuditableToolResult {
   auditPath: string;
 }
 
+export interface GeometryBuildInput {
+  geometryIrPath: string;
+  outputDir: string;
+}
+
+export interface GeometryBuildResult extends AuditableToolResult {
+  success: boolean;
+  geometryIrPath: string;
+  outputDir: string;
+  kernelBuildResultPath?: string;
+  stdout: string;
+  stderr: string;
+  errors: string[];
+  warnings: string[];
+}
+
 export interface InitializeCivilizationEngineInput {
   overwrite?: boolean;
 }
@@ -198,6 +215,10 @@ export class TurboForgeToolService {
       auditPath,
       artifactsTouched: [this.relativeToRepository(auditPath)]
     };
+  }
+
+  async buildGeometry(input: GeometryBuildInput): Promise<GeometryBuildResult> {
+    return this.runAudited("turboforge.geometry.build", { ...input }, async () => this.runGeometryKernelBuild(input));
   }
 
   async initializeCivilizationEngine(input: InitializeCivilizationEngineInput = {}): Promise<InitializeCivilizationEngineResult> {
@@ -558,6 +579,99 @@ export class TurboForgeToolService {
 
   private relativeToProject(filePath: string): string {
     return path.relative(this.projectRoot, filePath).replace(/\\/g, "/") || ".";
+  }
+
+  private async runGeometryKernelBuild(input: GeometryBuildInput): Promise<GeometryBuildResult> {
+    const geometryIrPath = path.resolve(input.geometryIrPath.startsWith(".") ? path.join(this.repositoryRoot, input.geometryIrPath) : input.geometryIrPath);
+    const outputDir = path.resolve(input.outputDir.startsWith(".") ? path.join(this.repositoryRoot, input.outputDir) : input.outputDir);
+    const runScript = path.join(this.repositoryRoot, "geometry-kernels", "run.py");
+    const pythonExecutable = this.resolveGeometryKernelPython();
+
+    if (!existsSync(geometryIrPath)) {
+      return {
+        success: false,
+        geometryIrPath: this.relativeToRepository(geometryIrPath),
+        outputDir: this.relativeToRepository(outputDir),
+        stdout: "",
+        stderr: "",
+        errors: [`Geometry IR file was not found: ${geometryIrPath}`],
+        warnings: [],
+        artifactsTouched: []
+      };
+    }
+
+    if (!existsSync(runScript)) {
+      return {
+        success: false,
+        geometryIrPath: this.relativeToRepository(geometryIrPath),
+        outputDir: this.relativeToRepository(outputDir),
+        stdout: "",
+        stderr: "",
+        errors: [`Geometry kernel runner was not found: ${runScript}`],
+        warnings: [],
+        artifactsTouched: []
+      };
+    }
+
+    const result = spawnSync(pythonExecutable, [runScript, geometryIrPath, outputDir], {
+      cwd: path.join(this.repositoryRoot, "geometry-kernels"),
+      encoding: "utf8"
+    });
+
+    const stdout = result.stdout ?? "";
+    const stderr = result.stderr ?? "";
+    const errors: string[] = [];
+    const warnings: string[] = [];
+
+    if (result.error) {
+      errors.push(result.error.message);
+    }
+    if (result.status !== 0) {
+      errors.push(stderr.trim() || stdout.trim() || `Geometry kernel exited with code ${result.status ?? "unknown"}.`);
+    }
+
+    let kernelBuildResultPath: string | undefined;
+    const artifactsTouched: string[] = [this.relativeToRepository(geometryIrPath)];
+    const candidate = path.join(outputDir, "kernel_build_result.json");
+    if (existsSync(candidate)) {
+      kernelBuildResultPath = this.relativeToRepository(candidate);
+      artifactsTouched.push(kernelBuildResultPath);
+      try {
+        const payload = JSON.parse(readFileSync(candidate, "utf8")) as { warnings?: string[]; errors?: string[]; success?: boolean };
+        warnings.push(...(payload.warnings ?? []));
+        if (payload.success === false) {
+          errors.push(...(payload.errors ?? ["Kernel build result reported success=false."]));
+        }
+      } catch {
+        warnings.push("kernel_build_result.json could not be parsed for warnings.");
+      }
+    } else if (result.status === 0) {
+      warnings.push("Kernel run succeeded but kernel_build_result.json was not found.");
+    }
+
+    return {
+      success: errors.length === 0,
+      geometryIrPath: this.relativeToRepository(geometryIrPath),
+      outputDir: this.relativeToRepository(outputDir),
+      kernelBuildResultPath,
+      stdout,
+      stderr,
+      errors,
+      warnings,
+      artifactsTouched
+    };
+  }
+
+  private resolveGeometryKernelPython(): string {
+    const windowsVenv = path.join(this.repositoryRoot, "geometry-kernels", ".venv", "Scripts", "python.exe");
+    const unixVenv = path.join(this.repositoryRoot, "geometry-kernels", ".venv", "bin", "python");
+    if (existsSync(windowsVenv)) {
+      return windowsVenv;
+    }
+    if (existsSync(unixVenv)) {
+      return unixVenv;
+    }
+    return process.platform === "win32" ? "python" : "python3";
   }
 
   private relativeToRepository(filePath: string): string {

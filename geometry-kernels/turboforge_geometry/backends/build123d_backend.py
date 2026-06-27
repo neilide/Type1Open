@@ -18,7 +18,7 @@ from build123d import (
     extrude,
 )
 
-from ..polar import BoundingBoxMm, GeometryMetrics, tessellate_segments
+from ..polar import BoundingBoxMm, GeometryMetrics, resolve_profile_points
 
 
 class Build123dBackend:
@@ -120,18 +120,14 @@ class Build123dBackend:
         full_angle_deg: float = 360.0,
     ) -> None:
         arc_segments = int(operation.get("arcSegments", 8))
-        profile = tessellate_segments(
-            operation["segments"],
-            float(operation["centerAngleDeg"]),
-            arc_segments=arc_segments,
-        )
+        profile = resolve_profile_points(operation, arc_segments=arc_segments)
         angle_step = full_angle_deg / count if count > 0 else 360.0
 
         for index in range(count):
             rotation_deg = index * angle_step
             rotated = Build123dBackend._rotate_points(profile, rotation_deg)
             with BuildSketch(Plane.XY) as sketch:
-                Polygon(*rotated[:-1])
+                Polygon(*rotated)
             if operation.get("throughAll", True):
                 extrude(
                     to_extrude=sketch.sketch,

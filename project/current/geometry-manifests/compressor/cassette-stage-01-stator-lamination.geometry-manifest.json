@@ -4,11 +4,11 @@
     "length": "mm",
     "angle": "deg"
   },
-  "geometryIr": "cad-recipes/compressor/cassette-stage-01/stator-lamination-minimal.geometry-ir.json",
-  "step": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination/part.step",
-  "stl": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination/part.stl",
-  "metrics": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination/metrics.json",
-  "kernelBuildResult": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination/kernel_build_result.json",
+  "geometryIr": "cad-recipes/compressor/cassette-stage-01/stator-lamination-full-scale.geometry-ir.json",
+  "step": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-scale/part.step",
+  "stl": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-scale/part.stl",
+  "metrics": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-scale/metrics.json",
+  "kernelBuildResult": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-scale/kernel_build_result.json",
   "sourceBuildResultPath": "cad-recipes/compressor/cassette-stage-01/cassette-stage-01-stator-lamination-kernel-release-solidworks-request.json",
-  "generatedAt": "2026-06-27T18:46:31.885413+00:00"
+  "generatedAt": "2026-06-27T20:03:58.780920+00:00"
 }
