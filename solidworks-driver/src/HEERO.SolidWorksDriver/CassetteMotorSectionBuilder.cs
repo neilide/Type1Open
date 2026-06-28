@@ -23,6 +23,13 @@ public sealed class CassetteMotorSectionBuilder
 
         TryCloseAllDocuments(warnings, "before cassette motor section generation");
 
+        if (section.BuildScope == "stator_lamination_sheet")
+        {
+            throw new InvalidOperationException(
+                "motor_section.build_scope=stator_lamination_sheet via cassette_motor_section is deprecated. " +
+                "Build the full lamination stack with turboforge geometry build and release using cad_construction.mode=kernel_geometry_release.");
+        }
+
         if (section.BuildScope == "stator_unit_cell")
         {
             var geometry = StatorMotorGeometry.FromMotorSection(section, warnings);
@@ -44,27 +51,6 @@ public sealed class CassetteMotorSectionBuilder
                 unitCellOutputs.LaminationSheetPartPath,
                 unitCellOutputs.ParasolidPath,
                 unitCellOutputs.StlPath);
-        }
-
-        if (section.BuildScope == "stator_lamination_sheet")
-        {
-            var ringGeometry = StatorFullRingGeometry.FromMotorSection(section, warnings);
-            var ringPaths = new StatorFullRingLaminationOutputPaths(
-                outputPaths.OutputDirectory,
-                outputPaths.BladePart!,
-                outputPaths.Parasolid,
-                outputPaths.Stl,
-                request.SolidWorks.ExportParasolid);
-
-            var ringBuilder = new StatorFullRingLaminationBuilder(_connector, _exporter);
-            var ringOutputs = ringBuilder.Build(ringGeometry, section, ringPaths, warnings);
-
-            return new CassetteMotorSectionBuildOutputs(
-                ringOutputs.LaminationSheetPartPath,
-                null,
-                ringOutputs.LaminationSheetPartPath,
-                ringOutputs.ParasolidPath,
-                ringOutputs.StlPath);
         }
 
         var statorPart = _connector.CreatePart();

@@ -7,7 +7,6 @@
   "cad_validation_report": "C:\\Software Dev\\AutoWorks\\project\\current\\calculation reports\\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01_KERNEL_GEOMETRY_RELEASE_VALIDATION_REPORT.md",
   "cad_learning_notes": "C:\\Software Dev\\AutoWorks\\project\\current\\specifications\\CAD_learning_notes.md",
   "warnings": [
-    "Preview PNG was not generated; STL export remains available.",
     "SolidWorks Extension.SaveAs failed for Parasolid export; retrying with SaveAs3: Type mismatch. (0x80020005 (DISP_E_TYPEMISMATCH))"
   ],
   "errors": []

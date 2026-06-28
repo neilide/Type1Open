@@ -27,6 +27,36 @@
       "description": "Civilization Engine subsystem metadata and north-star scope."
     },
     {
+      "serial": "TF-INV-000001",
+      "type": "invariant",
+      "path": "systems/civilization-engine/invariants/cassette-motor-topology.json",
+      "revision": "A",
+      "sourceSerials": ["TF-SPEC-000009"],
+      "generatedAt": "2026-06-28T14:00:00.000Z",
+      "status": "locked",
+      "description": "Locked inverted radial-flux motor topology: stator OD = air gap; no coolant jacket at stator outer diameter."
+    },
+    {
+      "serial": "TF-INV-000002",
+      "type": "invariant",
+      "path": "systems/civilization-engine/invariants/cassette-helium-stator-boundary.json",
+      "revision": "A",
+      "sourceSerials": ["TF-SPEC-000009"],
+      "generatedAt": "2026-06-28T14:00:00.000Z",
+      "status": "locked",
+      "description": "Locked helium vs stationary stator boundary: zero He through stator stack; helium not stator coolant."
+    },
+    {
+      "serial": "TF-INV-000003",
+      "type": "invariant",
+      "path": "systems/civilization-engine/invariants/cassette-bearing-mounting.json",
+      "revision": "A",
+      "sourceSerials": ["TF-SPEC-000009"],
+      "generatedAt": "2026-06-28T14:00:00.000Z",
+      "status": "locked",
+      "description": "Locked per-cassette bearing mounting: 2 journal + 1 thrust on rotor stub; train-level span superseded."
+    },
+    {
       "serial": "TF-SPEC-000001",
       "type": "specification",
       "path": "systems/civilization-engine/specifications/mega-level-spec.md",
@@ -171,11 +201,17 @@
         "TF-CALC-000035",
         "TF-CALC-000036",
         "TF-CALC-000037",
-        "TF-CALC-000038"
+        "TF-CALC-000038",
+        "TF-CALC-000039",
+        "TF-CALC-000040",
+        "TF-CALC-000041",
+        "TF-INV-000001",
+        "TF-INV-000002",
+        "TF-INV-000003"
       ],
       "generatedAt": "2026-06-14T21:22:00.000Z",
       "status": "ready-for-review",
-      "description": "Active CassetteCompressorTrain component specification: 6 installed / 4 running, 17-stage cassette architecture with one 4.16 kV embedded induction motor per stage. Supersedes TF-SPEC-000007 for compressor train and motor-per-stage design decisions."
+      "description": "Active CassetteCompressorTrain component specification: 6 installed / 4 running, 17 independent modular cassettes with per-cassette rotor stub, 2 journal + 1 thrust fluid-film bearings, one 4.16 kV embedded induction motor per stage, and zero-helium stator cooling boundary. Supersedes TF-SPEC-000007 for compressor train and motor-per-stage design decisions."
     },
     {
       "serial": "TF-CALC-000001",
@@ -716,6 +752,7 @@
       ],
       "generatedAt": "2026-06-14T22:23:00.000Z",
       "status": "ready-for-review",
+      "requiredInvariants": ["TF-INV-000001", "TF-INV-000002"],
       "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). Cassette motor rotor/stator section first-pass design splitting stationary stator hardware from rotating induction rotor hardware and selecting a low-slip rotor-heat target."
     },
     {
@@ -726,11 +763,13 @@
       "sourceSerials": [
         "TF-SPEC-000009",
         "TF-CALC-000033",
-        "TF-CALC-000035"
+        "TF-CALC-000035",
+        "TF-CALC-000040"
       ],
-      "generatedAt": "2026-06-15T00:50:00.000Z",
+      "generatedAt": "2026-06-17T18:00:00.000Z",
       "status": "ready-for-review",
-      "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). Cassette 3-phase, 2-pole induction motor geometry screen selecting a 36-slot stator and 46-bar squirrel-cage rotor CAD seed while flagging compact-stack electrical loading and rotor back-iron saturation risk."
+      "requiredInvariants": ["TF-INV-000001"],
+      "description": "Cassette 3-phase, 2-pole induction motor geometry screen with TF-CALC-000040 flux area authority and IR winding-window areas."
     },
     {
       "serial": "TF-CALC-000037",
@@ -743,6 +782,7 @@
       ],
       "generatedAt": "2026-06-16T10:15:00.000Z",
       "status": "ready-for-review",
+      "requiredInvariants": ["TF-INV-000001"],
       "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). Cassette stator unit-cell iteration defining a 3-tooth / 2-slot review coupon with tooth shoes, tooth stems, slot liners, wedges, solid winding-pack placeholders, lamination witness lines, and first visual/numeric gates."
     },
     {
@@ -757,6 +797,54 @@
       "generatedAt": "2026-06-17T12:00:00.000Z",
       "status": "ready-for-review",
       "description": "Active go-forward cassette baseline (TF-SPEC-000009, 6/4 trains, 17 stage cassettes). First cassette stator coil-to-slot wiring map for the 36-slot, 2-pole, 3-phase double-layer lap winding with Mermaid diagrams, A1-A12/B1-B12/C1-C12 coil tables, and conceptual wye termination."
+    },
+    {
+      "serial": "TF-CALC-000039",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-cassette-stator-cooling-analysis.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000035",
+        "TF-CALC-000036",
+        "TF-CALC-000037"
+      ],
+      "generatedAt": "2026-06-17T18:00:00.000Z",
+      "status": "ready-for-review",
+      "requiredInvariants": ["TF-INV-000001", "TF-INV-000002"],
+      "description": "Inter-lamination yoke duct + end-header lumped thermal network for ~73 kWth stator loss at 0.6% slip. Generic dielectric fluid placeholder; no OD jacket at air-gap face."
+    },
+    {
+      "serial": "TF-CALC-000040",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-cassette-stator-slot-yoke-ir-analysis.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000036",
+        "TF-CALC-000037",
+        "TF-CALC-000039"
+      ],
+      "generatedAt": "2026-06-17T18:00:00.000Z",
+      "status": "ready-for-review",
+      "requiredInvariants": ["TF-INV-000001"],
+      "description": "IR section-replay slot/yoke area integration; lumped flux path areas aligned with TF-CALC-000036; winding-pocket classification fixed."
+    },
+    {
+      "serial": "TF-CALC-000041",
+      "type": "calculation_report",
+      "path": "calculations/compressor/brayton-compressor-cassette-stator-lamination-mounting-bolt-analysis.md",
+      "revision": "A",
+      "sourceSerials": [
+        "TF-SPEC-000009",
+        "TF-CALC-000035",
+        "TF-CALC-000039",
+        "TF-CALC-000040"
+      ],
+      "generatedAt": "2026-06-17T20:00:00.000Z",
+      "status": "ready-for-review",
+      "requiredInvariants": ["TF-INV-000001", "TF-INV-000002"],
+      "description": "Stator lamination yoke through-bolt pattern and clearance-hole screen: 6×M12 on R135 mm PCD staggered from yoke ducts; clamp, bearing, and creepage gates."
     },
     {
       "serial": "TF-CADREC-000001",

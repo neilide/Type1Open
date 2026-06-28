@@ -5,12 +5,13 @@
   "output_directory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale",
   "step": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\part.step",
   "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\part.stl",
-  "preview": null,
+  "preview": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\preview.png",
   "metrics": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\metrics.json",
-  "mass_kg": 0.4383143419016541,
-  "warnings": [
-    "Preview PNG was not generated; STL export remains available."
-  ],
+  "geometry_checks": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\geometry_check_result.json",
+  "geometry_checks_passed": true,
+  "geometry_checks_blocking_passed": true,
+  "mass_kg": 0.32668673973417534,
+  "warnings": [],
   "errors": [],
   "artifacts": [
     {
@@ -24,10 +25,20 @@
       "type": "stl"
     },
     {
+      "label": "Preview image",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\preview.png",
+      "type": "preview"
+    },
+    {
       "label": "Geometry metrics",
       "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\metrics.json",
       "type": "metrics"
+    },
+    {
+      "label": "Geometry check result",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\geometry_check_result.json",
+      "type": "geometry_checks"
     }
   ],
-  "generated_at": "2026-06-27T20:03:58.780920+00:00"
+  "generated_at": "2026-06-27T21:57:14.591389+00:00"
 }

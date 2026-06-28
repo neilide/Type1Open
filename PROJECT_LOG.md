@@ -2,6 +2,154 @@
 
 Newest entries stay at the top. The Forge agent and TurboForge agent use this log as running memory for recent work, validation state, known limitations, and likely next steps.
 
+## 2026-06-17 - Stator lamination mounting bolt analysis (TF-CALC-000041)
+
+### Summary
+First conceptual screen for **through-bolts in the yoke lamination region** clamping the stator stack to the stationary support spine / carrier.
+
+### Leading concept
+- **6 × M12** on **R135 mm** PCD, **30°** stagger from **6 yoke cooling ducts**
+- Clearance holes **Ø13.5 mm** through laminations; insulating bushings at **4.16 kV**
+- Pattern, load, and creepage gates **pass** at placeholder limits
+
+### Required next work
+- Add `mountingBolts` to lamination Geometry IR and end-plate CAD — **IR holes done**; end-plate CAD still open
+
+## 2026-06-17 - Heat, flux, and heat-rejection analysis redo
+
+### Summary
+Redid compromised stator thermal and inconsistent flux analyses under **TF-INV-000001/000002** with **250/252 mm** full-scale geometry authority.
+
+### Fixed
+- **`section_replay.analyze_cross_section`**: lumped flux path areas aligned with `TF-CALC-000036`; winding-pocket classification via winding annulus; yoke duct void accounting
+- **`TF-CALC-000040`**: `B_yoke` ~1.19 T @ `B_gap=0.35 T` (was 0.12 T); winding pocket ~495 mm²/pitch (was 18 mm²)
+- **`TF-CALC-000035`**: radii 250/252 mm; `stator_duct_header_allowance_kg` replaces OD jacket mass
+- **`TF-CALC-000036`**: cites `TF-CALC-000040` flux area authority; IR winding window areas
+- **`TF-CALC-000039`**: full rewrite — inter-lamination yoke ducts + end headers; generic dielectric fluid; passes topology preflight
+- **`TF-CALC-000033`**: duct cooling narrative; 0.6% slip / ~73 kWth stator loss cross-ref `TF-CALC-000035`
+- **`TF-SPEC-000009`**: removed go-forward OD-jacket language
+- **Lamination IR**: `coolingDucts` + `stator_yoke_duct` polar void cuts (6 × 8 mm, yoke only)
+
+### Evidence
+- `python tools/check_invariants.py` → exit 0
+- `TF-CALC-000039` runner → exit 0
+- Regenerated geometry IR with updated `crossSectionAnalysis` provenance
+
+## 2026-06-28 - General architecture invariant preflight system
+
+### Summary
+Extended the motor-topology lesson into a **subsystem-wide invariant registry** so critical architecture cannot be forgotten during future component analysis (motor, helium boundary, bearings, cooling, CAD).
+
+### Added
+- `TF-INV-000002` (helium/stator), `TF-INV-000003` (per-cassette bearings)
+- `invariants/registry.json`, `invariants/README.md`, `docs/ANALYSIS_PREFLIGHT.md`
+- `turboforge_invariants.py`, `tools/check_invariants.py` (exit 0 = preflight pass)
+- Manifest `type: invariant` + `requiredInvariants` on active motor calcs
+- AGENTS.md / `.cursor/rules/turboforge.mdc` general preflight (not motor-only)
+
+### Required next work
+- Rewrite `TF-CALC-000039` for inter-lamination duct cooling under `TF-INV-000001`–`000002`
+
+## 2026-06-28 - Motor topology invariant gate (TF-INV-000001)
+
+### Summary
+`TF-CALC-000039` stator cooling analysis was **compromised**: it modeled a sealed fluorocarbon jacket at **stator OD**, which is the **air-gap face** in the inverted radial-flux cassette motor. Agents treated stator OD like conventional machine casing.
+
+### Prevention
+- Locked invariants: `systems/civilization-engine/invariants/cassette-motor-topology.json`
+- Validator: `calculations/compressor/cassette_motor_topology.py` (INV-001–INV-004)
+- TF-SPEC-000009 § Motor Topology Invariants (Locked)
+- `.cursor/rules/turboforge.mdc` + `AGENTS.md` mandatory read before motor/cooling work
+- `TF-CALC-000039` runner now **exits 2** on topology violation; manifest status `compromised`
+
+### Required next work
+- Rewrite stator cooling for **inter-lamination axial ducts** + end headers (not OD jacket)
+
+## 2026-06-28 - Cassette modular architecture, stator cooling, lamination hardening
+
+### Summary
+Closed the cassette architecture pivot in **TF-SPEC-000009** (per-cassette rotor stub + 2 journal + 1 thrust fluid-film bearings; zero helium through stator laminations). Added **TF-CALC-000039** stator cooling lumped network and **TF-CALC-000040** IR slot/yoke flux screens. Extended lamination Geometry IR with heterogeneous end/active/end axial stack layers, laser/scrap exit fillets, and `crossSectionAnalysis` provenance.
+
+### Evidence
+- Kernel rebuild: **93.12 kg**, **281 sheets** (5 end + 271 active + 5 end), z extent ±49.9 mm, **20 geometry checks / 18 passed / blocking passed**
+- TF-CALC-000039: 73.1 kWth stator loss, fluorocarbon loop ~6.1 kg/s @ 12.5 K ΔT screen
+- TF-CALC-000040: `B_tooth = 0.76 T`, `B_yoke = 0.12 T` (IR-replayed areas, ≤ 1.70 / 1.60 T gates pass)
+- Deprecation sweep: brayton-loop AMB → per-cassette fluid-film; Option B design-library regression-only notice
+
+### Implementation Notes
+- Schema: heterogeneous `lamination_axial_stack.layers`; `polar_fillet_arc` segment kind
+- Generator: end laminations (5×0.5 mm each end), `laser_exit_radius_mm` / `scrap_exit_radius_mm` on OD mouth
+- `section_replay.analyze_cross_section` → provenance + `b_tooth_flux_density` / `b_yoke_flux_density` metric_range checks
+- Motor section calc: train-coupled drum mass marked obsolete; per-cassette rotating mass is go-forward
+
+## 2026-06-17 - Full lamination stack kernel + COM lamination deprecation
+
+### Summary
+The cassette Stage 01 stator lamination release path now builds the **full active-stack** (271 sheets, 95 mm) in the geometry kernel with preview before other motor components. COM `StatorFullRingLaminationBuilder` via `cassette_motor_section` is deprecated and blocked at validation.
+
+### Evidence
+- Stack kernel build: **88.53 kg**, **271 sheets**, z extent ±47.4 mm, **17/17 geometry checks passed**
+- IR op: `lamination_axial_stack`; artifacts under `kernel-output/stator-lamination-full-stack/`
+- Release requests updated to `kernel_geometry_release` → `COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_STACK`
+
+### Implementation Notes
+- Schema: `lamination_axial_stack` operation in `geometry-ir.schema.json`
+- Backend: `build123d_backend.py` replicates sheet solid axially (Compound) before STEP/STL/preview export
+- Generator: `stack_mode=full_active_stack` derives sheet count from `active_stack_length_mm / lamination_sheet_thickness_mm`
+- Validator: `cassette_motor_section` + `stator_lamination_sheet` → error; use kernel stack release instead
+- Calc default: `--stack full_active_stack` → `stator-lamination-full-stack.geometry-ir.json`
+
+## 2026-06-17 - Stator lamination geometry hardening (witness grooves, golden mass, coil metadata)
+
+### Summary
+Extended the full-scale stator lamination sheet with the next geometry moves: 12× OD witness grooves, all-slot coil construction metadata (72 circles), production golden-mass gate, bore/mouth/witness checks, preview PNG export, and geometry manifest update.
+
+### Evidence
+- Kernel rebuild: **0.3267 kg**, **16/16 geometry checks passed**, `preview.png` generated
+- New cuts: `stator_witness_groove` patterned 12× at inter-slot angles
+- Golden mass gate active (`goldenMassKg: 0.3267`, 2% tolerance); demo scale reference moved to provenance only
+
+## 2026-06-17 - Full winding pocket stator lamination (stacked IR cuts)
+
+### Summary
+Resumed stator lamination development with geometry-check gating. Default IR profile is now `full_winding_pocket`: stacked body wedge, winding tip pocket (shoe → winding outer radius), and narrowed OD mouth cuts, each circular-patterned 36×. Coil construction circle metadata is emitted for seed slot 1.
+
+### Evidence
+- Kernel rebuild: **0.327 kg**, 36 slots, **12/12 geometry checks passed**
+- Artifacts: `kernel-output/stator-lamination-full-scale/` including `geometry_check_result.json`
+- Preview overlays seed-slot coil construction circles from Geometry IR provenance
+
+### Implementation Notes
+- Generator: `full_winding_pocket` profile with motor-section liner/clearance/wedge inputs
+- Checks: winding mid/inner/outer void, inter-slot yoke solid, tooth tip solid
+- Preview: loads coil circles via `kernel_build_result.json` → Geometry IR provenance
+
+## 2026-06-17 - Permanent geometry check feedback loop
+
+### Summary
+Added cross-part geometry validation that runs after every kernel build. Declarative checks live in Geometry IR (`geometryChecks` + `validationHints` expansion). Blocking failures prevent `kernel_build_result.success`, CLI success, and SolidWorks `kernel_geometry_release` import.
+
+### Implementation Notes
+- Schema: `geometryChecks` in `schemas/geometry-ir.schema.json`; result contract `schemas/geometry-check-result.schema.json`
+- Runner: `geometry-kernels/turboforge_geometry/checks/` (artifact, metric, bbox, golden mass, polar point-in-solid/void probes via STL)
+- Artifacts: `geometry_check_result.json` referenced from `kernel_build_result.json`
+- CLI: `turboforge geometry check <output-dir> [geometry-ir.json]`
+- Stator pilot checks: inter-slot yoke solid, slot seed void, winding inner/outer radius void probes when motor section provides radii
+- Preview route loads and displays check status from `geometry_check_result.json`
+
+### Known Limitations
+- Polar void probes prefer IR section replay (annulus + polar cuts); STL mesh probing is fallback when replay is unavailable
+- Winding-window checks validate probe points only; they do not yet require a continuous void band through the full winding pack depth
+- Golden mass checks skip when `validationHints.referenceDemoScale` is set (demo parts are not production release gates)
+
+## 2026-06-27 - Refined T-slot lamination profile (segment-based)
+
+### Summary
+Replaced coarse 5-vertex T-slot with a segment-based profile: radial body walls, shoe-bottom arc, tessellated undercut flanks (`polar_chord`), and narrowed OD mouth arc. Angles match C# `StatorFullRingGeometry` reporting (body ~4.816 deg, mouth ~2.177 deg full width).
+
+### Evidence
+Kernel rebuild: **0.423 kg** (was 0.438 kg chord-only pentagon), 36 slots, full-scale radii unchanged.
+
 ## 2026-06-27 - Full-scale stator lamination Geometry IR (Phase 6 start)
 
 ### Summary

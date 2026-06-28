@@ -121,6 +121,27 @@ export interface GeometryBuildResult extends AuditableToolResult {
   geometryIrPath: string;
   outputDir: string;
   kernelBuildResultPath?: string;
+  geometryCheckResultPath?: string;
+  geometryChecksPassed?: boolean;
+  geometryChecksBlockingPassed?: boolean;
+  stdout: string;
+  stderr: string;
+  errors: string[];
+  warnings: string[];
+}
+
+export interface GeometryCheckInput {
+  outputDir: string;
+  geometryIrPath?: string;
+}
+
+export interface GeometryCheckResult extends AuditableToolResult {
+  success: boolean;
+  outputDir: string;
+  geometryIrPath?: string;
+  geometryCheckResultPath?: string;
+  geometryChecksPassed?: boolean;
+  geometryChecksBlockingPassed?: boolean;
   stdout: string;
   stderr: string;
   errors: string[];
@@ -219,6 +240,10 @@ export class TurboForgeToolService {
 
   async buildGeometry(input: GeometryBuildInput): Promise<GeometryBuildResult> {
     return this.runAudited("turboforge.geometry.build", { ...input }, async () => this.runGeometryKernelBuild(input));
+  }
+
+  async checkGeometry(input: GeometryCheckInput): Promise<GeometryCheckResult> {
+    return this.runAudited("turboforge.geometry.check", { ...input }, async () => this.runGeometryKernelCheck(input));
   }
 
   async initializeCivilizationEngine(input: InitializeCivilizationEngineInput = {}): Promise<InitializeCivilizationEngineResult> {
@@ -631,16 +656,35 @@ export class TurboForgeToolService {
     }
 
     let kernelBuildResultPath: string | undefined;
+    let geometryCheckResultPath: string | undefined;
+    let geometryChecksPassed: boolean | undefined;
+    let geometryChecksBlockingPassed: boolean | undefined;
     const artifactsTouched: string[] = [this.relativeToRepository(geometryIrPath)];
     const candidate = path.join(outputDir, "kernel_build_result.json");
     if (existsSync(candidate)) {
       kernelBuildResultPath = this.relativeToRepository(candidate);
       artifactsTouched.push(kernelBuildResultPath);
       try {
-        const payload = JSON.parse(readFileSync(candidate, "utf8")) as { warnings?: string[]; errors?: string[]; success?: boolean };
+        const payload = JSON.parse(readFileSync(candidate, "utf8")) as {
+          warnings?: string[];
+          errors?: string[];
+          success?: boolean;
+          geometry_checks?: string;
+          geometry_checks_passed?: boolean;
+          geometry_checks_blocking_passed?: boolean;
+        };
         warnings.push(...(payload.warnings ?? []));
+        geometryChecksPassed = payload.geometry_checks_passed;
+        geometryChecksBlockingPassed = payload.geometry_checks_blocking_passed;
+        if (payload.geometry_checks) {
+          geometryCheckResultPath = this.relativeToRepository(payload.geometry_checks);
+          artifactsTouched.push(geometryCheckResultPath);
+        }
         if (payload.success === false) {
           errors.push(...(payload.errors ?? ["Kernel build result reported success=false."]));
+        }
+        if (payload.geometry_checks_blocking_passed === false) {
+          errors.push("Geometry checks failed. Review geometry_check_result.json before claiming CAD success.");
         }
       } catch {
         warnings.push("kernel_build_result.json could not be parsed for warnings.");
@@ -649,11 +693,103 @@ export class TurboForgeToolService {
       warnings.push("Kernel run succeeded but kernel_build_result.json was not found.");
     }
 
+    const checkCandidate = path.join(outputDir, "geometry_check_result.json");
+    if (!geometryCheckResultPath && existsSync(checkCandidate)) {
+      geometryCheckResultPath = this.relativeToRepository(checkCandidate);
+      artifactsTouched.push(geometryCheckResultPath);
+    }
+
     return {
       success: errors.length === 0,
       geometryIrPath: this.relativeToRepository(geometryIrPath),
       outputDir: this.relativeToRepository(outputDir),
       kernelBuildResultPath,
+      geometryCheckResultPath,
+      geometryChecksPassed,
+      geometryChecksBlockingPassed,
+      stdout,
+      stderr,
+      errors,
+      warnings,
+      artifactsTouched
+    };
+  }
+
+  private async runGeometryKernelCheck(input: GeometryCheckInput): Promise<GeometryCheckResult> {
+    const outputDir = path.resolve(input.outputDir.startsWith(".") ? path.join(this.repositoryRoot, input.outputDir) : input.outputDir);
+    const checkScript = path.join(this.repositoryRoot, "geometry-kernels", "check.py");
+    const pythonExecutable = this.resolveGeometryKernelPython();
+    const args = [checkScript, outputDir];
+    if (input.geometryIrPath) {
+      const geometryIrPath = path.resolve(
+        input.geometryIrPath.startsWith(".") ? path.join(this.repositoryRoot, input.geometryIrPath) : input.geometryIrPath
+      );
+      args.push(geometryIrPath);
+    }
+
+    if (!existsSync(checkScript)) {
+      return {
+        success: false,
+        outputDir: this.relativeToRepository(outputDir),
+        geometryIrPath: input.geometryIrPath ? this.relativeToRepository(args[2] ?? input.geometryIrPath) : undefined,
+        stdout: "",
+        stderr: "",
+        errors: [`Geometry check runner was not found: ${checkScript}`],
+        warnings: [],
+        artifactsTouched: []
+      };
+    }
+
+    const result = spawnSync(pythonExecutable, args, {
+      cwd: path.join(this.repositoryRoot, "geometry-kernels"),
+      encoding: "utf8"
+    });
+
+    const stdout = result.stdout ?? "";
+    const stderr = result.stderr ?? "";
+    const errors: string[] = [];
+    const warnings: string[] = [];
+    const artifactsTouched: string[] = [this.relativeToRepository(outputDir)];
+
+    if (result.error) {
+      errors.push(result.error.message);
+    }
+    if (result.status !== 0) {
+      errors.push(stderr.trim() || stdout.trim() || `Geometry check exited with code ${result.status ?? "unknown"}.`);
+    }
+
+    let geometryCheckResultPath: string | undefined;
+    let geometryChecksPassed: boolean | undefined;
+    let geometryChecksBlockingPassed: boolean | undefined;
+    const checkCandidate = path.join(outputDir, "geometry_check_result.json");
+    if (existsSync(checkCandidate)) {
+      geometryCheckResultPath = this.relativeToRepository(checkCandidate);
+      artifactsTouched.push(geometryCheckResultPath);
+      try {
+        const payload = JSON.parse(readFileSync(checkCandidate, "utf8")) as {
+          passed?: boolean;
+          blockingPassed?: boolean;
+          errors?: string[];
+          warnings?: string[];
+        };
+        geometryChecksPassed = payload.passed;
+        geometryChecksBlockingPassed = payload.blockingPassed;
+        warnings.push(...(payload.warnings ?? []));
+        if (payload.blockingPassed === false) {
+          errors.push(...(payload.errors ?? ["Geometry checks reported blockingPassed=false."]));
+        }
+      } catch {
+        warnings.push("geometry_check_result.json could not be parsed.");
+      }
+    }
+
+    return {
+      success: errors.length === 0,
+      outputDir: this.relativeToRepository(outputDir),
+      geometryIrPath: input.geometryIrPath,
+      geometryCheckResultPath,
+      geometryChecksPassed,
+      geometryChecksBlockingPassed,
       stdout,
       stderr,
       errors,

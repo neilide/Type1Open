@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "part_id": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_STACK",
+  "geometry_ir": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\stator-lamination-full-stack.geometry-ir.json",
+  "output_directory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack",
+  "step": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack\\part.step",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack\\part.stl",
+  "preview": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack\\preview.png",
+  "metrics": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack\\metrics.json",
+  "geometry_checks": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack\\geometry_check_result.json",
+  "geometry_checks_passed": true,
+  "geometry_checks_blocking_passed": true,
+  "mass_kg": 92.23522101838802,
+  "warnings": [],
+  "errors": [],
+  "artifacts": [
+    {
+      "label": "STEP export",
+      "path": "project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack\\part.step",
+      "type": "step"
+    },
+    {
+      "label": "STL export",
+      "path": "project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack\\part.stl",
+      "type": "stl"
+    },
+    {
+      "label": "Preview image",
+      "path": "project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack\\preview.png",
+      "type": "preview"
+    },
+    {
+      "label": "Geometry metrics",
+      "path": "project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack\\metrics.json",
+      "type": "metrics"
+    },
+    {
+      "label": "Geometry check result",
+      "path": "project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-stack\\geometry_check_result.json",
+      "type": "geometry_checks"
+    }
+  ],
+  "generated_at": "2026-06-28T18:26:48.200209+00:00"
+}

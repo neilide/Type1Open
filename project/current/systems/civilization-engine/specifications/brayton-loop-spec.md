@@ -216,7 +216,7 @@ Hermetic / canned / sealed cassette compressor module
 Design priorities:
 
 - no rotating shaft penetration through the primary helium boundary;
-- active magnetic bearings preferred;
+- per-cassette tilting-pad fluid-film bearings (2 journal + 1 thrust per stub) per `TF-SPEC-000009`;
 - variable-speed motor control;
 - independent compressor control;
 - fast ramp response for thermal management;
@@ -521,10 +521,10 @@ brayton_loop:
     running_count: 4
     standby_count: 2
     drive_type: electric_variable_speed
-    bearing_type: active_magnetic_preferred
+    bearing_type: tilting_pad_fluid_film_per_cassette
     seal_type: hermetic_canned_preferred
-    total_electric_load_mwe_range: [80, 150]
-    per_running_compressor_mwe_range: [20, 40]
+    total_electric_load_mwe: 347
+    per_running_compressor_mwe: 86.7
 
   turbines:
     total_count: 2

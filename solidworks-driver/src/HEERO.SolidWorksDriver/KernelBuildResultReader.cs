@@ -35,6 +35,27 @@ public static class KernelBuildResultReader
             throw new InvalidOperationException("Kernel build result does not reference an existing STEP export.");
         }
 
+        if (document.GeometryChecksBlockingPassed == false)
+        {
+            throw new InvalidOperationException(
+                "Kernel geometry checks failed. Review geometry_check_result.json before SolidWorks release.");
+        }
+
+        if (!string.IsNullOrWhiteSpace(document.GeometryChecks))
+        {
+            var checkPath = Path.GetFullPath(document.GeometryChecks);
+            if (!File.Exists(checkPath))
+            {
+                throw new InvalidOperationException(
+                    "Kernel build result references geometry checks but geometry_check_result.json was not found.");
+            }
+        }
+        else
+        {
+            throw new InvalidOperationException(
+                "Kernel build result is missing geometry_checks. Rebuild with the current geometry-kernels runner.");
+        }
+
         return document;
     }
 

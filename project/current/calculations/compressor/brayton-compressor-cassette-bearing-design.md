@@ -1,6 +1,6 @@
 # Brayton Compressor Cassette Bearing Design
 
-> **Record status: superseded for go-forward design.** Option B / single-motor-per-train baseline (TF-SPEC-000007). Active authority: **TF-SPEC-000009** — **6 installed / 4 running / 2 standby**, **17 stage cassettes**, **one embedded motor per stage**.
+> **Record status: superseded.** Cassette **AMB** pass (`TF-CALC-000034`) with **10.6 t** train-level rotor basis is obsolete. Active authority: **TF-SPEC-000009** — **per-cassette modular architecture** with **tilting-pad journal + thrust** on a short rotor stub per stage module.
 
 
 Serial: `TF-CALC-000034`

@@ -14,3 +14,4 @@ alwaysApply: true
 - Do not bypass design gates or claim validation, calculation, simulation, or CAD success without tool-produced evidence.
 - Record dimensions, assumptions, generated artifacts, manual overrides, and errors in auditable project files.
 - Keep the Electron UI/chat/app shell in `apps/electron-ui` preserved as dormant or experimental frontend work during the interface pivot.
+- **Engineering invariants:** before analysis or calc work, follow `docs/ANALYSIS_PREFLIGHT.md` and run `python tools/check_invariants.py`. Load `project/current/systems/civilization-engine/invariants/registry.json`. Cassette motor: stator OD = air gap (`TF-INV-000001`); zero He through stator (`TF-INV-000002`); per-cassette stub bearings (`TF-INV-000003`).

@@ -81,6 +81,17 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (area === "geometry" && action === "check" && value) {
+    printResult(
+      await service.checkGeometry({
+        outputDir: value,
+        geometryIrPath: rest[0]
+      }),
+      parsed.options.json
+    );
+    return;
+  }
+
   throw new Error(`Unknown command: ${parsed.command.join(" ")}`);
 }
 
@@ -153,6 +164,7 @@ Usage:
   turboforge gates list
   turboforge gates check <gate>
   turboforge geometry build <geometry-ir.json> <output-dir>
+  turboforge geometry check <output-dir> [geometry-ir.json]
   turboforge audit append <summary>
 
 Options:

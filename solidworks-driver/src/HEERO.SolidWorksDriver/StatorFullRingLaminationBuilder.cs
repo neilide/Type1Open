@@ -3,9 +3,10 @@ using HEERO.SolidWorksDriver.Models;
 namespace HEERO.SolidWorksDriver;
 
 /// <summary>
-/// Builds a full-ring stator lamination sheet: annular boss extrude, one angle+arc seed slot cut,
-/// circular pattern, and coil construction circles for slot 1.
+/// Deprecated COM lamination builder. Full-ring stator laminations must be built in the geometry kernel
+/// and released through cad_construction.mode=kernel_geometry_release.
 /// </summary>
+[Obsolete("Use turboforge geometry build + kernel_geometry_release for stator lamination stack CAD.")]
 public sealed class StatorFullRingLaminationBuilder
 {
     private const string SeedCutName = "STATOR_SLOT_CUT_SEED";

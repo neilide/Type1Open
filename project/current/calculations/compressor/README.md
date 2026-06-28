@@ -17,6 +17,8 @@ Go-forward Civilization Engine compressor design uses the **cassette architectur
 
 ## Active go-forward calculation reports
 
+**Preflight:** run `python tools/check_invariants.py` from repository root before citing or extending these reports. See `docs/ANALYSIS_PREFLIGHT.md`.
+
 | Serial | Report |
 | --- | --- |
 | `TF-CALC-000001` | `brayton-compressor-first-pass.md` — shared loop thermodynamics (train counts updated in later cassette work) |
@@ -27,6 +29,9 @@ Go-forward Civilization Engine compressor design uses the **cassette architectur
 | `TF-CALC-000036` | `brayton-compressor-cassette-induction-motor-geometry.md` |
 | `TF-CALC-000037` | `brayton-compressor-cassette-stator-unit-cell-iteration.md` |
 | `TF-CALC-000038` | `brayton-compressor-cassette-stator-winding-layout.md` — 36-slot double-layer coil-to-slot map |
+| `TF-CALC-000039` | `brayton-compressor-cassette-stator-cooling-analysis.md` | Inter-lamination yoke duct + end-header thermal network (`TF-INV-000001`) |
+| `TF-CALC-000040` | `brayton-compressor-cassette-stator-slot-yoke-ir-analysis.md` | IR cross-section areas and flux screens (flux area authority) |
+| `TF-CALC-000041` | `brayton-compressor-cassette-stator-lamination-mounting-bolt-analysis.md` | Yoke through-bolt pattern, lamination clearance holes, clamp/load/creepage screens |
 
 ## Superseded — Option B / single-motor train lineage
 

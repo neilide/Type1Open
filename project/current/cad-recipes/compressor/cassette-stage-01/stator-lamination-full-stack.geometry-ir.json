@@ -1,0 +1,1229 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_STACK",
+  "backend": "build123d",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "coordinateSystem": {
+    "origin": "machine_center",
+    "sketchPlane": "front_xy",
+    "extrudeAxis": "z_axial",
+    "polarMapping": {
+      "x": "radius_times_sin_angle",
+      "y": "radius_times_cos_angle"
+    }
+  },
+  "material": {
+    "name": "M19 silicon steel lamination",
+    "densityKgM3": 7850.0
+  },
+  "operations": [
+    {
+      "op": "annulus_extrude",
+      "id": "lamination_annulus",
+      "innerRadiusMm": 110.0,
+      "outerRadiusMm": 250.0,
+      "thicknessMm": 0.35,
+      "midPlane": true
+    },
+    {
+      "op": "polar_profile_cut",
+      "id": "stator_slot_body",
+      "centerAngleDeg": 0.0,
+      "arcSegments": 8,
+      "throughAll": true,
+      "segments": [
+        {
+          "kind": "radial_line",
+          "angleDeg": -2.408080425214532,
+          "startRadiusMm": 188.0,
+          "endRadiusMm": 242.0
+        },
+        {
+          "kind": "concentric_arc",
+          "startAngleDeg": -2.408080425214532,
+          "endAngleDeg": 2.408080425214532,
+          "radiusMm": 242.0
+        },
+        {
+          "kind": "radial_line",
+          "angleDeg": 2.408080425214532,
+          "startRadiusMm": 242.0,
+          "endRadiusMm": 188.0
+        },
+        {
+          "kind": "concentric_arc",
+          "startAngleDeg": 2.408080425214532,
+          "endAngleDeg": -2.408080425214532,
+          "radiusMm": 188.0
+        }
+      ]
+    },
+    {
+      "op": "polar_profile_cut",
+      "id": "stator_winding_tip",
+      "centerAngleDeg": 0.0,
+      "arcSegments": 8,
+      "throughAll": true,
+      "segments": [
+        {
+          "kind": "radial_line",
+          "angleDeg": 1.1518879634254828,
+          "startRadiusMm": 242.0,
+          "endRadiusMm": 244.0
+        },
+        {
+          "kind": "concentric_arc",
+          "startAngleDeg": 1.1518879634254828,
+          "endAngleDeg": -1.1518879634254828,
+          "radiusMm": 244.0
+        },
+        {
+          "kind": "radial_line",
+          "angleDeg": -1.1518879634254828,
+          "startRadiusMm": 244.0,
+          "endRadiusMm": 242.0
+        },
+        {
+          "kind": "concentric_arc",
+          "startAngleDeg": -1.1518879634254828,
+          "endAngleDeg": 1.1518879634254828,
+          "radiusMm": 242.0
+        }
+      ]
+    },
+    {
+      "op": "polar_profile_cut",
+      "id": "stator_od_mouth",
+      "centerAngleDeg": 0.0,
+      "arcSegments": 8,
+      "throughAll": true,
+      "segments": [
+        {
+          "kind": "polar_fillet_arc",
+          "startAngleDeg": 2.2186728896340946,
+          "endAngleDeg": 2.5974879607949695,
+          "radiusMm": 242.8,
+          "filletCenterRadiusMm": 0.8
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 2.5974879607949695,
+          "startRadiusMm": 242.8,
+          "endAngleDeg": 0.9738972828385294,
+          "endRadiusMm": 249.5,
+          "tessellationSteps": 4
+        },
+        {
+          "kind": "polar_fillet_arc",
+          "startAngleDeg": 0.9738972828385294,
+          "endAngleDeg": 1.2030804008908587,
+          "radiusMm": 249.5,
+          "filletCenterRadiusMm": 0.5
+        },
+        {
+          "kind": "concentric_arc",
+          "startAngleDeg": 1.2030804008908587,
+          "endAngleDeg": -1.2030804008908587,
+          "radiusMm": 250.0
+        },
+        {
+          "kind": "polar_fillet_arc",
+          "startAngleDeg": -1.2030804008908587,
+          "endAngleDeg": -0.9738972828385294,
+          "radiusMm": 249.5,
+          "filletCenterRadiusMm": 0.5
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -0.9738972828385294,
+          "startRadiusMm": 249.5,
+          "endAngleDeg": -2.5974879607949695,
+          "endRadiusMm": 242.8,
+          "tessellationSteps": 4
+        },
+        {
+          "kind": "polar_fillet_arc",
+          "startAngleDeg": -2.5974879607949695,
+          "endAngleDeg": -2.2186728896340946,
+          "radiusMm": 242.8,
+          "filletCenterRadiusMm": 0.8
+        },
+        {
+          "kind": "concentric_arc",
+          "startAngleDeg": -2.2186728896340946,
+          "endAngleDeg": 2.2186728896340946,
+          "radiusMm": 242.0
+        }
+      ]
+    },
+    {
+      "op": "circular_pattern",
+      "id": "stator_slot_body_pattern",
+      "targetOpId": "stator_slot_body",
+      "count": 36,
+      "fullAngleDeg": 360.0,
+      "axis": "z"
+    },
+    {
+      "op": "circular_pattern",
+      "id": "stator_winding_tip_pattern",
+      "targetOpId": "stator_winding_tip",
+      "count": 36,
+      "fullAngleDeg": 360.0,
+      "axis": "z"
+    },
+    {
+      "op": "circular_pattern",
+      "id": "stator_od_mouth_pattern",
+      "targetOpId": "stator_od_mouth",
+      "count": 36,
+      "fullAngleDeg": 360.0,
+      "axis": "z"
+    },
+    {
+      "op": "polar_profile_cut",
+      "id": "stator_witness_groove",
+      "centerAngleDeg": 5.0,
+      "arcSegments": 6,
+      "throughAll": true,
+      "segments": [
+        {
+          "kind": "radial_line",
+          "angleDeg": -0.18334586862300742,
+          "startRadiusMm": 249.65,
+          "endRadiusMm": 250.0
+        },
+        {
+          "kind": "concentric_arc",
+          "startAngleDeg": -0.18334586862300742,
+          "endAngleDeg": 0.18334586862300742,
+          "radiusMm": 250.0
+        },
+        {
+          "kind": "radial_line",
+          "angleDeg": 0.18334586862300742,
+          "startRadiusMm": 250.0,
+          "endRadiusMm": 249.65
+        },
+        {
+          "kind": "concentric_arc",
+          "startAngleDeg": 0.18334586862300742,
+          "endAngleDeg": -0.18334586862300742,
+          "radiusMm": 249.65
+        }
+      ]
+    },
+    {
+      "op": "circular_pattern",
+      "id": "stator_witness_groove_pattern",
+      "targetOpId": "stator_witness_groove",
+      "count": 12,
+      "fullAngleDeg": 360.0,
+      "axis": "z"
+    },
+    {
+      "op": "polar_profile_cut",
+      "id": "stator_yoke_duct",
+      "centerAngleDeg": 0.0,
+      "arcSegments": 12,
+      "throughAll": true,
+      "segments": [
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 0.0,
+          "startRadiusMm": 153.0,
+          "endAngleDeg": 0.7515538779544731,
+          "endRadiusMm": 152.4772188928925
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 0.7515538779544731,
+          "startRadiusMm": 152.4772188928925,
+          "endAngleDeg": 1.3141959874013234,
+          "endRadiusMm": 151.0397298726398
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 1.3141959874013234,
+          "startRadiusMm": 151.0397298726398,
+          "endAngleDeg": 1.5377723846974514,
+          "endRadiusMm": 149.05368160498418
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 1.5377723846974514,
+          "startRadiusMm": 149.05368160498418,
+          "endAngleDeg": 1.3499433648786372,
+          "endRadiusMm": 147.0408106615303
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 1.3499433648786372,
+          "startRadiusMm": 147.0408106615303,
+          "endAngleDeg": 0.7873270274270575,
+          "endRadiusMm": 145.54964005001506
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 0.7873270274270575,
+          "startRadiusMm": 145.54964005001506,
+          "endAngleDeg": 1.9356439444234141e-16,
+          "endRadiusMm": 145.0
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 1.9356439444234141e-16,
+          "startRadiusMm": 145.0,
+          "endAngleDeg": -0.7873270274270572,
+          "endRadiusMm": 145.54964005001506
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -0.7873270274270572,
+          "startRadiusMm": 145.54964005001506,
+          "endAngleDeg": -1.3499433648786365,
+          "endRadiusMm": 147.0408106615303
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -1.3499433648786365,
+          "startRadiusMm": 147.0408106615303,
+          "endAngleDeg": -1.5377723846974514,
+          "endRadiusMm": 149.05368160498418
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -1.5377723846974514,
+          "startRadiusMm": 149.05368160498418,
+          "endAngleDeg": -1.3141959874013234,
+          "endRadiusMm": 151.0397298726398
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -1.3141959874013234,
+          "startRadiusMm": 151.0397298726398,
+          "endAngleDeg": -0.7515538779544739,
+          "endRadiusMm": 152.4772188928925
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -0.7515538779544739,
+          "startRadiusMm": 152.4772188928925,
+          "endAngleDeg": 0.0,
+          "endRadiusMm": 153.0
+        }
+      ]
+    },
+    {
+      "op": "circular_pattern",
+      "id": "stator_yoke_duct_pattern",
+      "targetOpId": "stator_yoke_duct",
+      "count": 6,
+      "fullAngleDeg": 360.0,
+      "axis": "z"
+    },
+    {
+      "op": "polar_profile_cut",
+      "id": "stator_mounting_bolt_hole",
+      "centerAngleDeg": 30.0,
+      "arcSegments": 16,
+      "throughAll": true,
+      "segments": [
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 0.0,
+          "startRadiusMm": 141.75,
+          "endAngleDeg": 1.047783766018755,
+          "endRadiusMm": 141.25980655516213
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 1.047783766018755,
+          "startRadiusMm": 141.25980655516213,
+          "endAngleDeg": 1.9557776926096229,
+          "endRadiusMm": 139.8544407901032
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 1.9557776926096229,
+          "startRadiusMm": 139.8544407901032,
+          "endAngleDeg": 2.5952515720508185,
+          "endRadiusMm": 137.7243734982497
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 2.5952515720508185,
+          "startRadiusMm": 137.7243734982497,
+          "endAngleDeg": 2.8624052261117474,
+          "endRadiusMm": 135.1686446628803
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 2.8624052261117474,
+          "startRadiusMm": 135.1686446628803,
+          "endAngleDeg": 2.696358319318362,
+          "endRadiusMm": 132.56365242597468
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 2.696358319318362,
+          "startRadiusMm": 132.56365242597468,
+          "endAngleDeg": 2.0990168429779295,
+          "endRadiusMm": 130.31446731383096
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 2.0990168429779295,
+          "startRadiusMm": 130.31446731383096,
+          "endAngleDeg": 1.1492486119082512,
+          "endRadiusMm": 128.78972028853147
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 1.1492486119082512,
+          "startRadiusMm": 128.78972028853147,
+          "endAngleDeg": 3.6930048939657245e-16,
+          "endRadiusMm": 128.25
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": 3.6930048939657245e-16,
+          "startRadiusMm": 128.25,
+          "endAngleDeg": -1.1492486119082506,
+          "endRadiusMm": 128.78972028853147
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -1.1492486119082506,
+          "startRadiusMm": 128.78972028853147,
+          "endAngleDeg": -2.0990168429779295,
+          "endRadiusMm": 130.31446731383096
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -2.0990168429779295,
+          "startRadiusMm": 130.31446731383096,
+          "endAngleDeg": -2.696358319318361,
+          "endRadiusMm": 132.56365242597468
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -2.696358319318361,
+          "startRadiusMm": 132.56365242597468,
+          "endAngleDeg": -2.8624052261117474,
+          "endRadiusMm": 135.1686446628803
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -2.8624052261117474,
+          "startRadiusMm": 135.1686446628803,
+          "endAngleDeg": -2.5952515720508176,
+          "endRadiusMm": 137.7243734982497
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -2.5952515720508176,
+          "startRadiusMm": 137.7243734982497,
+          "endAngleDeg": -1.9557776926096235,
+          "endRadiusMm": 139.8544407901032
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -1.9557776926096235,
+          "startRadiusMm": 139.8544407901032,
+          "endAngleDeg": -1.0477837660187566,
+          "endRadiusMm": 141.25980655516213
+        },
+        {
+          "kind": "polar_chord",
+          "startAngleDeg": -1.0477837660187566,
+          "startRadiusMm": 141.25980655516213,
+          "endAngleDeg": 0.0,
+          "endRadiusMm": 141.75
+        }
+      ]
+    },
+    {
+      "op": "circular_pattern",
+      "id": "stator_mounting_bolt_hole_pattern",
+      "targetOpId": "stator_mounting_bolt_hole",
+      "count": 6,
+      "fullAngleDeg": 360.0,
+      "axis": "z"
+    },
+    {
+      "op": "lamination_axial_stack",
+      "id": "stator_lamination_stack",
+      "midPlane": true,
+      "stackingFactor": 0.95,
+      "layers": [
+        {
+          "role": "end",
+          "sheetCount": 5,
+          "sheetThicknessMm": 0.5
+        },
+        {
+          "role": "active",
+          "sheetCount": 271,
+          "sheetThicknessMm": 0.35
+        },
+        {
+          "role": "end",
+          "sheetCount": 5,
+          "sheetThicknessMm": 0.5
+        }
+      ]
+    }
+  ],
+  "validationHints": {
+    "expectedSlotCount": 36,
+    "goldenMassKg": 93.2028,
+    "goldenMassToleranceFraction": 0.02,
+    "boundingBoxMm": {
+      "xMin": -250.0,
+      "xMax": 250.0,
+      "yMin": -250.0,
+      "yMax": 250.0,
+      "zMin": -59.91,
+      "zMax": 59.91
+    },
+    "computedAnglesDeg": {
+      "bodyHalf": 2.408,
+      "openingHalf": 1.088,
+      "bodyFull": 4.816,
+      "mouthFull": 2.177,
+      "stemHalf": 2.589,
+      "shoeHalf": 3.434,
+      "windingHalfAtOuter": 1.152
+    }
+  },
+  "geometryChecks": [
+    {
+      "id": "inter_slot_yoke_solid",
+      "kind": "polar_point_in_solid",
+      "centerAngleDeg": 0.0,
+      "angleDeg": 5.0,
+      "radiusMm": 200.0,
+      "severity": "error",
+      "message": "Inter-slot yoke region must remain solid iron."
+    },
+    {
+      "id": "tooth_tip_solid",
+      "kind": "polar_point_in_solid",
+      "centerAngleDeg": 0.0,
+      "angleDeg": 5.0,
+      "radiusMm": 246.0,
+      "severity": "error",
+      "message": "Tooth tip between slots must remain solid iron above the winding pocket."
+    },
+    {
+      "id": "slot_seed_center_void",
+      "kind": "polar_point_not_in_solid",
+      "centerAngleDeg": 0.0,
+      "angleDeg": 0.0,
+      "radiusMm": 215.0,
+      "severity": "error",
+      "message": "Slot seed center must cut void through the lamination body."
+    },
+    {
+      "id": "winding_mid_void",
+      "kind": "polar_point_not_in_solid",
+      "centerAngleDeg": 0.0,
+      "angleDeg": 0.0,
+      "radiusMm": 219.0,
+      "severity": "error",
+      "message": "Winding mid-radius must lie inside the slot void pocket."
+    },
+    {
+      "id": "winding_inner_void",
+      "kind": "polar_point_not_in_solid",
+      "centerAngleDeg": 0.0,
+      "angleDeg": 0.0,
+      "radiusMm": 194.0,
+      "severity": "error",
+      "message": "Winding inner radius must lie inside slot void, not solid iron."
+    },
+    {
+      "id": "winding_outer_void",
+      "kind": "polar_point_not_in_solid",
+      "centerAngleDeg": 0.0,
+      "angleDeg": 0.0,
+      "radiusMm": 244.0,
+      "severity": "error",
+      "message": "Winding outer radius must lie inside slot void for coil pocket clearance."
+    },
+    {
+      "id": "bore_air_outside_annulus",
+      "kind": "polar_point_not_in_solid",
+      "centerAngleDeg": 0.0,
+      "angleDeg": 0.0,
+      "radiusMm": 105.0,
+      "severity": "error",
+      "message": "Inner bore region must remain open air outside the lamination annulus."
+    },
+    {
+      "id": "od_mouth_void",
+      "kind": "polar_point_not_in_solid",
+      "centerAngleDeg": 0.0,
+      "angleDeg": 0.0,
+      "radiusMm": 249.5,
+      "severity": "error",
+      "message": "Slot mouth at the outer diameter must remain open void."
+    },
+    {
+      "id": "witness_groove_void",
+      "kind": "polar_point_not_in_solid",
+      "centerAngleDeg": 0.0,
+      "angleDeg": 5.0,
+      "radiusMm": 249.825,
+      "severity": "error",
+      "message": "Lamination witness groove must cut void on the outer diameter."
+    },
+    {
+      "id": "mounting_bolt_hole_void",
+      "kind": "polar_point_not_in_solid",
+      "centerAngleDeg": 30.0,
+      "angleDeg": 0.0,
+      "radiusMm": 135.0,
+      "severity": "error",
+      "message": "Mounting bolt clearance hole must cut void through the yoke lamination."
+    },
+    {
+      "id": "stack_axial_extent",
+      "kind": "bounding_box_within",
+      "expectedBoundingBoxMm": {
+        "xMin": -250.0,
+        "xMax": 250.0,
+        "yMin": -250.0,
+        "yMax": 250.0,
+        "zMin": -52.42125,
+        "zMax": 52.42125
+      },
+      "toleranceMm": 2.0,
+      "severity": "error",
+      "message": "Full lamination stack axial extent must match active + end lamination length."
+    },
+    {
+      "id": "laser_exit_fillet_radius",
+      "kind": "metric_range",
+      "metric": "laserExitRadiusMm",
+      "min": 0.5,
+      "max": 2.0,
+      "severity": "warning",
+      "message": "Laser exit fillet radius should remain within DFM kerf screen."
+    },
+    {
+      "id": "b_tooth_flux_density",
+      "kind": "metric_range",
+      "metric": "bToothFluxDensityT",
+      "max": 1.7,
+      "severity": "error",
+      "message": "IR-replayed tooth flux density must remain below TF-CALC-000036 limit."
+    },
+    {
+      "id": "b_yoke_flux_density",
+      "kind": "metric_range",
+      "metric": "bYokeFluxDensityT",
+      "max": 1.6,
+      "severity": "error",
+      "message": "IR-replayed yoke flux density must remain below TF-CALC-000036 limit."
+    }
+  ],
+  "provenance": {
+    "generator": "turboforge_geometry.generators.stator_lamination_full_scale",
+    "profile": "full_winding_pocket",
+    "stackMode": "full_active_stack",
+    "sourceRequest": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\cassette-stage-01-stator-full-ring-lamination-sheet-solidworks-request.json",
+    "notes": "Stacked slot cuts: body wedge, winding tip pocket through winding outer radius, and narrowed OD mouth arc, plus coil construction circle metadata for seed slot 1. Heterogeneous axial stack: 5 end + 271 active + 5 end sheets (99.85 mm total) centered on the machine mid-plane.",
+    "laminationStack": {
+      "sheetCount": 271,
+      "sheetThicknessMm": 0.35,
+      "stackLengthMm": 99.85,
+      "activeStackLengthMm": 95.0,
+      "stackingFactor": 0.95,
+      "singleSheetGoldenMassKg": 0.3267,
+      "endLaminationCountEachEnd": 5,
+      "endLaminationThicknessMm": 0.5,
+      "layers": [
+        {
+          "role": "end",
+          "sheetCount": 5,
+          "sheetThicknessMm": 0.5
+        },
+        {
+          "role": "active",
+          "sheetCount": 271,
+          "sheetThicknessMm": 0.35
+        },
+        {
+          "role": "end",
+          "sheetCount": 5,
+          "sheetThicknessMm": 0.5
+        }
+      ]
+    },
+    "laserExitRadiusMm": 0.8,
+    "scrapExitRadiusMm": 0.5,
+    "crossSectionAnalysis": {
+      "grossAnnulusAreaMm2": 4398.229715025711,
+      "slotVoidAreaMm2": 1085.0844684875706,
+      "windingPocketAreaMm2": 0.0,
+      "toothIronAreaMm2": 1292.010878179287,
+      "yokeIronAreaMm2": 1973.4131402170747,
+      "yokeDuctVoidAreaMm2": 47.72122814180692,
+      "mountingBoltVoidAreaMm2": 0.0,
+      "interSlotTipLandAreaMm2": 0.0,
+      "slotVoidFraction": 0.24670936690291254,
+      "yokeToToothAreaRatio": 1.5273966911161196,
+      "toothFluxAreaM2": 0.038987999999999995,
+      "yokeFluxAreaM2": 0.0070395,
+      "fluxAreaMethod": "lumped_analytic_path_areas_tf_calc_000036",
+      "bToothFluxDensityT": 0.4281189083820663,
+      "bYokeFluxDensityT": 1.1855600539811064,
+      "poleFluxMwb": 16.691499999999998
+    },
+    "coilConstructionCircles": [
+      {
+        "slotNumber": 1,
+        "centerAngleDeg": 0.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 1,
+        "centerAngleDeg": 0.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 2,
+        "centerAngleDeg": 10.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 2,
+        "centerAngleDeg": 10.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 3,
+        "centerAngleDeg": 20.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 3,
+        "centerAngleDeg": 20.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 4,
+        "centerAngleDeg": 30.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 4,
+        "centerAngleDeg": 30.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 5,
+        "centerAngleDeg": 40.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 5,
+        "centerAngleDeg": 40.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 6,
+        "centerAngleDeg": 50.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 6,
+        "centerAngleDeg": 50.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 7,
+        "centerAngleDeg": 60.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 7,
+        "centerAngleDeg": 60.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 8,
+        "centerAngleDeg": 70.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 8,
+        "centerAngleDeg": 70.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 9,
+        "centerAngleDeg": 80.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 9,
+        "centerAngleDeg": 80.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 10,
+        "centerAngleDeg": 90.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 10,
+        "centerAngleDeg": 90.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 11,
+        "centerAngleDeg": 100.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 11,
+        "centerAngleDeg": 100.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 12,
+        "centerAngleDeg": 110.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 12,
+        "centerAngleDeg": 110.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 13,
+        "centerAngleDeg": 120.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 13,
+        "centerAngleDeg": 120.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 14,
+        "centerAngleDeg": 130.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 14,
+        "centerAngleDeg": 130.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 15,
+        "centerAngleDeg": 140.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 15,
+        "centerAngleDeg": 140.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 16,
+        "centerAngleDeg": 150.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 16,
+        "centerAngleDeg": 150.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 17,
+        "centerAngleDeg": 160.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 17,
+        "centerAngleDeg": 160.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 18,
+        "centerAngleDeg": 170.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 18,
+        "centerAngleDeg": 170.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 19,
+        "centerAngleDeg": 180.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 19,
+        "centerAngleDeg": 180.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 20,
+        "centerAngleDeg": 190.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 20,
+        "centerAngleDeg": 190.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 21,
+        "centerAngleDeg": 200.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 21,
+        "centerAngleDeg": 200.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 22,
+        "centerAngleDeg": 210.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 22,
+        "centerAngleDeg": 210.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 23,
+        "centerAngleDeg": 220.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 23,
+        "centerAngleDeg": 220.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 24,
+        "centerAngleDeg": 230.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 24,
+        "centerAngleDeg": 230.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 25,
+        "centerAngleDeg": 240.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 25,
+        "centerAngleDeg": 240.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 26,
+        "centerAngleDeg": 250.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 26,
+        "centerAngleDeg": 250.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 27,
+        "centerAngleDeg": 260.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 27,
+        "centerAngleDeg": 260.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 28,
+        "centerAngleDeg": 270.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 28,
+        "centerAngleDeg": 270.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 29,
+        "centerAngleDeg": 280.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 29,
+        "centerAngleDeg": 280.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 30,
+        "centerAngleDeg": 290.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 30,
+        "centerAngleDeg": 290.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 31,
+        "centerAngleDeg": 300.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 31,
+        "centerAngleDeg": 300.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 32,
+        "centerAngleDeg": 310.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 32,
+        "centerAngleDeg": 310.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 33,
+        "centerAngleDeg": 320.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 33,
+        "centerAngleDeg": 320.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 34,
+        "centerAngleDeg": 330.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 34,
+        "centerAngleDeg": 330.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 35,
+        "centerAngleDeg": 340.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 35,
+        "centerAngleDeg": 340.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      },
+      {
+        "slotNumber": 36,
+        "centerAngleDeg": 350.0,
+        "centerRadiusMm": 230.75,
+        "radiusMm": 4.317,
+        "layer": "top"
+      },
+      {
+        "slotNumber": 36,
+        "centerAngleDeg": 350.0,
+        "centerRadiusMm": 207.25,
+        "radiusMm": 4.317,
+        "layer": "bottom"
+      }
+    ],
+    "coilConstructionCircleCount": 72,
+    "demoReferenceScale": "1/10",
+    "demoReferenceMassKg": 0.047,
+    "windingDimensionsMm": {
+      "tangentialWidth": 9.812,
+      "radialDepth": 47.0,
+      "innerRadius": 194.0,
+      "outerRadius": 244.0,
+      "midRadius": 219.0
+    },
+    "coolingDucts": {
+      "count": 6,
+      "diameterMm": 8.0,
+      "landRadiusMm": 149.0,
+      "region": "yoke_only",
+      "authority": "TF-CALC-000039"
+    },
+    "mountingBolts": {
+      "count": 6,
+      "size": "M12",
+      "pcdRadiusMm": 135.0,
+      "clearanceHoleDiameterMm": 13.5,
+      "angleOffsetDeg": 30.0,
+      "anglesDeg": [
+        30.0,
+        90.0,
+        150.0,
+        210.0,
+        270.0,
+        330.0
+      ],
+      "region": "yoke_only",
+      "authority": "TF-CALC-000041"
+    }
+  }
+}

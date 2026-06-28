@@ -1,6 +1,6 @@
 # Brayton Compressor 6x4 Motor-Rotor Sweet Spot
 
-> **Record status: active go-forward.** Supports **TF-SPEC-000009** cassette baseline: **6 installed / 4 running / 2 standby**, **17 stage cassettes**, **one embedded motor per stage**.
+> **Record status: active go-forward.** Supports **TF-SPEC-000009** cassette baseline: **6 installed / 4 running / 2 standby**, **17 independent stage cassettes**, **one embedded motor per stage**. AMB scoring in this report is **historical selection-era** only; active bearing baseline is **per-cassette tilting-pad journal + thrust** on a short rotor stub.
 
 
 Serial: `TF-CALC-000031`

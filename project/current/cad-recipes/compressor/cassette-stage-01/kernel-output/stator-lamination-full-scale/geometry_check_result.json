@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-06-27T21:57:14.589537+00:00",
+  "partId": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET",
+  "passed": true,
+  "blockingPassed": true,
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "warnings": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "id": "inter_slot_yoke_solid",
+      "kind": "polar_point_in_solid",
+      "severity": "error",
+      "passed": true,
+      "message": "Polar probe at angle 5.000 deg, R=200.000 mm is solid as expected.",
+      "details": {
+        "centerAngleDeg": 0.0,
+        "angleDeg": 5.0,
+        "absoluteAngleDeg": 5.0,
+        "radiusMm": 200.0,
+        "xMm": 17.431148549531635,
+        "yMm": 199.23893961834912,
+        "zMm": 0.0,
+        "insideSolid": true,
+        "expected": "solid",
+        "actual": "solid",
+        "probeMethod": "ir_section_replay"
+      }
+    },
+    {
+      "id": "tooth_tip_solid",
+      "kind": "polar_point_in_solid",
+      "severity": "error",
+      "passed": true,
+      "message": "Polar probe at angle 5.000 deg, R=246.000 mm is solid as expected.",
+      "details": {
+        "centerAngleDeg": 0.0,
+        "angleDeg": 5.0,
+        "absoluteAngleDeg": 5.0,
+        "radiusMm": 246.0,
+        "xMm": 21.44031271592391,
+        "yMm": 245.0638957305694,
+        "zMm": 0.0,
+        "insideSolid": true,
+        "expected": "solid",
+        "actual": "solid",
+        "probeMethod": "ir_section_replay"
+      }
+    },
+    {
+      "id": "slot_seed_center_void",
+      "kind": "polar_point_not_in_solid",
+      "severity": "error",
+      "passed": true,
+      "message": "Polar probe at angle 0.000 deg, R=215.000 mm is void as expected.",
+      "details": {
+        "centerAngleDeg": 0.0,
+        "angleDeg": 0.0,
+        "absoluteAngleDeg": 0.0,
+        "radiusMm": 215.0,
+        "xMm": 0.0,
+        "yMm": 215.0,
+        "zMm": 0.0,
+        "insideSolid": false,
+        "expected": "void",
+        "actual": "void",
+        "probeMethod": "ir_section_replay"
+      }
+    },
+    {
+      "id": "winding_mid_void",
+      "kind": "polar_point_not_in_solid",
+      "severity": "error",
+      "passed": true,
+      "message": "Polar probe at angle 0.000 deg, R=219.000 mm is void as expected.",
+      "details": {
+        "centerAngleDeg": 0.0,
+        "angleDeg": 0.0,
+        "absoluteAngleDeg": 0.0,
+        "radiusMm": 219.0,
+        "xMm": 0.0,
+        "yMm": 219.0,
+        "zMm": 0.0,
+        "insideSolid": false,
+        "expected": "void",
+        "actual": "void",
+        "probeMethod": "ir_section_replay"
+      }
+    },
+    {
+      "id": "winding_inner_void",
+      "kind": "polar_point_not_in_solid",
+      "severity": "error",
+      "passed": true,
+      "message": "Polar probe at angle 0.000 deg, R=194.000 mm is void as expected.",
+      "details": {
+        "centerAngleDeg": 0.0,
+        "angleDeg": 0.0,
+        "absoluteAngleDeg": 0.0,
+        "radiusMm": 194.0,
+        "xMm": 0.0,
+        "yMm": 194.0,
+        "zMm": 0.0,
+        "insideSolid": false,
+        "expected": "void",
+        "actual": "void",
+        "probeMethod": "ir_section_replay"
+      }
+    },
+    {
+      "id": "winding_outer_void",
+      "kind": "polar_point_not_in_solid",
+      "severity": "error",
+      "passed": true,
+      "message": "Polar probe at angle 0.000 deg, R=244.000 mm is void as expected.",
+      "details": {
+        "centerAngleDeg": 0.0,
+        "angleDeg": 0.0,
+        "absoluteAngleDeg": 0.0,
+        "radiusMm": 244.0,
+        "xMm": 0.0,
+        "yMm": 244.0,
+        "zMm": 0.0,
+        "insideSolid": false,
+        "expected": "void",
+        "actual": "void",
+        "probeMethod": "ir_section_replay"
+      }
+    },
+    {
+      "id": "bore_air_outside_annulus",
+      "kind": "polar_point_not_in_solid",
+      "severity": "error",
+      "passed": true,
+      "message": "Polar probe at angle 0.000 deg, R=105.000 mm is void as expected.",
+      "details": {
+        "centerAngleDeg": 0.0,
+        "angleDeg": 0.0,
+        "absoluteAngleDeg": 0.0,
+        "radiusMm": 105.0,
+        "xMm": 0.0,
+        "yMm": 105.0,
+        "zMm": 0.0,
+        "insideSolid": false,
+        "expected": "void",
+        "actual": "void",
+        "probeMethod": "ir_section_replay"
+      }
+    },
+    {
+      "id": "od_mouth_void",
+      "kind": "polar_point_not_in_solid",
+      "severity": "error",
+      "passed": true,
+      "message": "Polar probe at angle 0.000 deg, R=249.500 mm is void as expected.",
+      "details": {
+        "centerAngleDeg": 0.0,
+        "angleDeg": 0.0,
+        "absoluteAngleDeg": 0.0,
+        "radiusMm": 249.5,
+        "xMm": 0.0,
+        "yMm": 249.5,
+        "zMm": 0.0,
+        "insideSolid": false,
+        "expected": "void",
+        "actual": "void",
+        "probeMethod": "ir_section_replay"
+      }
+    },
+    {
+      "id": "witness_groove_void",
+      "kind": "polar_point_not_in_solid",
+      "severity": "error",
+      "passed": true,
+      "message": "Polar probe at angle 5.000 deg, R=249.825 mm is void as expected.",
+      "details": {
+        "centerAngleDeg": 0.0,
+        "angleDeg": 5.0,
+        "absoluteAngleDeg": 5.0,
+        "radiusMm": 249.825,
+        "xMm": 21.7736834319337,
+        "yMm": 248.87434045077032,
+        "zMm": 0.0,
+        "insideSolid": false,
+        "expected": "void",
+        "actual": "void",
+        "probeMethod": "ir_section_replay"
+      }
+    },
+    {
+      "id": "baseline_step_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "step artifact present.",
+      "details": {
+        "artifact": "step",
+        "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\part.step"
+      }
+    },
+    {
+      "id": "baseline_stl_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "stl artifact present.",
+      "details": {
+        "artifact": "stl",
+        "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\part.stl"
+      }
+    },
+    {
+      "id": "baseline_metrics_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "metrics artifact present.",
+      "details": {
+        "artifact": "metrics",
+        "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale\\metrics.json"
+      }
+    },
+    {
+      "id": "baseline_mass_positive",
+      "kind": "mass_positive",
+      "severity": "error",
+      "passed": true,
+      "message": "Mass is positive.",
+      "details": {
+        "massKg": 0.32668673973417534
+      }
+    },
+    {
+      "id": "validation_expected_slot_count",
+      "kind": "metric_equals",
+      "severity": "error",
+      "passed": true,
+      "message": "slotCount equals expected value 36.",
+      "details": {
+        "metric": "slotCount",
+        "actual": 36,
+        "expected": 36
+      }
+    },
+    {
+      "id": "validation_bounding_box",
+      "kind": "bounding_box_within",
+      "severity": "error",
+      "passed": true,
+      "message": "Bounding box within expected envelope.",
+      "details": {
+        "actual": {
+          "xMin": -250.0,
+          "xMax": 250.0,
+          "yMin": -250.0,
+          "yMax": 250.0,
+          "zMin": -0.17499999701976776,
+          "zMax": 0.17499999701976776
+        },
+        "expected": {
+          "xMin": -250.0,
+          "xMax": 250.0,
+          "yMin": -250.0,
+          "yMax": 250.0,
+          "zMin": -0.21,
+          "zMax": 0.21
+        },
+        "toleranceMm": 1.0,
+        "violations": []
+      }
+    },
+    {
+      "id": "validation_golden_mass",
+      "kind": "golden_mass",
+      "severity": "warning",
+      "passed": true,
+      "message": "Mass within golden tolerance.",
+      "details": {
+        "actual": 0.32668673973417534,
+        "expected": 0.3267,
+        "deltaFraction": 4.0588508799066435e-05,
+        "toleranceFraction": 0.02
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "geometryIr": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\stator-lamination-full-scale.geometry-ir.json",
+  "outputDirectory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-full-scale"
+}

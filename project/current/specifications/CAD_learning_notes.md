@@ -7552,3 +7552,59 @@ Cumulative notes from TurboForge SolidWorks driver runs. These entries are deter
 - Root stagger: 35 deg
 - Tip stagger: 63 deg
 
+## 2026-06-27 16:57:41 -05:00 - TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01 - Succeeded
+
+- Result: success
+- Total elapsed: 9516.446 ms
+- Result file: `C:\Software Dev\AutoWorks\project\current\cad-recipes\compressor\cassette-stage-01\build_result.json`
+- Output directory: `C:/Software Dev/AutoWorks/project/current/CAD files`
+- SolidWorks visible: True
+- Save native: True
+- Export Parasolid: True
+
+### Phase Timings
+
+- Read build request: 6.439 ms
+- Parse build request: 25.75 ms
+- Validate request: 11.601 ms
+- Connect to SolidWorks: 50.804 ms
+- Resolve output paths: 1.065 ms
+- Import kernel STEP and release native CAD: 9415.272 ms
+
+### Warnings
+
+- SolidWorks Extension.SaveAs failed for Parasolid export; retrying with SaveAs3: Type mismatch. (0x80020005 (DISP_E_TYPEMISMATCH))
+
+### Errors
+
+- No CAD errors were returned.
+
+### Output Paths
+
+- Native part: `C:\Software Dev\AutoWorks\project\current\CAD files\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01\COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET.SLDPRT`
+- Rotor part: `C:\Software Dev\AutoWorks\project\current\CAD files\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01\COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET.SLDPRT`
+- Motor rotor part: not generated
+- Motor stator part: not generated
+- Blade part: not generated
+- Assembly: not generated
+- Parasolid: `C:\Software Dev\AutoWorks\project\current\CAD files\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01\COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET.x_t`
+- STL: `C:\Software Dev\AutoWorks\project\current\STL files\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01\COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET.stl`
+- 1/10 printer part: not generated
+- 1/10 printer STL: not generated
+- Design justification: not generated
+- CAD validation report: `C:\Software Dev\AutoWorks\project\current\calculation reports\TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01_KERNEL_GEOMETRY_RELEASE_VALIDATION_REPORT.md`
+
+### Request Snapshot
+
+- Machine type: axial_compressor
+- CAD construction mode: kernel_geometry_release
+- Blade count: 54
+- Hub radius: 420 mm
+- Tip radius: 620 mm
+- Disk thickness: 90 mm
+- Shaft bore radius: 120 mm
+- Root chord: 85 mm
+- Tip chord: 62 mm
+- Root stagger: 35 deg
+- Tip stagger: 63 deg
+

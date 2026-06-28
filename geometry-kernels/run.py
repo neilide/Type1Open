@@ -22,7 +22,7 @@ def main() -> int:
     try:
         result = run_geometry_ir(args.geometry_ir, args.output_dir, backend_name=args.backend)
         print(json.dumps(result, indent=2))
-        return 0
+        return 0 if result.get("success") else 1
     except Exception as exc:
         args.output_dir.mkdir(parents=True, exist_ok=True)
         write_kernel_build_result(
@@ -35,7 +35,10 @@ def main() -> int:
             stl_path=None,
             preview_path=None,
             metrics_path=None,
+            geometry_check_path=None,
             metrics=None,
+            geometry_checks_passed=False,
+            geometry_checks_blocking_passed=False,
             warnings=[],
             errors=[str(exc)],
         )

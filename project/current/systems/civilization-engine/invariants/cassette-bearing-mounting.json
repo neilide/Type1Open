@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "invariantSerial": "TF-INV-000003",
+  "authority": "TF-SPEC-000009",
+  "name": "Per-cassette bearing mounting on rotor stub",
+  "status": "locked",
+  "summary": "Each powered cassette has a short rotor stub with 2 tilting-pad journal bearings and 1 thrust bearing. Train-coupled span and train-level journal architectures are superseded.",
+  "lockedRules": [
+    {
+      "id": "INV-201",
+      "rule": "two_journal_one_thrust_per_cassette_stub",
+      "meaning": "Each cassette module: 2 journal + 1 thrust fluid-film bearings on the local rotor stub."
+    },
+    {
+      "id": "INV-202",
+      "rule": "no_train_level_continuous_shaft_as_go_forward",
+      "meaning": "Train is a bolted chain of independent cassettes, not one continuous spanning shaft with shared train journals."
+    },
+    {
+      "id": "INV-203",
+      "rule": "bearings_not_in_stator_lamination_stack",
+      "meaning": "Bearing hardware mounts on the rotor stub / housing, not inside or through the stator lamination stack."
+    }
+  ],
+  "forbiddenAssumptions": [
+    "train_bearing_span_2.0_2.4_m_as_active",
+    "single_rotating_package_2.6_3.5_t_as_go_forward",
+    "train_level_active_magnetic_bearing_as_baseline",
+    "bearings_in_stationary_stator_laminations"
+  ],
+  "numericBounds": {
+    "journalBearingsPerCassette": 2,
+    "thrustBearingsPerCassette": 1,
+    "supersededTrainBearingSpanM": [2.0, 2.4]
+  },
+  "textScanPatterns": [
+    {
+      "pattern": "train[- ]level\\s+journal.*(?:baseline|go-forward|active)",
+      "message": "INV-202: train-level journals are superseded under modular Option A."
+    },
+    {
+      "pattern": "bearing\\s+span\\s+2\\.0.*2\\.4\\s*m.*(?:baseline|selected|active)",
+      "message": "INV-202: 2.0-2.4 m train bearing span is a superseded placeholder."
+    },
+    {
+      "pattern": "bearing.*stator\\s+lamination",
+      "message": "INV-203: bearings do not mount in stator laminations."
+    }
+  ],
+  "requiredReferences": [
+    "systems/civilization-engine/specifications/cassette-compressor-train-spec.md#bearing-and-rotor-dynamic-boundary"
+  ],
+  "compromisedArtifacts": [
+    {
+      "serial": "TF-CALC-000034",
+      "reason": "Train-level AMB pass with 10.6 t rotor basis; superseded by per-cassette fluid-film stub architecture."
+    }
+  ]
+}

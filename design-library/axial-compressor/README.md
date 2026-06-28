@@ -7,6 +7,8 @@ Maturity: `draft`
 
 This module packages the compressor CAD work into a reusable TurboForge design module. It is intended to turn approved axial-compressor specifications, calculations, and stage tables into validated CAD recipes for SolidWorks.
 
+> **Design authority:** Active cassette compressor work follows **TF-SPEC-000009** and `cassette-stage-01` CAD recipes. Option B **32-stage** examples in this module are **historical regression artifacts** only.
+
 ## Current Capability
 
 - Generates conceptual integrated-blisk rotor row requests.

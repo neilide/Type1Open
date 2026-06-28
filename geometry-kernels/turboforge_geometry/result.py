@@ -29,7 +29,10 @@ def write_kernel_build_result(
     stl_path: Path | None,
     preview_path: Path | None,
     metrics_path: Path | None,
+    geometry_check_path: Path | None,
     metrics: GeometryMetrics | None,
+    geometry_checks_passed: bool | None,
+    geometry_checks_blocking_passed: bool | None,
     warnings: list[str],
     errors: list[str],
 ) -> dict[str, Any]:
@@ -42,6 +45,14 @@ def write_kernel_build_result(
         artifacts.append({"label": "Preview image", "path": str(preview_path), "type": "preview"})
     if metrics_path is not None:
         artifacts.append({"label": "Geometry metrics", "path": str(metrics_path), "type": "metrics"})
+    if geometry_check_path is not None:
+        artifacts.append(
+            {
+                "label": "Geometry check result",
+                "path": str(geometry_check_path),
+                "type": "geometry_checks",
+            }
+        )
 
     payload: dict[str, Any] = {
         "success": success,
@@ -52,6 +63,9 @@ def write_kernel_build_result(
         "stl": str(stl_path.resolve()) if stl_path else None,
         "preview": str(preview_path.resolve()) if preview_path else None,
         "metrics": str(metrics_path.resolve()) if metrics_path else None,
+        "geometry_checks": str(geometry_check_path.resolve()) if geometry_check_path else None,
+        "geometry_checks_passed": geometry_checks_passed,
+        "geometry_checks_blocking_passed": geometry_checks_blocking_passed,
         "mass_kg": metrics.mass_kg if metrics else None,
         "warnings": warnings,
         "errors": errors,

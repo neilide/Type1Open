@@ -10,9 +10,16 @@ an insulation coordination study, a thermal network, or CAD release.
 from __future__ import annotations
 
 import argparse
+import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
+DEFAULT_GEOMETRY_IR = (
+    REPO_ROOT
+    / "project/current/cad-recipes/compressor/cassette-stage-01/stator-lamination-full-stack.geometry-ir.json"
+)
 
 
 @dataclass(frozen=True)
@@ -119,6 +126,41 @@ class GeometryCandidate:
     rotor_bar_pain: int
     harmonic_pain: int
     total_pain: int
+    tooth_flux_area_m2: float
+    yoke_flux_area_m2: float
+    flux_area_authority: str
+
+
+def load_ir_cross_section(path: Path = DEFAULT_GEOMETRY_IR) -> dict[str, float] | None:
+    if not path.is_file():
+        return None
+    ir = json.loads(path.read_text(encoding="utf-8"))
+    provenance = ir.get("provenance") or {}
+    analysis = provenance.get("crossSectionAnalysis")
+    return analysis if isinstance(analysis, dict) else None
+
+
+def lumped_flux_path_areas(
+    basis: MotorGeometryBasis,
+    *,
+    stator_slots: int,
+    gap_flux_density_t: float,
+) -> tuple[float, float, float]:
+    """Pole flux and axial path areas aligned with TF-CALC-000040 / section_replay."""
+    active_length_m = basis.active_stack_length_mm / 1000.0
+    air_gap_radius_m = (basis.stator_outer_radius_mm + basis.air_gap_mm / 2.0) / 1000.0
+    pole_pitch_m = math.pi * air_gap_radius_m
+    pole_flux_wb = (2.0 / math.pi) * gap_flux_density_t * pole_pitch_m * active_length_m
+    teeth_per_pole = stator_slots / basis.poles
+    tooth_flux_area_m2 = (
+        teeth_per_pole
+        * (basis.stator_tooth_tip_width_mm / 1000.0)
+        * active_length_m
+        * basis.stacking_factor
+    )
+    yoke_depth_m = (basis.stator_yoke_outer_radius_mm - basis.stator_inner_radius_mm) / 1000.0
+    yoke_flux_area_m2 = yoke_depth_m * active_length_m * basis.stacking_factor
+    return pole_flux_wb, tooth_flux_area_m2, yoke_flux_area_m2
 
 
 def md_table(headers: list[str], rows: list[list[str]]) -> str:
@@ -160,21 +202,13 @@ def candidate_for(
 
     air_gap_shear_pa = basis.torque_n_m / (2.0 * math.pi * air_gap_radius_m**2 * active_length_m)
     electric_loading_a_m = air_gap_shear_pa / gap_flux_density_t
-    pole_pitch_m = math.pi * air_gap_radius_m
-    pole_flux_wb = (2.0 / math.pi) * gap_flux_density_t * pole_pitch_m * active_length_m
-
-    tooth_count_per_pole = stator_slots / basis.poles
-    tooth_area_m2 = (
-        tooth_count_per_pole
-        * basis.stator_tooth_tip_width_mm
-        / 1000.0
-        * active_length_m
-        * basis.stacking_factor
+    pole_flux_wb, tooth_flux_area_m2, yoke_flux_area_m2 = lumped_flux_path_areas(
+        basis,
+        stator_slots=stator_slots,
+        gap_flux_density_t=gap_flux_density_t,
     )
-    tooth_flux_density = pole_flux_wb / tooth_area_m2
-    yoke_depth_m = (basis.stator_yoke_outer_radius_mm - basis.stator_inner_radius_mm) / 1000.0
-    yoke_area_m2 = yoke_depth_m * active_length_m * basis.stacking_factor
-    stator_yoke_flux_density = 0.5 * pole_flux_wb / yoke_area_m2
+    tooth_flux_density = pole_flux_wb / tooth_flux_area_m2
+    stator_yoke_flux_density = 0.5 * pole_flux_wb / yoke_flux_area_m2
     rotor_backiron_depth_m = (
         basis.rotor_backiron_outer_radius_mm - basis.rotor_bar_outer_radius_mm
     ) / 1000.0
@@ -182,10 +216,20 @@ def candidate_for(
     rotor_backiron_flux_density = 0.5 * pole_flux_wb / rotor_backiron_area_m2
 
     slot_depth_mm = basis.stator_outer_radius_mm - basis.stator_yoke_outer_radius_mm
-    slot_area_mm2 = max(
+    rectangular_slot_area_mm2 = max(
         0.0,
         (slot_opening_outer_mm * 0.72) * (slot_depth_mm - 8.0),
     )
+    ir_cross = load_ir_cross_section()
+    if ir_cross is not None:
+        slot_area_mm2 = max(
+            ir_cross.get("windingPocketAreaMm2", 0.0) + ir_cross.get("slotVoidAreaMm2", 0.0),
+            rectangular_slot_area_mm2,
+        )
+        flux_area_authority = "TF-CALC-000040 IR cross-section"
+    else:
+        slot_area_mm2 = rectangular_slot_area_mm2
+        flux_area_authority = "lumped analytic path (TF-CALC-000040 method)"
     total_winding_window_mm2 = slot_area_mm2 * stator_slots
     conductor_area_per_turn_mm2 = basis.line_current_a / basis.target_current_density_a_mm2
     estimated_turns = max(
@@ -249,6 +293,9 @@ def candidate_for(
         rotor_bar_pain=rotor_bar_pain,
         harmonic_pain=harmonic_pain,
         total_pain=total_pain,
+        tooth_flux_area_m2=tooth_flux_area_m2,
+        yoke_flux_area_m2=yoke_flux_area_m2,
+        flux_area_authority=flux_area_authority,
     )
 
 
@@ -320,6 +367,8 @@ def saturation_rows(selected: GeometryCandidate, basis: MotorGeometryBasis) -> l
         ["Tooth flux density", f"`{selected.tooth_flux_density_t:.2f} T`", f"`{basis.max_tooth_flux_density_t:.2f} T`"],
         ["Stator yoke flux density", f"`{selected.stator_yoke_flux_density_t:.2f} T`", f"`{basis.max_yoke_flux_density_t:.2f} T`"],
         ["Rotor back-iron flux density", f"`{selected.rotor_backiron_flux_density_t:.2f} T`", f"`{basis.max_rotor_backiron_flux_density_t:.2f} T`"],
+        ["Tooth flux path area", f"`{selected.tooth_flux_area_m2 * 1.0e6:.1f} mm²·stack`", f"`{selected.flux_area_authority}`"],
+        ["Yoke flux path area", f"`{selected.yoke_flux_area_m2 * 1.0e6:.1f} mm²·stack`", f"`{selected.flux_area_authority}`"],
     ]
 
 
@@ -345,14 +394,17 @@ def render_markdown() -> str:
     return f"""# Brayton Compressor Cassette Induction Motor Geometry
 
 Serial: `{basis.serial}`
-Status: `draft`
-Source artifacts: `TF-SPEC-000009`, `TF-CALC-000033`, `TF-CALC-000035`
+Status: `ready-for-review`
+Source artifacts: `TF-SPEC-000009`, `TF-CALC-000033`, `TF-CALC-000035`, `TF-CALC-000040`
+Required invariants: `TF-INV-000001` (inverted radial-flux motor; stator OD = air-gap face)
 
 ## Purpose
 
 This artifact replaces the smooth-annulus motor placeholder with a calculation-led geometry basis for a `3` phase, `2` pole, inverted radial-flux induction motor.
 
 The goal is to size the stator teeth, slots, winding-pack solids, yoke, squirrel-cage rotor bars, end rings, rotor back iron, and retaining sleeve before generating another CAD request.
+
+Flux saturation screens use **lumped axial path areas** from `TF-CALC-000040` (tip-width × stack; full yoke depth × stack). Historical rectangular slot-opening proxies are retained only for winding-window fallback when IR is unavailable.
 
 ## Boundary
 
@@ -374,7 +426,9 @@ The selected `36` slot / `46` bar combination keeps an integer-slot `3` phase, `
 
 ## Saturation Screen
 
-{md_table(["Region", "Calculated", "First Limit"], saturation_rows(selected, basis))}
+{md_table(["Region", "Calculated", "First Limit / Authority"], saturation_rows(selected, basis))}
+
+Flux area authority for selected seed: `{selected.flux_area_authority}`.
 
 The low air-gap flux density target is deliberate. A higher `B_gap` would reduce electrical loading but would push the compact stator yoke and rotor back iron toward saturation. The next pass must decide whether to accept more axial length, more radial iron, higher cooling/current loading, or a grouped motor architecture.
 

@@ -125,17 +125,106 @@
         }
       }
     },
+    "geometryChecks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/geometryCheck"
+      }
+    },
     "provenance": {
       "type": "object",
       "additionalProperties": true
     }
   },
   "$defs": {
+    "geometryCheckSeverity": {
+      "type": "string",
+      "enum": ["error", "warning"]
+    },
+    "geometryCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "artifact_present",
+            "metric_equals",
+            "metric_range",
+            "bounding_box_within",
+            "mass_positive",
+            "golden_mass",
+            "polar_point_in_solid",
+            "polar_point_not_in_solid"
+          ]
+        },
+        "severity": {
+          "$ref": "#/$defs/geometryCheckSeverity"
+        },
+        "message": {
+          "type": "string"
+        },
+        "artifact": {
+          "type": "string",
+          "enum": ["step", "stl", "metrics", "preview"]
+        },
+        "metric": {
+          "type": "string"
+        },
+        "expected": {},
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "toleranceMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "toleranceFraction": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "centerAngleDeg": {
+          "type": "number"
+        },
+        "angleDeg": {
+          "type": "number"
+        },
+        "radiusMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "zMm": {
+          "type": "number"
+        },
+        "expectedBoundingBoxMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["xMin", "xMax", "yMin", "yMax", "zMin", "zMax"],
+          "properties": {
+            "xMin": { "type": "number" },
+            "xMax": { "type": "number" },
+            "yMin": { "type": "number" },
+            "yMax": { "type": "number" },
+            "zMin": { "type": "number" },
+            "zMax": { "type": "number" }
+          }
+        }
+      }
+    },
     "operation": {
       "oneOf": [
         { "$ref": "#/$defs/annulusExtrude" },
         { "$ref": "#/$defs/polarProfileCut" },
-        { "$ref": "#/$defs/circularPattern" }
+        { "$ref": "#/$defs/circularPattern" },
+        { "$ref": "#/$defs/laminationAxialStack" }
       ]
     },
     "annulusExtrude": {
@@ -196,10 +285,62 @@
         }
       }
     },
+    "laminationAxialStack": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "id", "sheetCount", "sheetThicknessMm", "midPlane"],
+          "properties": {
+            "op": { "const": "lamination_axial_stack" },
+            "id": { "type": "string", "minLength": 1 },
+            "sheetCount": { "type": "integer", "minimum": 1 },
+            "sheetThicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+            "midPlane": { "type": "boolean" },
+            "stackingFactor": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "id", "midPlane", "layers"],
+          "properties": {
+            "op": { "const": "lamination_axial_stack" },
+            "id": { "type": "string", "minLength": 1 },
+            "midPlane": { "type": "boolean" },
+            "stackingFactor": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "layers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["sheetCount", "sheetThicknessMm"],
+                "properties": {
+                  "role": { "type": "string" },
+                  "sheetCount": { "type": "integer", "minimum": 1 },
+                  "sheetThicknessMm": { "type": "number", "exclusiveMinimum": 0 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "profileSegment": {
       "oneOf": [
         { "$ref": "#/$defs/radialLine" },
-        { "$ref": "#/$defs/concentricArc" }
+        { "$ref": "#/$defs/concentricArc" },
+        { "$ref": "#/$defs/polarChord" },
+        { "$ref": "#/$defs/polarFilletArc" }
       ]
     },
     "polarVertex": {
@@ -231,6 +372,35 @@
         "startAngleDeg": { "type": "number" },
         "endAngleDeg": { "type": "number" },
         "radiusMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "polarChord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "startAngleDeg", "startRadiusMm", "endAngleDeg", "endRadiusMm"],
+      "properties": {
+        "kind": { "const": "polar_chord" },
+        "startAngleDeg": { "type": "number" },
+        "startRadiusMm": { "type": "number", "minimum": 0 },
+        "endAngleDeg": { "type": "number" },
+        "endRadiusMm": { "type": "number", "minimum": 0 },
+        "tessellationSteps": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4
+        }
+      }
+    },
+    "polarFilletArc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "startAngleDeg", "endAngleDeg", "radiusMm"],
+      "properties": {
+        "kind": { "const": "polar_fillet_arc" },
+        "startAngleDeg": { "type": "number" },
+        "endAngleDeg": { "type": "number" },
+        "radiusMm": { "type": "number", "exclusiveMinimum": 0 },
+        "filletCenterRadiusMm": { "type": "number", "minimum": 0 }
       }
     }
   }

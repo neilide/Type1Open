@@ -755,6 +755,49 @@ label {
   color: #e5ecf5;
 }
 
+.geometry-preview__view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.geometry-preview__view-controls span {
+  color: #9fb0c5;
+  margin-right: 4px;
+}
+
+.geometry-preview__view-controls button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #344256;
+  background: #0d1219;
+  color: #e5ecf5;
+  cursor: pointer;
+}
+
+.geometry-preview__view-controls button.active {
+  border-color: #57d6a0;
+  color: #b8f0c8;
+}
+
+.geometry-preview__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9fb0c5;
+  margin-left: 8px;
+}
+
+.geometry-preview__gap-input {
+  width: 72px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #344256;
+  background: #0d1219;
+  color: #e5ecf5;
+}
+
 .geometry-preview__layout {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
@@ -798,6 +841,51 @@ label {
   color: #ffb4b4;
   border-radius: 8px;
   padding: 12px;
+}
+
+.geometry-preview__checks {
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.geometry-preview__checks--pass {
+  border: 1px solid #2f6b45;
+  background: #122018;
+  color: #b8f0c8;
+}
+
+.geometry-preview__checks--pass span {
+  color: #d8f0e0;
+}
+
+.geometry-preview__checks--fail {
+  border: 1px solid #7a3a3a;
+  background: #2a1414;
+  color: #ffb4b4;
+}
+
+.geometry-preview__checks--missing {
+  border: 1px solid #6b5a2f;
+  background: #221c12;
+  color: #f0ddb8;
+}
+
+.geometry-preview__checks ul,
+.geometry-preview__check-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.geometry-preview__check-list .pass {
+  color: #b8f0c8;
+}
+
+.geometry-preview__check-list .fail {
+  color: #ffb4b4;
+}
+
+.geometry-preview__check-list .skipped {
+  color: #d0c090;
 }
 
 @media (max-width: 960px) {

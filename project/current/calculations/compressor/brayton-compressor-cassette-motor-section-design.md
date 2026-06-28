@@ -1,11 +1,9 @@
 # Brayton Compressor Cassette Motor Rotor/Stator Section Design
 
-> **Record status: active go-forward.** Supports **TF-SPEC-000009** cassette baseline: **6 installed / 4 running / 2 standby**, **17 stage cassettes**, **one embedded motor per stage**.
-
-
 Serial: `TF-CALC-000035`
-Status: `draft`
+Status: `ready-for-review`
 Source artifacts: `TF-SPEC-000009`, `TF-CALC-000031`, `TF-CALC-000032`, `TF-CALC-000033`
+Geometry authority: full-scale Stage 01 lamination request (`stator_outer_radius_mm = 250`, `rotor_inner_radius_mm = 252`)
 
 ## Purpose
 
@@ -16,6 +14,10 @@ It separates stationary stator-section hardware from rotating motor-rotor hardwa
 ## Boundary
 
 This is a conceptual sizing artifact. It is not electromagnetic FEA, a winding release, a rotor stress report, an insulation coordination study, a thermal network, a vendor motor design, or CAD release.
+
+## Inverted Radial Topology (TF-INV-000001)
+
+The cassette motor is **inverted radial-flux**: the stationary stator sits inside the hub bore; the induction rotor rotates outside the stator OD. **Stator OD is the air-gap face** — there is no external coolant jacket at the gap.
 
 ## Basis
 
@@ -40,24 +42,26 @@ The motor remains a `3` phase, `2` pole, radial-flux annular induction motor. Th
 | Motor outer limit radius | `302.5 mm` |
 | Stationary service bore radius | `110.0 mm` |
 | Stator inner radius | `110.0 mm` |
-| Stator outer radius | `195.0 mm` |
-| Rotor inner radius | `197.0 mm` |
-| Rotor back-iron outer radius | `226.0 mm` |
-| Retaining sleeve outer radius | `236.0 mm` |
+| Stator yoke outer radius | `188.0 mm` |
+| Stator outer radius (air-gap face) | `250.0 mm` |
+| Rotor inner radius | `252.0 mm` |
+| Rotor back-iron outer radius | `292.0 mm` |
+| Retaining sleeve outer radius | `300.0 mm` |
 | Radial air gap | `2.0 mm` |
-| Radial margin to motor limit | `66.5 mm` |
-| Radial margin to hub OD | `101.5 mm` |
+| Radial margin to motor limit | `2.5 mm` |
+| Radial margin to hub OD | `37.5 mm` |
 | Active stack length | `95.0 mm` |
 | Stage pitch | `110.0 mm` |
 | Axial margin | `15.0 mm` |
-| Rotor active surface speed | `134.1 m/s` |
+| Rotor active surface speed | `171.5 m/s` |
 
 First-pass radial order from inside to outside:
 
 ```text
 stationary service bore / support spine
--> stationary laminated stator yoke, teeth, windings, and cooling jacket
--> radial air gap
+-> stationary laminated stator yoke, teeth, and windings
+-> inter-lamination yoke ducts and end-plate manifolds (see TF-CALC-000039)
+-> radial air gap (stator OD faces rotor ID)
 -> rotating cage / conductive sleeve
 -> rotating rotor back iron
 -> retaining sleeve and hub interface
@@ -70,21 +74,22 @@ This keeps the motor hardware inside the `0.675 m` compressor hub diameter while
 
 | Item | Mass |
 | --- | --- |
-| Stationary stator laminations | `34.3 kg` |
+| Stationary stator laminations | `66.7 kg` |
 | Stationary stator copper | `31.3 kg` |
-| Stationary cooling jacket allowance | `14.0 kg` |
+| Stationary duct/header/end-plate allowance | `12.0 kg` |
 | Stationary support allowance | `18.0 kg` |
-| Stationary stator section total | `97.6 kg` |
-| Rotating motor back iron | `21.0 kg` |
-| Rotating cage equivalent | `5.9 kg` |
-| Rotating retaining sleeve | `6.1 kg` |
-| Rotating end rings | `3.1 kg` |
+| Stationary stator section total | `128.0 kg` |
+| Rotating motor back iron | `37.3 kg` |
+| Rotating cage equivalent | `10.5 kg` |
+| Rotating retaining sleeve | `6.3 kg` |
+| Rotating end rings | `5.5 kg` |
 | Rotating motor interfaces | `18.0 kg` |
-| Motor rotor section total | `54.1 kg` |
-| Blisk + motor rotor + seal/balance per stage | `127.1 kg` |
-| 17-stage rotating row stack | `2.16 t` |
-| Nominal full rotating package | `2.61 t` |
-| Heavy full rotating package | `3.52 t` |
+| Motor rotor section total | `77.5 kg` |
+| Blisk + motor rotor + seal/balance per stage | `150.5 kg` |
+| 17-stage rotating row stack | `2.56 t` |
+| Per-cassette rotating package (nominal) | `150.5 kg` |
+| Per-cassette rotating package (heavy) | `203.1 kg` |
+| Train-coupled rotating package (obsolete) | `3.01 t` |
 
 The `17` stage aero blisk stack from the measured SolidWorks mass is:
 
@@ -111,7 +116,7 @@ The motor rotor section materially raises the rotating mass, but the combined pa
 
 The previous `1.2%` slip basis is acceptable for electrical frequency screening, but it puts too much heat into the rotating induction rotor for this cassette topology. The motor rotor/stator section should therefore target low-slip rotor behavior, nominally `0.6%` for this conceptual pass.
 
-That design direction shifts more of the loss burden into the stationary stator package, where sealed liquid cooling is easier to manage. The rotating cage and end rings still need a real heat path through the sleeve/hub and must be checked with electromagnetic and thermal models.
+That design direction shifts more of the loss burden into the stationary stator package, where inter-lamination duct cooling and end-header manifolds are easier to manage than rotor-side rejection. The rotating cage and end rings still need a real heat path through the sleeve/hub and must be checked with electromagnetic and thermal models.
 
 ## First-Pass Section Selection
 
@@ -124,10 +129,10 @@ air gap: 2.0 mm radial placeholder
 active stack length: 95.0 mm
 target slip: 0.6%
 target frequency: 108.99 Hz
-motor rotor section mass: 54.1 kg/stage
-stationary stator section mass: 97.6 kg/stage
-rotating mass per powered stage before shared drum allowance: 127.1 kg
-nominal full rotating package: 2.61 t
+motor rotor section mass: 77.5 kg/stage
+stationary stator section mass: 128.0 kg/stage
+rotating mass per powered stage: 150.5 kg
+per-cassette rotating package (nominal): 150.5 kg
 ```
 
 ## Required Next Work

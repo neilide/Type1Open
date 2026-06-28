@@ -20,11 +20,14 @@
     "embeddedMotorsPerTrain": 17,
     "massFlowKgPerSPerRunningTrain": 137.5,
     "powerMwePerRunningTrain": 86.7,
-    "motorLineVoltageKv": 4.16
+    "motorLineVoltageKv": 4.16,
+    "bearingArchitecture": "per_cassette_stub_two_journal_one_thrust_fluid_film"
   },
   "compressorArtifactIndexes": {
     "calculations": "calculations/compressor/README.md",
-    "cadRecipes": "cad-recipes/compressor/README.md"
+    "cadRecipes": "cad-recipes/compressor/README.md",
+    "invariantsRegistry": "systems/civilization-engine/invariants/registry.json",
+    "analysisPreflight": "../../../docs/ANALYSIS_PREFLIGHT.md"
   },
   "compliancePosture": "Open-publication conceptual layer only; restricted nuclear, safeguards, and export-controlled details remain outside the repository."
 }

@@ -5,6 +5,7 @@ from typing import Any
 
 from .backends.build123d_backend import Build123dBackend
 from .polar import GeometryMetrics
+from .checks import run_geometry_checks, write_geometry_check_result
 from .result import write_kernel_build_result, write_metrics
 from .validate import validate_ir
 
@@ -47,9 +48,26 @@ def run_geometry_ir(
     stl_path = output_dir / "part.stl"
     preview_path = output_dir / "preview.png"
 
+    check_report = run_geometry_checks(
+        ir,
+        output_dir,
+        geometry_ir_path=geometry_ir_path,
+        metrics=metrics,
+        metrics_path=metrics_path,
+        step_path=step_path if step_path.exists() else None,
+        stl_path=stl_path if stl_path.exists() else None,
+        preview_path=preview_path if preview_path.exists() else None,
+    )
+    geometry_check_path = output_dir / "geometry_check_result.json"
+    write_geometry_check_result(geometry_check_path, check_report)
+
+    combined_warnings = list(metrics.warnings) + list(check_report.warnings)
+    combined_errors = list(check_report.errors)
+    build_success = check_report.blocking_passed
+
     return write_kernel_build_result(
         output_dir / "kernel_build_result.json",
-        success=True,
+        success=build_success,
         part_id=ir["partId"],
         geometry_ir_path=geometry_ir_path,
         output_dir=output_dir,
@@ -57,7 +75,10 @@ def run_geometry_ir(
         stl_path=stl_path if stl_path.exists() else None,
         preview_path=preview_path if preview_path.exists() else None,
         metrics_path=metrics_path if metrics_path.exists() else None,
+        geometry_check_path=geometry_check_path if geometry_check_path.exists() else None,
         metrics=metrics,
-        warnings=list(metrics.warnings),
-        errors=[],
+        geometry_checks_passed=check_report.passed,
+        geometry_checks_blocking_passed=check_report.blocking_passed,
+        warnings=combined_warnings,
+        errors=combined_errors,
     )

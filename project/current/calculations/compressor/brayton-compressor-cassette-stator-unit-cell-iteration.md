@@ -1,11 +1,10 @@
 # Brayton Compressor Cassette Stator Unit-Cell Iteration
 
-> **Record status: active go-forward.** Supports **TF-SPEC-000009** cassette baseline: **6 installed / 4 running / 2 standby**, **17 stage cassettes**, **one embedded motor per stage**.
-
-
 Serial: `TF-CALC-000037`
-Status: `draft`
-Source artifacts: `TF-SPEC-000009`, `TF-CALC-000036`
+Status: `coupon-visual-gate-only`
+Source artifacts: `TF-SPEC-000009`, `TF-CALC-000036`, `TF-CALC-000040`
+
+> **Flux authority:** tooth/yoke flux numbers in this coupon use rectangular proxies. **Use `TF-CALC-000040` (Geometry IR section replay)** for go-forward flux area authority.
 
 ## Purpose
 

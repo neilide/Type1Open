@@ -28,7 +28,7 @@ def tessellate_segments(
         if kind == "radial_line":
             append(segment["angleDeg"], segment["startRadiusMm"])
             append(segment["angleDeg"], segment["endRadiusMm"])
-        elif kind == "concentric_arc":
+        elif kind in ("concentric_arc", "polar_fillet_arc"):
             start = segment["startAngleDeg"]
             end = segment["endAngleDeg"]
             radius_mm = segment["radiusMm"]
@@ -41,6 +41,21 @@ def tessellate_segments(
             for index in range(steps + 1):
                 angle = start + delta * index / steps
                 append(angle, radius_mm)
+        elif kind == "polar_chord":
+            steps = max(1, int(segment.get("tessellationSteps", 4)))
+            start_angle = float(segment["startAngleDeg"])
+            start_radius = float(segment["startRadiusMm"])
+            end_angle = float(segment["endAngleDeg"])
+            end_radius = float(segment["endRadiusMm"])
+            start_x, start_y = polar_xy(center_angle_deg + start_angle, start_radius)
+            end_x, end_y = polar_xy(center_angle_deg + end_angle, end_radius)
+            for index in range(steps + 1):
+                t = index / steps
+                x = start_x + (end_x - start_x) * t
+                y = start_y + (end_y - start_y) * t
+                if points and abs(points[-1][0] - x) < 1e-9 and abs(points[-1][1] - y) < 1e-9:
+                    continue
+                points.append((x, y))
         else:
             raise ValueError(f"Unsupported segment kind: {kind}")
 
@@ -104,6 +119,8 @@ class GeometryMetrics:
     volume_mm3: float
     bounding_box_mm: BoundingBoxMm
     slot_count: int | None = None
+    stack_sheet_count: int | None = None
+    single_sheet_mass_kg: float | None = None
     warnings: tuple[str, ...] = ()
 
     def as_dict(self) -> dict[str, Any]:
@@ -115,4 +132,8 @@ class GeometryMetrics:
         }
         if self.slot_count is not None:
             payload["slotCount"] = self.slot_count
+        if self.stack_sheet_count is not None:
+            payload["stackSheetCount"] = self.stack_sheet_count
+        if self.single_sheet_mass_kg is not None:
+            payload["singleSheetMassKg"] = self.single_sheet_mass_kg
         return payload

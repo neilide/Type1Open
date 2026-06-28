@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "invariantSerial": "TF-INV-000002",
+  "authority": "TF-SPEC-000009",
+  "name": "Cassette helium vs stationary stator boundary",
+  "status": "locked",
+  "summary": "Helium is outboard of the rotating rotor envelope. The stationary stator stack, slots, and windings see zero helium mass flow and must not use helium as coolant.",
+  "lockedRules": [
+    {
+      "id": "INV-101",
+      "rule": "zero_helium_mass_flow_through_stator_lamination_stack",
+      "meaning": "No helium purge, ventilation, or process flow through stator laminations, slots, or winding region."
+    },
+    {
+      "id": "INV-102",
+      "rule": "helium_not_stator_coolant",
+      "meaning": "Helium may exist at hub/flowpath walls but is not an approved stator heat sink or coolant."
+    },
+    {
+      "id": "INV-103",
+      "rule": "primary_helium_boundary_outboard_of_rotor",
+      "meaning": "Primary Brayton helium pressure boundary is on the rotating hub / flowpath side, not across stator tooth tips or bore cooling passages."
+    }
+  ],
+  "forbiddenAssumptions": [
+    "helium_coolant_through_stator_laminations",
+    "conjugate_helium_heat_transfer_through_slot_stack_as_baseline",
+    "stator_tooth_tips_as_primary_helium_pressure_wall",
+    "open_stator_bore_to_process_helium_inventory"
+  ],
+  "textScanPatterns": [
+    {
+      "pattern": "helium\\s+(coolant|cooling)\\s+through\\s+(the\\s+)?stator",
+      "message": "INV-102: helium must not be modeled as stator coolant."
+    },
+    {
+      "pattern": "helium\\s+flow\\s+through\\s+laminations",
+      "message": "INV-101: helium flow through laminations forbidden unless explicitly negated in a compromised/historical artifact."
+    }
+  ],
+  "requiredReferences": [
+    "systems/civilization-engine/specifications/cassette-compressor-train-spec.md#cooling-and-seal-boundary"
+  ],
+  "compromisedArtifacts": []
+}

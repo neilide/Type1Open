@@ -1,14 +1,19 @@
 {
-  "projectName": "TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01",
+  "projectName": "TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationStack_V01",
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "geometryIr": "cad-recipes/compressor/cassette-stage-01/stator-lamination-full-scale.geometry-ir.json",
-  "step": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-scale/part.step",
-  "stl": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-scale/part.stl",
-  "metrics": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-scale/metrics.json",
-  "kernelBuildResult": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-scale/kernel_build_result.json",
+  "geometryIr": "cad-recipes/compressor/cassette-stage-01/stator-lamination-full-stack.geometry-ir.json",
+  "step": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-stack/part.step",
+  "stl": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-stack/part.stl",
+  "metrics": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-stack/metrics.json",
+  "geometryChecks": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-stack/geometry_check_result.json",
+  "kernelBuildResult": "cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-stack/kernel_build_result.json",
   "sourceBuildResultPath": "cad-recipes/compressor/cassette-stage-01/cassette-stage-01-stator-lamination-kernel-release-solidworks-request.json",
-  "generatedAt": "2026-06-27T20:03:58.780920+00:00"
+  "profile": "full_winding_pocket",
+  "stackMode": "full_active_stack",
+  "stackSheetCount": 271,
+  "activeStackLengthMm": 95.0,
+  "generatedAt": "2026-06-27T22:14:29.588195+00:00"
 }

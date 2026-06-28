@@ -30,6 +30,10 @@ class MotorBasis:
     power_factor: float = 0.95
     efficiency: float = 0.98
     nominal_slip: float = 0.012
+    target_slip: float = 0.006
+    loss_authority_report: str = "TF-CALC-000035"
+    yoke_duct_count: int = 6
+    yoke_duct_diameter_mm: float = 8.0
     insulation_build_mm: float = 0.30
     fill_factor: float = 0.36
     current_density_a_mm2: float = 6.0
@@ -111,6 +115,9 @@ class MotorDesign:
     rotor_i2r_loss_kw: float
     stator_other_loss_kw: float
     heat_flux_kw_m2: float
+    target_stator_loss_kw: float
+    duct_wetted_area_m2: float
+    duct_heat_flux_kw_m2: float
     copper_mass_kg: float
     synchronous_surface_speed_m_s: float
     rotor_surface_speed_m_s: float
@@ -169,6 +176,16 @@ def motor_design(basis: MotorBasis) -> MotorDesign:
     rotor_airgap_power_kw = basis.shaft_power_mw * 1000.0 / (1.0 - basis.nominal_slip)
     rotor_i2r_loss_kw = rotor_airgap_power_kw * basis.nominal_slip
     stator_other_loss_kw = max(0.0, basis.total_loss_kw - rotor_i2r_loss_kw)
+    target_rotor_loss_kw = basis.shaft_power_mw * 1000.0 * basis.target_slip / (1.0 - basis.target_slip)
+    target_stator_loss_kw = max(0.0, basis.total_loss_kw - target_rotor_loss_kw)
+    duct_wetted_area_m2 = (
+        basis.yoke_duct_count
+        * math.pi
+        * (basis.yoke_duct_diameter_mm / 1000.0)
+        * basis.axial_limit_m
+        * basis.lamination_stack_factor
+    )
+    duct_heat_flux_kw_m2 = target_stator_loss_kw / max(duct_wetted_area_m2, 1.0e-9)
     cooling_area_m2 = math.pi * mean_magnetic_diameter * basis.axial_limit_m
     heat_flux = basis.total_loss_kw / cooling_area_m2
     conductor_length_m = basis.phases * basis.turns_per_phase * basis.parallel_paths * math.pi * mean_magnetic_diameter * 1.18
@@ -180,7 +197,7 @@ def motor_design(basis: MotorBasis) -> MotorDesign:
         "slip-adjusted induction frequency",
         "2-pole low-frequency package",
         "squirrel-cage rotor placeholder",
-        "fluorocarbon-oil stator cooling placeholder",
+        "inter-lamination yoke duct cooling placeholder (TF-CALC-000039)",
     ]
     return MotorDesign(
         basis=basis,
@@ -212,6 +229,9 @@ def motor_design(basis: MotorBasis) -> MotorDesign:
         rotor_i2r_loss_kw=rotor_i2r_loss_kw,
         stator_other_loss_kw=stator_other_loss_kw,
         heat_flux_kw_m2=heat_flux,
+        target_stator_loss_kw=target_stator_loss_kw,
+        duct_wetted_area_m2=duct_wetted_area_m2,
+        duct_heat_flux_kw_m2=duct_heat_flux_kw_m2,
         copper_mass_kg=copper_mass,
         synchronous_surface_speed_m_s=sync_surface_speed,
         rotor_surface_speed_m_s=rotor_surface_speed,
@@ -221,7 +241,7 @@ def motor_design(basis: MotorBasis) -> MotorDesign:
 
 def slip_rows(basis: MotorBasis) -> list[list[str]]:
     rows: list[list[str]] = []
-    for slip in [0.005, 0.010, 0.012, 0.015, 0.020]:
+    for slip in [0.005, 0.006, 0.010, 0.012, 0.015, 0.020]:
         candidate = MotorBasis(nominal_slip=slip)
         design = motor_design(candidate)
         rows.append(
@@ -301,8 +321,11 @@ def loss_rows(design: MotorDesign) -> list[list[str]]:
         ["Total motor loss placeholder", f"`{b.total_loss_kw:.1f} kW`"],
         ["Air-gap power placeholder", f"`{design.rotor_airgap_power_kw:.1f} kW`"],
         ["Rotor I2R loss placeholder", f"`{design.rotor_i2r_loss_kw:.1f} kW`"],
-        ["Stator and other loss placeholder", f"`{design.stator_other_loss_kw:.1f} kW`"],
-        ["Cooling heat flux proxy", f"`{design.heat_flux_kw_m2:.0f} kW/m2`"],
+        ["Stator and other loss placeholder (@ nominal slip)", f"`{design.stator_other_loss_kw:.1f} kW`"],
+        [f"Stator loss @ {design.basis.target_slip * 100:.1f}% slip (`{design.basis.loss_authority_report}`)", f"`{design.target_stator_loss_kw:.1f} kW`"],
+        ["Legacy OD surface heat flux proxy (superseded)", f"`{design.heat_flux_kw_m2:.0f} kW/m2`"],
+        ["Duct wetted area (`TF-CALC-000039` basis)", f"`{design.duct_wetted_area_m2:.3f} m²`"],
+        ["Duct heat flux @ target stator loss", f"`{design.duct_heat_flux_kw_m2:.0f} kW/m2`"],
         ["Copper mass placeholder", f"`{design.copper_mass_kg:.1f} kg`"],
     ]
 
@@ -342,7 +365,7 @@ f = n_rotor * poles / (120 * (1 - slip))
 
 {md_table(["Slip", "Drive Frequency", "Synchronous Speed", "Air-Gap Power", "Rotor I2R Loss", "Stator/Other Loss"], slip_rows(basis))}
 
-The selected nominal slip is `1.2%`. This keeps rotor loss modest while acknowledging that the cassette motor is not synchronous.
+The selected nominal slip is `1.2%` for frequency screening. **Loss authority for thermal work is `0.6%` slip** per `{design.basis.loss_authority_report}` (~`{design.target_stator_loss_kw:.0f} kWth` stator-side).
 
 ## Winding And Slot Package
 
@@ -366,7 +389,7 @@ It is a torque-density scale check only. It does not prove flux density, saturat
 
 {md_table(["Field", "Value"], loss_rows(design))}
 
-The selected first cooling basis remains sealed liquid cooling of the stator package, with fluorocarbon oil carried as the leading conceptual coolant. Rotor heat path, end-ring loss, harmonic loss, and oil dielectric behavior remain open.
+Stator cooling is via **inter-lamination yoke ducts and end-plate manifolds** (`TF-CALC-000039`, `TF-INV-000001`). There is **no OD coolant jacket** at the air-gap face. Dielectric fluid selection remains TBD; the duct heat-flux screen uses internal wetted duct area, not `π × D_mean × L` alone.
 
 ## Selected Rotor Concept
 

@@ -1,17 +1,17 @@
 # Brayton Compressor Cassette Induction Motor Geometry
 
-> **Record status: active go-forward.** Supports **TF-SPEC-000009** cassette baseline: **6 installed / 4 running / 2 standby**, **17 stage cassettes**, **one embedded motor per stage**.
-
-
 Serial: `TF-CALC-000036`
-Status: `draft`
-Source artifacts: `TF-SPEC-000009`, `TF-CALC-000033`, `TF-CALC-000035`
+Status: `ready-for-review`
+Source artifacts: `TF-SPEC-000009`, `TF-CALC-000033`, `TF-CALC-000035`, `TF-CALC-000040`
+Required invariants: `TF-INV-000001` (inverted radial-flux motor; stator OD = air-gap face)
 
 ## Purpose
 
 This artifact replaces the smooth-annulus motor placeholder with a calculation-led geometry basis for a `3` phase, `2` pole, inverted radial-flux induction motor.
 
 The goal is to size the stator teeth, slots, winding-pack solids, yoke, squirrel-cage rotor bars, end rings, rotor back iron, and retaining sleeve before generating another CAD request.
+
+Flux saturation screens use **lumped axial path areas** from `TF-CALC-000040` (tip-width × stack; full yoke depth × stack). Historical rectangular slot-opening proxies are retained only for winding-window fallback when IR is unavailable.
 
 ## Boundary
 
@@ -56,11 +56,15 @@ The selected `36` slot / `46` bar combination keeps an integer-slot `3` phase, `
 
 ## Saturation Screen
 
-| Region | Calculated | First Limit |
+| Region | Calculated | First Limit / Authority |
 | --- | --- | --- |
 | Tooth flux density | `0.43 T` | `1.70 T` |
 | Stator yoke flux density | `1.19 T` | `1.60 T` |
 | Rotor back-iron flux density | `6.61 T` | `1.65 T` |
+| Tooth flux path area | `38988.0 mm²·stack` | `TF-CALC-000040 IR cross-section` |
+| Yoke flux path area | `7039.5 mm²·stack` | `TF-CALC-000040 IR cross-section` |
+
+Flux area authority for selected seed: `TF-CALC-000040 IR cross-section`.
 
 The low air-gap flux density target is deliberate. A higher `B_gap` would reduce electrical loading but would push the compact stator yoke and rotor back iron toward saturation. The next pass must decide whether to accept more axial length, more radial iron, higher cooling/current loading, or a grouped motor architecture.
 

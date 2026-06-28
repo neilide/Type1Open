@@ -5,19 +5,19 @@ Status: draft import-only release validation
 ## Release mode
 
 - `cad_construction.mode`: `kernel_geometry_release`
-- Kernel build result: `C:/Software Dev/AutoWorks/project/current/cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination/kernel_build_result.json`
-- Geometry IR: `C:/Software Dev/AutoWorks/geometry-kernels/turboforge_geometry/examples/stator_lamination_minimal.geometry-ir.json`
-- Imported STEP: `C:\Software Dev\AutoWorks\project\current\cad-recipes\compressor\cassette-stage-01\kernel-output\stator-lamination\part.step`
+- Kernel build result: `C:/Software Dev/AutoWorks/project/current/cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-scale/kernel_build_result.json`
+- Geometry IR: `C:/Software Dev/AutoWorks/project/current/cad-recipes/compressor/cassette-stage-01/stator-lamination-full-scale.geometry-ir.json`
+- Imported STEP: `C:\Software Dev\AutoWorks\project\current\cad-recipes\compressor\cassette-stage-01\kernel-output\stator-lamination-full-scale\part.step`
 
 ## Kernel metrics
 
 | Metric | Kernel value |
 | --- | --- |
-| Mass | `0.338366 kg` |
-| Volume | `43103.982 mm^3` |
+| Mass | `0.326687 kg` |
+| Volume | `41616.145 mm^3` |
 | Slot count | `36` |
 | BBox X | `-250` to `250` mm |
-| BBox Y | `-249.922` to `249.922` mm |
+| BBox Y | `-250` to `250` mm |
 | BBox Z | `-0.175` to `0.175` mm |
 
 ## SolidWorks release outputs
@@ -30,7 +30,6 @@ Status: draft import-only release validation
 
 ## Warnings
 
-- Preview PNG was not generated; STL export remains available.
 - SolidWorks Extension.SaveAs failed for Parasolid export; retrying with SaveAs3: Type mismatch. (0x80020005 (DISP_E_TYPEMISMATCH))
 
 ## Notes

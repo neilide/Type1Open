@@ -28,6 +28,15 @@ public sealed class KernelBuildResultDocument
     [JsonPropertyName("metrics")]
     public string? Metrics { get; set; }
 
+    [JsonPropertyName("geometry_checks")]
+    public string? GeometryChecks { get; set; }
+
+    [JsonPropertyName("geometry_checks_passed")]
+    public bool? GeometryChecksPassed { get; set; }
+
+    [JsonPropertyName("geometry_checks_blocking_passed")]
+    public bool? GeometryChecksBlockingPassed { get; set; }
+
     [JsonPropertyName("mass_kg")]
     public double? MassKg { get; set; }
 

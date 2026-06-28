@@ -1,5 +1,5 @@
 {
-  "project_name": "TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationSheet_V01",
+  "project_name": "TurboForge_Cassette_Compressor_Stage_01_StatorFullRingLaminationStack_V01",
   "machine_type": "axial_compressor",
   "units": {
     "length": "mm",
@@ -12,10 +12,15 @@
     "output_directory": "C:/Software Dev/AutoWorks/project/current/CAD files"
   },
   "cad_construction": {
-    "mode": "cassette_motor_section"
+    "mode": "kernel_geometry_release",
+    "kernel_build_result_path": "C:/Software Dev/AutoWorks/project/current/cad-recipes/compressor/cassette-stage-01/kernel-output/stator-lamination-full-stack/kernel_build_result.json",
+    "geometry_ir_path": "C:/Software Dev/AutoWorks/project/current/cad-recipes/compressor/cassette-stage-01/stator-lamination-full-stack.geometry-ir.json"
+  },
+  "kernel_release": {
+    "part_basename": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_STACK"
   },
   "motor_section": {
-    "build_scope": "stator_lamination_sheet",
+    "build_scope": "stator_lamination_stack",
     "stage_index": 1,
     "active_stack_length_mm": 95.0,
     "stage_pitch_mm": 110.0,
@@ -37,7 +42,19 @@
     "lamination_witness_groove_count": 12,
     "lamination_witness_groove_depth_mm": 0.35,
     "lamination_sheet_thickness_mm": 0.35,
-    "lamination_stack_count": 1,
+    "end_lamination_count_each_end": 5,
+    "end_lamination_thickness_mm": 0.5,
+    "laser_exit_radius_mm": 0.8,
+    "scrap_exit_radius_mm": 0.5,
+    "lamination_stack_count": 0,
+    "stacking_factor": 0.95,
+    "yoke_duct_count": 6,
+    "yoke_duct_diameter_mm": 8.0,
+    "mounting_bolt_count": 6,
+    "mounting_bolt_pcd_radius_mm": 135.0,
+    "mounting_bolt_clearance_hole_diameter_mm": 13.5,
+    "mounting_bolt_angle_offset_deg": 30.0,
+    "mounting_bolt_size": "M12",
     "unit_cell_tooth_count": 3,
     "winding_inner_radius_mm": 194.0,
     "winding_outer_radius_mm": 244.0,

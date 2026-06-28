@@ -555,9 +555,11 @@ TurboForge is adopting a **Geometry IR → Python kernel → artifact exports �
 
 - **Geometry IR** (`*.geometry-ir.json`, schema at `schemas/geometry-ir.schema.json`) is the language-neutral build recipe produced by calculations, agents, or human authors.
 - **geometry-kernels** (`geometry-kernels/`) validates IR and executes it through pluggable B-rep backends (first backend: `build123d`).
-- Kernel outputs are auditable files: `part.step`, `part.stl`, `metrics.json`, optional `preview.png`, and `kernel_build_result.json`.
-- **Browser preview** is served from the preserved Electron/Vite dev app at `/preview/geometry?artifactRoot=...` for agent-visible geometry feedback without SolidWorks viewport access.
+- Kernel outputs are auditable files: `part.step`, `part.stl`, `metrics.json`, optional `preview.png`, `geometry_check_result.json`, and `kernel_build_result.json`.
+- **Geometry check feedback loop** runs after every kernel build (and via `turboforge geometry check`). Checks are declared in Geometry IR (`geometryChecks`) and expanded from `validationHints`. Blocking check failures set `kernel_build_result.success = false` and block `kernel_geometry_release` SolidWorks import until resolved.
+- **Browser preview** is served from the preserved Electron/Vite dev app at `/preview/geometry?artifactRoot=...` for agent-visible geometry feedback without SolidWorks viewport access. Preview must surface `geometry_check_result.json` status, not only STL/metrics file presence.
 - **SolidWorks COM sketch authoring** remains available for legacy paths, but new releases should prefer `cad_construction.mode = kernel_geometry_release`, which imports kernel STEP and saves native `.SLDPRT`, Parasolid, and STL only.
+- **Cassette stator lamination stack gate:** Stage motor CAD must build and preview the full active-stack lamination (`lamination_axial_stack` IR op, `stack_mode=full_active_stack`) before coils, rotor bars, or full motor-section assembly. COM `StatorFullRingLaminationBuilder` via `cassette_motor_section` + `stator_lamination_sheet` is deprecated and rejected at validation.
 
 Do not merge Geometry IR into geometry manifests. IR is the build recipe; `geometry-manifests/` remains the output index for analysis and CAD handoff.
 

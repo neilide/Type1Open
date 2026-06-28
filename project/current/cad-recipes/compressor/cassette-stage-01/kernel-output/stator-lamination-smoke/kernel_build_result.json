@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "part_id": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET",
+  "geometry_ir": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\stator-lamination-minimal.geometry-ir.json",
+  "output_directory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke",
+  "step": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke\\part.step",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke\\part.stl",
+  "preview": null,
+  "metrics": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke\\metrics.json",
+  "geometry_checks": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke\\geometry_check_result.json",
+  "geometry_checks_passed": false,
+  "geometry_checks_blocking_passed": true,
+  "mass_kg": 0.3383662581601112,
+  "warnings": [
+    "Preview PNG was not generated; STL export remains available.",
+    "validation_golden_mass: Mass differs from validationHints.goldenMassKg beyond tolerance."
+  ],
+  "errors": [],
+  "artifacts": [
+    {
+      "label": "STEP export",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke\\part.step",
+      "type": "step"
+    },
+    {
+      "label": "STL export",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke\\part.stl",
+      "type": "stl"
+    },
+    {
+      "label": "Geometry metrics",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke\\metrics.json",
+      "type": "metrics"
+    },
+    {
+      "label": "Geometry check result",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke\\geometry_check_result.json",
+      "type": "geometry_checks"
+    }
+  ],
+  "generated_at": "2026-06-27T21:25:50.054502+00:00"
+}

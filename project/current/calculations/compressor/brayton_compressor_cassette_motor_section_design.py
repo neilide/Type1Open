@@ -14,6 +14,8 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
+from cassette_motor_topology import RadialMotorEnvelope, assert_inverted_motor_topology
+
 
 @dataclass(frozen=True)
 class SectionBasis:
@@ -34,10 +36,11 @@ class SectionBasis:
     motor_outer_limit_radius_mm: float = 302.5
     service_bore_radius_mm: float = 110.0
     stator_inner_radius_mm: float = 110.0
-    stator_outer_radius_mm: float = 195.0
-    rotor_inner_radius_mm: float = 197.0
-    rotor_backiron_outer_radius_mm: float = 226.0
-    retaining_sleeve_outer_radius_mm: float = 236.0
+    stator_outer_radius_mm: float = 250.0
+    stator_yoke_outer_radius_mm: float = 188.0
+    rotor_inner_radius_mm: float = 252.0
+    rotor_backiron_outer_radius_mm: float = 292.0
+    retaining_sleeve_outer_radius_mm: float = 300.0
     active_stack_length_mm: float = 95.0
     stage_pitch_mm: float = 110.0
     end_ring_axial_each_mm: float = 10.0
@@ -48,11 +51,12 @@ class SectionBasis:
     stator_lamination_fill: float = 0.58
     rotor_backiron_fill: float = 0.75
     rotor_cage_equivalent_fill: float = 0.18
-    stator_cooling_jacket_mass_kg: float = 14.0
+    stator_duct_header_allowance_kg: float = 12.0
     stator_support_mass_kg: float = 18.0
     rotor_end_ring_fill: float = 0.45
     rotor_interface_allowance_kg: float = 18.0
     per_stage_seal_balance_allowance_kg: float = 22.0
+    # Obsolete train-coupled tie drum — retained for historical traceability only (TF-SPEC-000009 modular Option A).
     shared_tie_drum_bearing_allowance_kg: float = 450.0
 
     @property
@@ -93,6 +97,9 @@ class SectionResult:
     rotor_stack_mass_kg: float
     full_rotating_package_nominal_kg: float
     full_rotating_package_heavy_kg: float
+    per_cassette_rotating_nominal_kg: float
+    per_cassette_rotating_heavy_kg: float
+    train_coupled_rotating_obsolete_kg: float
     radial_air_gap_mm: float
     radial_margin_to_motor_limit_mm: float
     radial_margin_to_hub_od_mm: float
@@ -135,7 +142,7 @@ def calculate(basis: SectionBasis) -> SectionResult:
     stator_total = (
         stator_lamination_mass
         + basis.copper_mass_kg
-        + basis.stator_cooling_jacket_mass_kg
+        + basis.stator_duct_header_allowance_kg
         + basis.stator_support_mass_kg
     )
 
@@ -179,8 +186,18 @@ def calculate(basis: SectionBasis) -> SectionResult:
         + basis.per_stage_seal_balance_allowance_kg
     )
     rotor_stack_mass = rotating_mass_per_stage * basis.stage_count
-    full_rotating_nominal = rotor_stack_mass + basis.shared_tie_drum_bearing_allowance_kg
-    full_rotating_heavy = full_rotating_nominal * 1.35
+    train_coupled_rotating_obsolete_kg = rotor_stack_mass + basis.shared_tie_drum_bearing_allowance_kg
+    per_cassette_rotating_nominal_kg = rotating_mass_per_stage
+    per_cassette_rotating_heavy_kg = rotating_mass_per_stage * 1.35
+
+    assert_inverted_motor_topology(
+        RadialMotorEnvelope(
+            stator_inner_radius_mm=basis.stator_inner_radius_mm,
+            stator_outer_radius_mm=basis.stator_outer_radius_mm,
+            rotor_inner_radius_mm=basis.rotor_inner_radius_mm,
+            rotor_outer_radius_mm=basis.retaining_sleeve_outer_radius_mm,
+        )
+    )
     radial_air_gap = basis.rotor_inner_radius_mm - basis.stator_outer_radius_mm
     radial_margin_to_motor_limit = basis.motor_outer_limit_radius_mm - basis.retaining_sleeve_outer_radius_mm
     radial_margin_to_hub = basis.hub_outer_radius_mm - basis.retaining_sleeve_outer_radius_mm
@@ -207,8 +224,11 @@ def calculate(basis: SectionBasis) -> SectionResult:
         motor_rotor_total_mass_kg=motor_rotor_total,
         rotating_mass_per_stage_kg=rotating_mass_per_stage,
         rotor_stack_mass_kg=rotor_stack_mass,
-        full_rotating_package_nominal_kg=full_rotating_nominal,
-        full_rotating_package_heavy_kg=full_rotating_heavy,
+        full_rotating_package_nominal_kg=per_cassette_rotating_nominal_kg,
+        full_rotating_package_heavy_kg=per_cassette_rotating_heavy_kg,
+        per_cassette_rotating_nominal_kg=per_cassette_rotating_nominal_kg,
+        per_cassette_rotating_heavy_kg=per_cassette_rotating_heavy_kg,
+        train_coupled_rotating_obsolete_kg=train_coupled_rotating_obsolete_kg,
         radial_air_gap_mm=radial_air_gap,
         radial_margin_to_motor_limit_mm=radial_margin_to_motor_limit,
         radial_margin_to_hub_od_mm=radial_margin_to_hub,
@@ -241,7 +261,8 @@ def geometry_rows(basis: SectionBasis, result: SectionResult) -> list[list[str]]
         ["Motor outer limit radius", f"`{basis.motor_outer_limit_radius_mm:.1f} mm`"],
         ["Stationary service bore radius", f"`{basis.service_bore_radius_mm:.1f} mm`"],
         ["Stator inner radius", f"`{basis.stator_inner_radius_mm:.1f} mm`"],
-        ["Stator outer radius", f"`{basis.stator_outer_radius_mm:.1f} mm`"],
+        ["Stator yoke outer radius", f"`{basis.stator_yoke_outer_radius_mm:.1f} mm`"],
+        ["Stator outer radius (air-gap face)", f"`{basis.stator_outer_radius_mm:.1f} mm`"],
         ["Rotor inner radius", f"`{basis.rotor_inner_radius_mm:.1f} mm`"],
         ["Rotor back-iron outer radius", f"`{basis.rotor_backiron_outer_radius_mm:.1f} mm`"],
         ["Retaining sleeve outer radius", f"`{basis.retaining_sleeve_outer_radius_mm:.1f} mm`"],
@@ -259,7 +280,7 @@ def mass_rows(basis: SectionBasis, result: SectionResult) -> list[list[str]]:
     return [
         ["Stationary stator laminations", f"`{result.stator_lamination_mass_kg:.1f} kg`"],
         ["Stationary stator copper", f"`{basis.copper_mass_kg:.1f} kg`"],
-        ["Stationary cooling jacket allowance", f"`{basis.stator_cooling_jacket_mass_kg:.1f} kg`"],
+        ["Stationary duct/header/end-plate allowance", f"`{basis.stator_duct_header_allowance_kg:.1f} kg`"],
         ["Stationary support allowance", f"`{basis.stator_support_mass_kg:.1f} kg`"],
         ["Stationary stator section total", f"`{result.stator_total_mass_kg:.1f} kg`"],
         ["Rotating motor back iron", f"`{result.rotor_backiron_mass_kg:.1f} kg`"],
@@ -270,8 +291,9 @@ def mass_rows(basis: SectionBasis, result: SectionResult) -> list[list[str]]:
         ["Motor rotor section total", f"`{result.motor_rotor_total_mass_kg:.1f} kg`"],
         ["Blisk + motor rotor + seal/balance per stage", f"`{result.rotating_mass_per_stage_kg:.1f} kg`"],
         ["17-stage rotating row stack", f"`{result.rotor_stack_mass_kg / 1000.0:.2f} t`"],
-        ["Nominal full rotating package", f"`{result.full_rotating_package_nominal_kg / 1000.0:.2f} t`"],
-        ["Heavy full rotating package", f"`{result.full_rotating_package_heavy_kg / 1000.0:.2f} t`"],
+        ["Per-cassette rotating package (nominal)", f"`{result.per_cassette_rotating_nominal_kg:.1f} kg`"],
+        ["Per-cassette rotating package (heavy)", f"`{result.per_cassette_rotating_heavy_kg:.1f} kg`"],
+        ["Train-coupled rotating package (obsolete)", f"`{result.train_coupled_rotating_obsolete_kg / 1000.0:.2f} t`"],
     ]
 
 
@@ -298,8 +320,9 @@ def render_markdown() -> str:
     return f"""# Brayton Compressor Cassette Motor Rotor/Stator Section Design
 
 Serial: `{basis.serial}`
-Status: `draft`
+Status: `ready-for-review`
 Source artifacts: `TF-SPEC-000009`, `TF-CALC-000031`, `TF-CALC-000032`, `TF-CALC-000033`
+Geometry authority: full-scale Stage 01 lamination request (`stator_outer_radius_mm = 250`, `rotor_inner_radius_mm = 252`)
 
 ## Purpose
 
@@ -310,6 +333,10 @@ It separates stationary stator-section hardware from rotating motor-rotor hardwa
 ## Boundary
 
 This is a conceptual sizing artifact. It is not electromagnetic FEA, a winding release, a rotor stress report, an insulation coordination study, a thermal network, a vendor motor design, or CAD release.
+
+## Inverted Radial Topology (TF-INV-000001)
+
+The cassette motor is **inverted radial-flux**: the stationary stator sits inside the hub bore; the induction rotor rotates outside the stator OD. **Stator OD is the air-gap face** — there is no external coolant jacket at the gap.
 
 ## Basis
 
@@ -325,8 +352,9 @@ First-pass radial order from inside to outside:
 
 ```text
 stationary service bore / support spine
--> stationary laminated stator yoke, teeth, windings, and cooling jacket
--> radial air gap
+-> stationary laminated stator yoke, teeth, and windings
+-> inter-lamination yoke ducts and end-plate manifolds (see TF-CALC-000039)
+-> radial air gap (stator OD faces rotor ID)
 -> rotating cage / conductive sleeve
 -> rotating rotor back iron
 -> retaining sleeve and hub interface
@@ -353,7 +381,7 @@ The motor rotor section materially raises the rotating mass, but the combined pa
 
 The previous `1.2%` slip basis is acceptable for electrical frequency screening, but it puts too much heat into the rotating induction rotor for this cassette topology. The motor rotor/stator section should therefore target low-slip rotor behavior, nominally `0.6%` for this conceptual pass.
 
-That design direction shifts more of the loss burden into the stationary stator package, where sealed liquid cooling is easier to manage. The rotating cage and end rings still need a real heat path through the sleeve/hub and must be checked with electromagnetic and thermal models.
+That design direction shifts more of the loss burden into the stationary stator package, where inter-lamination duct cooling and end-header manifolds are easier to manage than rotor-side rejection. The rotating cage and end rings still need a real heat path through the sleeve/hub and must be checked with electromagnetic and thermal models.
 
 ## First-Pass Section Selection
 
@@ -368,8 +396,8 @@ target slip: {basis.target_slip * 100.0:.1f}%
 target frequency: {result.target_frequency_hz:.2f} Hz
 motor rotor section mass: {result.motor_rotor_total_mass_kg:.1f} kg/stage
 stationary stator section mass: {result.stator_total_mass_kg:.1f} kg/stage
-rotating mass per powered stage before shared drum allowance: {result.rotating_mass_per_stage_kg:.1f} kg
-nominal full rotating package: {result.full_rotating_package_nominal_kg / 1000.0:.2f} t
+rotating mass per powered stage: {result.rotating_mass_per_stage_kg:.1f} kg
+per-cassette rotating package (nominal): {result.per_cassette_rotating_nominal_kg:.1f} kg
 ```
 
 ## Required Next Work

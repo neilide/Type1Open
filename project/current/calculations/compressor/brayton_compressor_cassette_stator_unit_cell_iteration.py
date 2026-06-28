@@ -250,8 +250,10 @@ def render_markdown() -> str:
     return f"""# Brayton Compressor Cassette Stator Unit-Cell Iteration
 
 Serial: `{basis.serial}`
-Status: `draft`
-Source artifacts: `TF-SPEC-000009`, `TF-CALC-000036`
+Status: `coupon-visual-gate-only`
+Source artifacts: `TF-SPEC-000009`, `TF-CALC-000036`, `TF-CALC-000040`
+
+> **Flux authority:** tooth/yoke flux numbers in this coupon use rectangular proxies. **Use `TF-CALC-000040` (Geometry IR section replay)** for go-forward flux area authority.
 
 ## Purpose
 

@@ -1,8 +1,5 @@
 # Brayton Compressor Cassette Induction Motor Design
 
-> **Record status: active go-forward.** Supports **TF-SPEC-000009** cassette baseline: **6 installed / 4 running / 2 standby**, **17 stage cassettes**, **one embedded motor per stage**.
-
-
 Serial: `TF-CALC-000033`
 Status: `draft`
 Source artifacts: `TF-SPEC-000009`, `TF-CALC-000005`, `TF-CALC-000012`, `TF-CALC-000031`, `TF-CALC-000032`
@@ -49,12 +46,13 @@ f = n_rotor * poles / (120 * (1 - slip))
 | Slip | Drive Frequency | Synchronous Speed | Air-Gap Power | Rotor I2R Loss | Stator/Other Loss |
 | --- | --- | --- | --- | --- | --- |
 | `0.5%` | `108.88 Hz` | `6533 RPM` | `5126 kW` | `25.6 kW` | `78.5 kW` |
+| `0.6%` | `108.99 Hz` | `6539 RPM` | `5131 kW` | `30.8 kW` | `73.3 kW` |
 | `1.0%` | `109.43 Hz` | `6566 RPM` | `5152 kW` | `51.5 kW` | `52.6 kW` |
 | `1.2%` | `109.65 Hz` | `6579 RPM` | `5162 kW` | `61.9 kW` | `42.1 kW` |
 | `1.5%` | `109.98 Hz` | `6599 RPM` | `5178 kW` | `77.7 kW` | `26.4 kW` |
 | `2.0%` | `110.54 Hz` | `6633 RPM` | `5204 kW` | `104.1 kW` | `0.0 kW` |
 
-The selected nominal slip is `1.2%`. This keeps rotor loss modest while acknowledging that the cassette motor is not synchronous.
+The selected nominal slip is `1.2%` for frequency screening. **Loss authority for thermal work is `0.6%` slip** per `TF-CALC-000035` (~`73 kWth` stator-side).
 
 ## Winding And Slot Package
 
@@ -111,11 +109,14 @@ It is a torque-density scale check only. It does not prove flux density, saturat
 | Total motor loss placeholder | `104.1 kW` |
 | Air-gap power placeholder | `5161.9 kW` |
 | Rotor I2R loss placeholder | `61.9 kW` |
-| Stator and other loss placeholder | `42.1 kW` |
-| Cooling heat flux proxy | `845 kW/m2` |
+| Stator and other loss placeholder (@ nominal slip) | `42.1 kW` |
+| Stator loss @ 0.6% slip (`TF-CALC-000035`) | `73.3 kW` |
+| Legacy OD surface heat flux proxy (superseded) | `845 kW/m2` |
+| Duct wetted area (`TF-CALC-000039` basis) | `0.014 m²` |
+| Duct heat flux @ target stator loss | `5386 kW/m2` |
 | Copper mass placeholder | `31.3 kg` |
 
-The selected first cooling basis remains sealed liquid cooling of the stator package, with fluorocarbon oil carried as the leading conceptual coolant. Rotor heat path, end-ring loss, harmonic loss, and oil dielectric behavior remain open.
+Stator cooling is via **inter-lamination yoke ducts and end-plate manifolds** (`TF-CALC-000039`, `TF-INV-000001`). There is **no OD coolant jacket** at the air-gap face. Dielectric fluid selection remains TBD; the duct heat-flux screen uses internal wetted duct area, not `π × D_mean × L` alone.
 
 ## Selected Rotor Concept
 

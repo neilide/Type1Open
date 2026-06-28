@@ -3,7 +3,7 @@
 Serial: `TF-SPEC-000009`
 Status: **active compressor design authority**
 Supersedes for active design: **`TF-SPEC-000007` (`ElectricCompressorTrain` / Option B single-motor train)**
-Source artifacts: `TF-SPEC-000006`, `TF-SPEC-000007`, `TF-CALC-000001`, `TF-CALC-000005`, `TF-CALC-000012`, `TF-CALC-000031`, `TF-CALC-000032`, `TF-CALC-000033`, `TF-CALC-000034`, `TF-CALC-000035`, `TF-CALC-000036`, `TF-CALC-000037`, `TF-CALC-000038`
+Source artifacts: `TF-SPEC-000006`, `TF-SPEC-000007`, `TF-CALC-000001`, `TF-CALC-000005`, `TF-CALC-000012`, `TF-CALC-000031`, `TF-CALC-000032`, `TF-CALC-000033`, `TF-CALC-000034`, `TF-CALC-000035`, `TF-CALC-000036`, `TF-CALC-000037`, `TF-CALC-000038`, `TF-CALC-000039`, `TF-CALC-000040`
 
 ## Design Authority Notice
 
@@ -17,8 +17,9 @@ Settled architecture decisions carried here:
 | Stage architecture | `17` powered rotor–stator cassettes per running train |
 | Motor architecture | **One `4.16 kV` embedded induction motor per stage cassette** (not one motor per whole train) |
 | Aerodynamic row model | Conventional axial rotor + stator rows per cassette |
-| Bearing baseline | Tilting-pad fluid-film bearings with measured cassette blisk mass |
+| Bearing baseline | Per-cassette rotor stub with **2 tilting-pad journal + 1 thrust** fluid-film bearings |
 | Active motor geometry loop | `TF-CALC-000036` full geometry screen + `TF-CALC-000037` stator unit-cell coupon before full annular stator acceptance |
+| Motor topology invariants | **`TF-INV-000001`–`000003`** — see [Architecture Invariants](#architecture-invariants-locked) |
 
 Do **not** treat **`TF-SPEC-000007`**, Option B **`32` stage / single-motor** assumptions, or legacy `project/current/cad-recipes/compressor/option-b-*` paths as the current compressor authority unless explicitly mining them for reusable aero or CAD patterns.
 
@@ -33,6 +34,8 @@ Do **not** treat **`TF-SPEC-000007`**, Option B **`32` stage / single-motor** as
 | Motor sizing | `TF-CALC-000032`, `TF-CALC-000033` | 4.16 kV embedded motor basis |
 | Motor section | `TF-CALC-000035`, `TF-CALC-000036` | Rotor/stator section + geometry screen |
 | Stator unit cell | `TF-CALC-000037`, `TF-CADREC-000005` | Lamination + coil assembly coupon |
+| Stator lamination mounting | `TF-CALC-000041` | Yoke through-bolts to support spine; clearance holes staggered from ducts |
+| Slot/yoke analysis | `TF-CALC-000040` | IR cross-section areas and flux screens |
 | Stage 01 motor CAD | `TF-CADREC-000004` | Motor section SolidWorks request |
 | Superseded spec | `TF-SPEC-000007` | Option B single-motor train (historical) |
 | Superseded CAD | `TF-CADREC-000001`–`000003`, `round-*`, `stack-assembly/option-b-*` | Option B learning artifacts |
@@ -45,6 +48,9 @@ Do **not** treat **`TF-SPEC-000007`**, Option B **`32` stage / single-motor** as
 - [Component Role](#component-role)
 - [Fixed Cassette Compressor Basis](#fixed-cassette-compressor-basis)
 - [Selected Architecture](#selected-architecture)
+- [Modular Cassette Architecture](#modular-cassette-architecture)
+- [Motor Topology Invariants (Locked)](#motor-topology-invariants-locked)
+- [Architecture Invariants (Locked)](#architecture-invariants-locked)
 - [Aerodynamic And Mechanical Envelope](#aerodynamic-and-mechanical-envelope)
 - [Cassette Motor Basis](#cassette-motor-basis)
 - [Power Electronics And Electrical Distribution Boundary](#power-electronics-and-electrical-distribution-boundary)
@@ -148,6 +154,78 @@ Each powered cassette contains:
 
 The selected cassette architecture keeps conventional compressor stators. Counter-rotating rotor-only or hybrid counter-rotating layouts are not part of this specification pass.
 
+## Modular Cassette Architecture
+
+Each of the `17` powered stages is a **fully independent mechanical module**. A running compressor train is a bolted chain of cassettes, not one continuous shaft spanning all stages.
+
+Per cassette module:
+
+- one axial compressor rotor row on a **short rotor stub** (~one stage pitch / cassette axial envelope);
+- one corresponding compressor stator row;
+- one embedded radial-flux induction motor (stationary stator inside the rotating hub envelope);
+- **two tilting-pad journal bearings** and **one tilting-pad thrust bearing** on the stub;
+- own filtered bearing-oil loop branch (may share plant headers but not fluid with stator coolant);
+- own sealed stator dielectric-liquid duct loop per cassette (inter-lamination yoke ducts + end-plate manifolds);
+- cassette flange / stud pattern for train assembly and service removal.
+
+```text
+stationary service bore / support spine
+-> stationary laminated stator stack, windings, yoke ducts, end plates
+-> radial air gap
+-> rotor stub: squirrel-cage / sleeve + back iron + blisk row
+-> journal bearing A / journal bearing B / thrust bearing (on stub, per cassette)
+-> cassette housing / flange interfaces
+```
+
+Train-level placeholders from earlier passes (`2.6-3.5 t` single rotating package, `2.0-2.4 m` bearing span across all stages, shared tie drum) are **superseded** by this modular model. Rotor-dynamic analysis applies **per stub** and to the coupled train only for alignment and assembly tolerance studies.
+
+## Motor Topology Invariants (Locked)
+
+**Serial:** `TF-INV-000001`  
+**Machine-readable:** `systems/civilization-engine/invariants/cassette-motor-topology.json`  
+**Validator:** `calculations/compressor/cassette_motor_topology.py`
+
+This is an **inverted radial-flux** embedded motor, not a conventional outrunner/inrunner with the stator OD as a free external surface.
+
+```text
+center → outside (radial)
+  stationary service bore / spine
+  → stator yoke, slots, windings (stationary)
+  → stator tooth tips at OUTER diameter
+  → motor air gap (~2 mm)
+  → induction rotor cage / sleeve / back iron (rotating with blisk)
+  → hub / helium flowpath boundary (outboard of rotor)
+```
+
+**Locked rules — any motor, cooling, or lamination artifact must satisfy these before claiming pass:**
+
+| ID | Rule |
+| --- | --- |
+| INV-001 | `stator_outer_radius_mm < rotor_inner_radius_mm` — air gap is at **stator OD** |
+| INV-002 | **No** sealed coolant jacket, fluorocarbon volume, or process-fluid boundary on stator OD |
+| INV-003 | Stator cooling via **inter-lamination axial ducts** and/or **end-plate manifolds** only |
+| INV-004 | Primary helium pressure boundary is **outboard of the rotating rotor**, not at stator tooth tips |
+
+**Forbidden assumptions:** treating stator OD as machine casing; radial outward jacket heat rejection; coolant manifold between stator teeth and rotor.
+
+**Agent / MCP requirement:** read this section (or run `python calculations/compressor/cassette_motor_topology.py` from `project/current`) before authoring or accepting motor thermal, magnetic, or cooling calcs.
+
+**Compromised artifact:** none for stator cooling — `TF-CALC-000039` rewritten for inter-lamination duct basis (2026-06-17).
+
+## Architecture Invariants (Locked)
+
+**Registry:** `systems/civilization-engine/invariants/registry.json`  
+**Preflight:** `python tools/check_invariants.py` (repository root)  
+**Agent checklist:** `docs/ANALYSIS_PREFLIGHT.md`
+
+| Serial | Subject | One-line rule |
+| --- | --- | --- |
+| `TF-INV-000001` | Inverted motor topology | Stator OD = air gap; rotor outside stator; no OD coolant jacket |
+| `TF-INV-000002` | Helium vs stator | Zero He through stator stack; He not stator coolant; He boundary outboard of rotor |
+| `TF-INV-000003` | Bearing mounting | 2 journal + 1 thrust per cassette stub; no train-level spanning shaft as go-forward |
+
+New calculations and CAD recipes **must** declare `requiredInvariants` in `manifest.json` and pass preflight before `ready-for-review`.
+
 ## Aerodynamic And Mechanical Envelope
 
 | Field | Selected Specification Basis |
@@ -238,14 +316,14 @@ The motor section architecture is:
 
 ```text
 stationary service bore / support spine
--> stationary laminated stator, windings, and cooling jacket
+-> stationary laminated stator, windings, yoke ducts, and end-plate manifolds
 -> radial air gap
 -> rotating squirrel-cage / conductive-sleeve induction rotor
 -> rotating back iron and retaining sleeve
 -> cassette blisk hub / helium flowpath boundary
 ```
 
-The `0.6%` slip target is selected for rotor thermal management. The earlier `1.2%` slip screen remains useful for frequency sensitivity, but it places about `62 kWth` into the rotating induction rotor. The revised target cuts that rotor heat placeholder to about `31 kWth`, shifting more loss into the stationary stator package where sealed liquid cooling is more manageable.
+The `0.6%` slip target is selected for rotor thermal management. The earlier `1.2%` slip screen remains useful for frequency sensitivity, but it places about `62 kWth` into the rotating induction rotor. The revised target cuts that rotor heat placeholder to about `31 kWth`, shifting more loss into the stationary stator package where inter-lamination duct cooling is more manageable.
 
 ## Power Electronics And Electrical Distribution Boundary
 
@@ -268,44 +346,43 @@ Required electrical boundaries:
 
 ## Bearing And Rotor-Dynamic Boundary
 
-The first cassette compressor bearing baseline is revised to oil-lubricated fluid-film mechanical bearings rather than default active magnetic bearings.
+The cassette compressor bearing baseline is **oil-lubricated tilting-pad fluid-film bearings per cassette module** (Option A: discrete journal + thrust on a short rotor stub). Active magnetic bearings remain a trade-study option only.
 
-The change is driven by the adjusted Stage 01 cassette integrated-blisk SolidWorks mass check. With titanium material applied, `Stage 1 mass check.SLDPRT` returned `50.959 kg`. A `17` row aero blisk stack therefore contributes about `866 kg` before motor rotor sleeve/cage/end-ring hardware, drum/tie features, seal lands, balance stock, instrumentation targets, and assembly margin.
+Per-cassette rotating mass basis (from measured Stage 01 blisk + motor section placeholders):
 
-| Field | Revised Specification Basis |
+| Field | Per-cassette basis |
 | --- | ---: |
-| Primary radial bearing type | `tilting-pad journal bearing placeholder` |
-| Primary thrust bearing type | `tilting-pad thrust bearing placeholder` |
-| Active magnetic bearing status | `trade-study option, not baseline` |
 | Stage 01 cassette blisk CAD mass | `50.959 kg` |
-| `17` row aero blisk stack mass estimate | `866 kg` |
 | Motor rotor section mass placeholder | `54.1 kg/stage` |
 | Blisk + motor rotor + seal/balance mass | `127.1 kg/stage` |
-| Preliminary rotating package mass placeholder | `2.6-3.5 t` |
-| Heavy rotating package upper-bound placeholder | `5.0 t` |
-| Previous AMB report mass basis | `10.6 t`, superseded for this spec |
 | Nominal operating speed | `6,500 RPM` |
-| First critical speed target | `>= 8,450 RPM` |
-| Bearing span placeholder | `2.0-2.4 m` |
-| Bearing lubrication | `dedicated filtered oil loop` |
-| Stator coolant coupling | `heat exchanger to fluorocarbon loop only` |
+| Cassette axial envelope (stage pitch) | `110.0 mm` |
+| Rotor stub span placeholder | `80-110 mm` (within one cassette) |
+| Radial journal bearings per cassette | `2` |
+| Thrust bearing per cassette | `1` |
+| Journal type | `tilting-pad placeholder` |
+| Thrust type | `tilting-pad placeholder` |
+| Bearing lubrication | `dedicated filtered oil loop branch per cassette` |
+| Probe / instrumentation targets | per journal and thrust station |
 
-The dedicated bearing-oil loop is a lubrication system first and a heat-removal system second. It may reject heat to the fluorocarbon stator-cooling loop through a heat exchanger, but it must not be treated as the same clean dielectric coolant circuit unless a contamination, debris, chemistry, and insulation study approves that shared-fluid architecture.
+**Superseded train-level placeholders** (do not use for new design): `2.0-2.4 m` bearing span, `2.6-3.5 t` / `5.0 t` single rotating package, `10.6 t` AMB mass basis from `TF-CALC-000034`.
 
-Active magnetic bearings remain a possible later trade if oil exclusion, active vibration control, or thrust-management constraints dominate. They are no longer the default baseline because the measured cassette blisk mass collapses the earlier `10.6 t` rotor placeholder that drove the AMB preference.
+The bearing-oil loop rejects heat to the stator dielectric-liquid cooling loop **only through an isolated heat exchanger** unless a contamination and insulation study approves shared fluid.
 
-The distributed cassette motors reduce end-to-end torque transfer burden, but they do not eliminate rotor-dynamic requirements. The rotor still needs mode-shape, unbalance, gyroscopic, bearing stiffness/damping, oil-whirl/oil-whip, thrust, coastdown, and fault-response modeling.
+Each stub requires mode-shape, unbalance, stiffness/damping, oil-whirl, thrust, and coastdown screening before build-ready bearing housing CAD.
 
 ## Cooling And Seal Boundary
 
 The cassette motor and bearing cooling systems must remain isolated from the Brayton helium inventory.
 
+**Stator lamination boundary:** the stationary stator stack, slots, and windings see **zero helium mass flow**. Heat leaves by conduction through tooth/yoke iron into inter-lamination yoke ducts and end-plate manifolds. Helium may exist at the hub/flowpath wall outside the motor envelope but is not an approved stator coolant.
+
 First-pass cooling architecture:
 
-- Motor stators: sealed liquid cooling placeholder, with fluorocarbon oil carried as the leading concept for embedded cassette motor cooling.
-- Rotor and airgap region: no helium contamination path is approved; all motor cooling features must remain outside the Brayton gas stream.
-- Bearings: dedicated filtered oil lubrication/cooling loop for the tilting-pad journal and thrust bearings, with heat rejection to the stator fluorocarbon loop only through an isolated heat exchanger unless a later compatibility study approves shared fluid.
-- Power electronics: closed liquid cooling loop placeholder outside the compressor casing.
+- Motor stators: **inter-lamination axial duct** cooling per cassette (`TF-INV-000001`, `TF-CALC-000039`).
+- Rotor and airgap region: no helium contamination path; motor cooling outside the Brayton gas stream.
+- Bearings: dedicated filtered oil per cassette; heat to stator dielectric loop via isolated HX.
+- Power electronics: closed liquid cooling outside the compressor casing.
 
 Required seal and leakage-control features:
 
@@ -364,8 +441,11 @@ Manufacturing assumptions are unresolved. Additive-manufactured blisk/drum featu
 | Cassette compressor row-by-row mean-line model | Replace the simple stage-loading screen with rotor/stator velocity triangles, de Haller/diffusion checks, and map placeholders. |
 | Cassette motor electromagnetic model | Replace `TF-CALC-000033`, `TF-CALC-000035`, `TF-CALC-000036`, and `TF-CALC-000037` with air-gap flux, torque density, slip, saturation, harmonic, starting, rotor cage, end-ring, and loss estimates. |
 | Cassette insulation and feedthrough screen | Define medium-voltage insulation build, partial-discharge margin, penetrations, and service disconnect assumptions. |
-| Cassette cooling model | Size fluorocarbon-oil or alternate cooling loops, heat exchangers, pumps, thermal transients, and fault behavior. |
-| Rotor-dynamic and bearing model | Replace `TF-CALC-000034` AMB stiffness scaling with a CAD-mass-based rotating package model, tilting-pad journal/thrust bearing sizing, stiffness, damping, mode shapes, stored energy, coastdown, and optional AMB comparison. |
+| Cassette cooling model | Inter-lamination duct basis per `TF-CALC-000039` / `TF-INV-000001`. |
+| Per-cassette bearing housing CAD | Journal + thrust retainers, oil feeds, probe targets on stub. |
+| Per-cassette stub rotor dynamics | Modal screen per module; train assembly tolerance stack. |
+| Cassette flange / stud pattern | Module bolting, alignment pilots, service removal. |
+| Rotor-dynamic and bearing model | Per-stub tilting-pad sizing; optional AMB comparison. |
 | Physical assembly architecture | Define cassette stack sequence, module interfaces, seals, service access, and replacement strategy. |
 | Conceptual CAD request | Keep motor CAD non-build, but represent the `TF-CALC-000037` unit-cell tooth shoes, stems, liners, wedges, winding packs, and lamination witness lines before propagating those features back to the `TF-CALC-000036` full annular stator. |
 
@@ -377,8 +457,9 @@ This specification may advance from `draft` only when:
 - the `6` installed / `4` running thermodynamic basis remains traceable;
 - the `17` stage compressor basis is linked to a row-by-row aero model;
 - the `4.16 kV` induction motor basis is linked to a rotor/stator section model, geometry screen, stator unit-cell coupon, electromagnetic model, and insulation screen;
-- motor cooling and helium isolation assumptions are explicit;
-- fluid-film bearing, lubrication, coastdown, and optional AMB trade assumptions are updated for the cassette rotor;
+- motor cooling and helium isolation assumptions are explicit, with stator thermal basis passing **`TF-CALC-000039`** under **`TF-INV-000001`** / **`TF-INV-000002`**;
+- per-cassette fluid-film bearing architecture (2 journal + 1 thrust per stub) is documented;
+- motor/cooling calc runners import `cassette_motor_topology.py` or equivalent topology gate;
 - no build-ready CAD, motor, bearing, insulation, or pressure-boundary claim is made without tool-produced evidence.
 
 ## Open Items
@@ -386,8 +467,7 @@ This specification may advance from `draft` only when:
 - Decide whether cassette motors are individually driven or bank-driven.
 - Define motor feeder routing and service disconnection.
 - Replace the first induction motor, motor-section, motor-geometry, and stator unit-cell passes with electromagnetic, rotor-cage, end-ring, thermal, and insulation calculations.
-- Replace cooling placeholder with a sealed liquid cooling model.
-- Replace simple compressor stage loading with a compressor map or mean-line model.
-- Replace AMB and touchdown placeholders with a fluid-film bearing, modal rotor-dynamic, and coastdown model using the measured cassette blisk CAD mass.
+- Cut yoke duct solids in lamination kernel from `TF-CALC-000039` converged dimensions (in progress).
+- Replace train-level rotor-dynamic placeholders with per-cassette stub models.
 - Define cassette-level fault handling and whether any degraded operation is allowed.
 - Define physical assembly, service, and inspection sequence.

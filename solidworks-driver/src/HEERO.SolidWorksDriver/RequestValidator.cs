@@ -103,6 +103,12 @@ public static class RequestValidator
         if (isMotorSection)
         {
             ValidateMotorSection(request.MotorSection, errors, warnings);
+            if (request.MotorSection.BuildScope == "stator_lamination_sheet")
+            {
+                errors.Add(
+                    "cassette_motor_section with motor_section.build_scope=stator_lamination_sheet is deprecated. " +
+                    "Build the full lamination stack with `turboforge geometry build` and release using cad_construction.mode=kernel_geometry_release.");
+            }
         }
 
         if (request.Rotor.TipRadiusMm <= request.Rotor.HubRadiusMm)
@@ -295,9 +301,9 @@ public static class RequestValidator
             errors.Add("motor_section.stage_index must be at least 1.");
         }
 
-        if (section.BuildScope is not "full_motor_section" and not "stator_unit_cell" and not "stator_lamination_sheet")
+        if (section.BuildScope is not "full_motor_section" and not "stator_unit_cell" and not "stator_lamination_sheet" and not "stator_lamination_stack")
         {
-            errors.Add("motor_section.build_scope must be full_motor_section, stator_unit_cell, or stator_lamination_sheet.");
+            errors.Add("motor_section.build_scope must be full_motor_section, stator_unit_cell, stator_lamination_sheet, or stator_lamination_stack.");
         }
 
         RequirePositive(errors, "motor_section.active_stack_length_mm", section.ActiveStackLengthMm);
@@ -495,7 +501,14 @@ public static class RequestValidator
         }
         else if (section.BuildScope == "stator_lamination_sheet")
         {
-            warnings.Add("Cassette motor section build_scope=stator_lamination_sheet; generating one full-ring stator lamination sheet with coil-profile construction circles in the extrude sketch.");
+            warnings.Add(
+                "motor_section.build_scope=stator_lamination_sheet is retained for kernel_geometry_release requests only; " +
+                "cassette_motor_section COM lamination generation is deprecated.");
+        }
+        else if (section.BuildScope == "stator_lamination_stack")
+        {
+            warnings.Add(
+                "motor_section.build_scope=stator_lamination_stack; release the kernel-built full active-stack lamination before other motor components.");
         }
         else
         {

@@ -1,19 +1,17 @@
 {
   "schemaVersion": "1.0",
   "partId": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET",
-  "generatedAt": "2026-06-27T20:03:58.778125+00:00",
-  "massKg": 0.4383143419016541,
-  "volumeMm3": 55836.22189829988,
+  "generatedAt": "2026-06-27T21:57:14.546696+00:00",
+  "massKg": 0.32668673973417534,
+  "volumeMm3": 41616.14518906692,
   "boundingBoxMm": {
-    "xMin": -249.9548797607422,
-    "xMax": 249.9548797607422,
-    "yMin": -249.9548797607422,
-    "yMax": 249.9548797607422,
+    "xMin": -250.0,
+    "xMax": 250.0,
+    "yMin": -250.0,
+    "yMax": 250.0,
     "zMin": -0.17499999701976776,
     "zMax": 0.17499999701976776
   },
-  "warnings": [
-    "Preview PNG was not generated; STL export remains available."
-  ],
+  "warnings": [],
   "slotCount": 36
 }

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "invariantSerial": "TF-INV-000001",
+  "authority": "TF-SPEC-000009",
+  "name": "Cassette inverted radial-flux motor topology",
+  "status": "locked",
+  "summary": "Stationary stator inside rotating hub; induction rotor outside stator OD; air gap at stator outer diameter.",
+  "topology": {
+    "motorType": "inverted_radial_flux_induction",
+    "statorMotion": "stationary",
+    "rotorMotion": "rotates_with_blisk_and_hub",
+    "radialOrderCenterOutward": [
+      "stationary_service_bore_spine",
+      "stator_yoke_slots_windings",
+      "stator_tooth_tips_outer_diameter",
+      "motor_air_gap",
+      "induction_rotor_cage_sleeve_backiron",
+      "compressor_blisk_hub",
+      "helium_flowpath_boundary"
+    ]
+  },
+  "lockedRules": [
+    {
+      "id": "INV-001",
+      "rule": "stator_outer_radius_mm < rotor_inner_radius_mm",
+      "meaning": "The air gap lies at the stator OD; the induction rotor sits outside the stator annulus."
+    },
+    {
+      "id": "INV-002",
+      "rule": "no_process_fluid_or_coolant_jacket_at_stator_od",
+      "meaning": "Do not place sealed coolant jackets, fluorocarbon volumes, or pressure boundaries on the stator outer diameter. That surface is the magnetic air-gap interface."
+    },
+    {
+      "id": "INV-003",
+      "rule": "stator_cooling_via_internal_axial_ducts_or_end_headers",
+      "meaning": "Approved stator cooling paths are inter-lamination axial ducts, yoke ducts, and end-plate manifolds — not radial outward jackets."
+    },
+    {
+      "id": "INV-004",
+      "rule": "helium_boundary_outboard_of_rotor_not_at_stator_od",
+      "meaning": "Primary helium pressure boundary is outboard of the rotating rotor sleeve / hub envelope, not across stator tooth tips."
+    }
+  ],
+  "forbiddenAssumptions": [
+    "conventional_motor_with_stator_od_as_machine_casing",
+    "external_fluorocarbon_jacket_wrapping_stator_outer_diameter",
+    "coolant_manifold_between_stator_teeth_and_rotor",
+    "treating_stator_od_as_free_wetted_area_for_radial_heat_rejection"
+  ],
+  "requiredReferences": [
+    "systems/civilization-engine/specifications/cassette-compressor-train-spec.md#motor-topology-invariants-locked",
+    "calculations/compressor/cassette_motor_topology.py"
+  ],
+  "compromisedArtifacts": []
+}

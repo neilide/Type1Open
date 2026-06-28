@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "subsystemId": "civilization-engine",
+  "authority": "TF-SPEC-000009",
+  "description": "Locked architecture invariants for Civilization Engine cassette compressor work. All analysis, calc, CAD, and geometry artifacts must satisfy applicable TF-INV entries before claiming pass.",
+  "preflightCommand": "python tools/check_invariants.py",
+  "invariants": [
+    {
+      "serial": "TF-INV-000001",
+      "path": "systems/civilization-engine/invariants/cassette-motor-topology.json",
+      "name": "Cassette inverted radial-flux motor topology",
+      "appliesTo": ["calculation_report", "geometry_ir", "cad_recipe", "specification"],
+      "domains": ["motor", "stator_lamination", "stator_cooling", "electromagnetic"]
+    },
+    {
+      "serial": "TF-INV-000002",
+      "path": "systems/civilization-engine/invariants/cassette-helium-stator-boundary.json",
+      "name": "Cassette helium vs stator boundary",
+      "appliesTo": ["calculation_report", "specification", "cad_recipe"],
+      "domains": ["cooling", "seals", "pressure_boundary", "motor"]
+    },
+    {
+      "serial": "TF-INV-000003",
+      "path": "systems/civilization-engine/invariants/cassette-bearing-mounting.json",
+      "name": "Per-cassette bearing mounting",
+      "appliesTo": ["calculation_report", "specification", "cad_recipe"],
+      "domains": ["bearings", "rotor_dynamics", "assembly"]
+    }
+  ]
+}
