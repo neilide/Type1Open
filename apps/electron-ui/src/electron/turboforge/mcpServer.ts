@@ -117,6 +117,131 @@ export function createTurboForgeMcpServer(options: TurboForgeToolServiceOptions 
       )
   );
 
+  server.registerTool(
+    "turboforge.geometry.build",
+    {
+      title: "Build TurboForge part geometry",
+      description:
+        "Run the Python geometry kernel on Part IR. Prefer turboforge.studio.build_part for agent parts that must open editable in Modeling Studio.",
+      inputSchema: {
+        geometryIrPath: z.string().min(1),
+        outputDir: z.string().min(1)
+      }
+    },
+    async ({ geometryIrPath, outputDir }) => jsonResponse(await service.buildGeometry({ geometryIrPath, outputDir }))
+  );
+
+  server.registerTool(
+    "turboforge.geometry.check",
+    {
+      title: "Check TurboForge part geometry",
+      description: "Re-run geometry checks on an existing kernel output directory.",
+      inputSchema: {
+        outputDir: z.string().min(1),
+        geometryIrPath: z.string().optional()
+      }
+    },
+    async ({ outputDir, geometryIrPath }) =>
+      jsonResponse(await service.checkGeometry({ outputDir, geometryIrPath }))
+  );
+
+  server.registerTool(
+    "turboforge.assembly.build",
+    {
+      title: "Build TurboForge assembly",
+      description: "Solve mates and write assembly artifacts from Assembly IR.",
+      inputSchema: {
+        assemblyIrPath: z.string().min(1),
+        outputDir: z.string().min(1)
+      }
+    },
+    async ({ assemblyIrPath, outputDir }) => jsonResponse(await service.buildAssembly({ assemblyIrPath, outputDir }))
+  );
+
+  server.registerTool(
+    "turboforge.studio.capabilities",
+    {
+      title: "Modeling Studio capability manifest",
+      description:
+        "Return the Studio↔kernel sync manifest (ribbon plugins, kernel ops, handoff tiers). Call before authoring agent parts so MCP stays aligned with human Studio commands."
+    },
+    async () => jsonResponse(await service.studioCapabilities())
+  );
+
+  server.registerTool(
+    "turboforge.studio.validate_part",
+    {
+      title: "Validate Part IR for Studio handoff",
+      description:
+        "Check Part IR against the Studio handoff contract (sketch links, editable features). Use handoffMode strict to reject Tier A domain macros.",
+      inputSchema: {
+        partIrPath: z.string().optional(),
+        document: z.record(z.string(), z.unknown()).optional(),
+        handoffMode: z.enum(["strict", "studio", "kernel"]).optional(),
+        requireOperations: z.boolean().optional(),
+        normalize: z.boolean().optional()
+      }
+    },
+    async (input) => jsonResponse(await service.studioValidatePart(input))
+  );
+
+  server.registerTool(
+    "turboforge.studio.new_part",
+    {
+      title: "Create Modeling Studio part",
+      description: "Create a new part using the same templates as Studio File → New (blank, sketch_demo, extrude_demo).",
+      inputSchema: {
+        partId: z.string().min(1),
+        templateId: z.enum(["blank", "sketch_demo", "extrude_demo"]).optional()
+      }
+    },
+    async ({ partId, templateId }) => jsonResponse(await service.studioNewPart({ partId, templateId }))
+  );
+
+  server.registerTool(
+    "turboforge.studio.save_part",
+    {
+      title: "Save Part IR (Studio parity)",
+      description: "Persist Part IR to disk with optional handoff validation/normalization — same path Studio uses via /api/modeling/save-part.",
+      inputSchema: {
+        partIrPath: z.string().min(1),
+        document: z.record(z.string(), z.unknown()),
+        handoffMode: z.enum(["strict", "studio", "kernel"]).optional(),
+        normalize: z.boolean().optional()
+      }
+    },
+    async (input) => jsonResponse(await service.studioSavePart(input))
+  );
+
+  server.registerTool(
+    "turboforge.studio.get_part",
+    {
+      title: "Load Part IR document",
+      description: "Read a Part IR JSON file from the repository.",
+      inputSchema: {
+        partIrPath: z.string().min(1)
+      }
+    },
+    async ({ partIrPath }) => jsonResponse(await service.studioGetPart({ partIrPath }))
+  );
+
+  server.registerTool(
+    "turboforge.studio.build_part",
+    {
+      title: "Build part with Studio handoff parity",
+      description:
+        "Validate/normalize Part IR, save, and run geometry-kernels/run.py — identical kernel path to Modeling Studio rebuild. Default handoffMode=studio.",
+      inputSchema: {
+        partIrPath: z.string().min(1),
+        outputDir: z.string().min(1),
+        document: z.record(z.string(), z.unknown()).optional(),
+        handoffMode: z.enum(["strict", "studio", "kernel"]).optional(),
+        skipHandoffValidation: z.boolean().optional()
+      }
+    },
+    async (input) => jsonResponse(await service.studioBuildPart(input))
+  );
+
   return server;
 }
 

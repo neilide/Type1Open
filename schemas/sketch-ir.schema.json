@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turboforge.local/schemas/sketch-ir.schema.json",
+  "title": "TurboForge Sketch IR",
+  "description": "Open JSON sketch definition for TurboForge Part IR (§34.3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "sketchType", "support", "entities"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "semanticName": { "type": "string" },
+    "sketchType": {
+      "type": "string",
+      "enum": ["2d", "3d", "3d_on_plane", "layout", "derived", "block", "drawing"]
+    },
+    "support": { "$ref": "#/$defs/support" },
+    "plane": { "$ref": "#/$defs/planeRef" },
+    "entities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entity" }
+    },
+    "relations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relation" }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/dimension" }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relation" }
+    },
+    "blockDefinitions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/blockDefinition" }
+    },
+    "blockInstances": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/blockInstance" }
+    },
+    "derivedFrom": { "$ref": "#/$defs/derivedFrom" },
+    "sharedByFeatures": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "afterFeatureId": {
+      "type": ["string", "null"],
+      "description": "Feature-tree history anchor: id of the last operation present when this sketch was created (null = created before any feature). Consumed sketches nest under their feature instead."
+    },
+    "externalRefs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/externalRef" }
+    },
+    "collaboration": { "$ref": "#/$defs/collaboration" },
+    "visibility": { "type": "boolean", "default": true },
+    "suppressed": { "type": "boolean", "default": false },
+    "status": {
+      "type": "string",
+      "enum": ["under_defined", "fully_defined", "over_defined", "invalid"]
+    },
+    "dofRemaining": { "type": "integer", "minimum": 0 },
+    "audit": { "$ref": "#/$defs/audit" }
+  },
+  "$defs": {
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["default_plane", "datum_plane", "planar_face", "sheet", "drawing_view", "free_3d"]
+        },
+        "planeId": { "type": "string" },
+        "faceId": { "type": "string" },
+        "datumId": { "type": "string" }
+      }
+    },
+    "planeRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "enum": ["front", "top", "right", "custom", "xy", "yz", "zx"] },
+        "origin": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "normal": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "xAxis": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+      }
+    },
+    "entityBase": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string" },
+        "construction": { "type": "boolean", "default": false },
+        "fixed": { "type": "boolean", "default": false },
+        "intentTag": {
+          "type": "string",
+          "enum": ["clearance", "bolt_circle", "flow_path", "envelope", "centerline", "keep_out", "interface"]
+        }
+      }
+    },
+    "entity": {
+      "oneOf": [
+        { "$ref": "#/$defs/lineEntity" },
+        { "$ref": "#/$defs/centerlineEntity" },
+        { "$ref": "#/$defs/rectangleEntity" },
+        { "$ref": "#/$defs/circleEntity" },
+        { "$ref": "#/$defs/arcEntity" },
+        { "$ref": "#/$defs/polygonEntity" },
+        { "$ref": "#/$defs/ellipseEntity" },
+        { "$ref": "#/$defs/slotEntity" },
+        { "$ref": "#/$defs/splineEntity" },
+        { "$ref": "#/$defs/pointEntity" },
+        { "$ref": "#/$defs/textEntity" }
+      ]
+    },
+    "lineEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": { "kind": { "const": "line" }, "from": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 }, "to": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 } },
+          "required": ["from", "to"]
+        }
+      ]
+    },
+    "centerlineEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": { "kind": { "const": "centerline" }, "from": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 }, "to": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 } },
+          "required": ["from", "to"]
+        }
+      ]
+    },
+    "rectangleEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "rectangle" },
+            "variant": { "type": "string", "enum": ["corner", "center", "3_point", "3_point_corner", "3_point_center"] },
+            "center": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "widthMm": { "type": "number", "exclusiveMinimum": 0 },
+            "heightMm": { "type": "number", "exclusiveMinimum": 0 },
+            "angleDeg": { "type": "number" }
+          },
+          "required": ["widthMm", "heightMm"]
+        }
+      ]
+    },
+    "circleEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "circle" },
+            "variant": { "type": "string", "enum": ["center_radius", "diameter", "3_point"] },
+            "center": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "radiusMm": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "required": ["radiusMm"]
+        }
+      ]
+    },
+    "arcEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "arc" },
+            "variant": { "type": "string", "enum": ["3_point", "center_start_end", "centerpoint", "tangent"] },
+            "center": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "radiusMm": { "type": "number", "exclusiveMinimum": 0 },
+            "startDeg": { "type": "number" },
+            "endDeg": { "type": "number" },
+            "start": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "end": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "mid": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          }
+        }
+      ]
+    },
+    "polygonEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "polygon" },
+            "center": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "sides": { "type": "integer", "minimum": 3 },
+            "radiusMm": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "required": ["sides", "radiusMm"]
+        }
+      ]
+    },
+    "ellipseEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "ellipse" },
+            "center": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "majorRadiusMm": { "type": "number", "exclusiveMinimum": 0 },
+            "minorRadiusMm": { "type": "number", "exclusiveMinimum": 0 },
+            "angleDeg": { "type": "number" }
+          },
+          "required": ["majorRadiusMm", "minorRadiusMm"]
+        }
+      ]
+    },
+    "slotEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "slot" },
+            "variant": { "type": "string", "enum": ["straight", "arc", "centerpoint"] },
+            "center": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "lengthMm": { "type": "number", "exclusiveMinimum": 0 },
+            "widthMm": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "required": ["lengthMm", "widthMm"]
+        }
+      ]
+    },
+    "splineEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "spline" },
+            "controlPoints": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 },
+              "minItems": 2
+            }
+          },
+          "required": ["controlPoints"]
+        }
+      ]
+    },
+    "pointEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "point" },
+            "position": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 }
+          },
+          "required": ["position"]
+        }
+      ]
+    },
+    "textEntity": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "text" },
+            "position": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "content": { "type": "string" },
+            "heightMm": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "required": ["content"]
+        }
+      ]
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "coincident", "horizontal", "vertical", "parallel", "perpendicular",
+            "tangent", "equal", "fix", "midpoint", "colinear", "symmetric",
+            "on_plane", "pierce", "concentric"
+          ]
+        },
+        "entityIds": { "type": "array", "items": { "type": "string" } },
+        "driving": { "type": "boolean", "default": true }
+      }
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "valueMm"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["linear", "angular", "radial", "diameter", "ordinate"]
+        },
+        "entityIds": { "type": "array", "items": { "type": "string" } },
+        "parameter": {
+          "type": "string",
+          "enum": ["width", "height", "length", "radius", "diameter"]
+        },
+        "valueMm": { "type": "number" },
+        "driving": { "type": "boolean", "default": true },
+        "reference": { "type": "boolean", "default": false }
+      }
+    },
+    "blockDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "entities"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "entities": { "type": "array", "items": { "$ref": "#/$defs/entity" } },
+        "dimensions": { "type": "array", "items": { "$ref": "#/$defs/dimension" } }
+      }
+    },
+    "blockInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "blockDefinitionId", "insertion"],
+      "properties": {
+        "id": { "type": "string" },
+        "blockDefinitionId": { "type": "string" },
+        "insertion": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "angleDeg": { "type": "number" },
+        "scale": { "type": "number", "default": 1 },
+        "linked": { "type": "boolean", "default": true }
+      }
+    },
+    "derivedFrom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceSketchId"],
+      "properties": {
+        "sourceSketchId": { "type": "string" },
+        "transform": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "externalRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceDocument"],
+      "properties": {
+        "id": { "type": "string" },
+        "sourceDocument": { "type": "string" },
+        "dangling": { "type": "boolean", "default": false }
+      }
+    },
+    "collaboration": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "editLock": { "type": "string" },
+        "comments": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "revision": { "type": "integer" },
+        "lastModified": { "type": "string" },
+        "history": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+      }
+    }
+  }
+}

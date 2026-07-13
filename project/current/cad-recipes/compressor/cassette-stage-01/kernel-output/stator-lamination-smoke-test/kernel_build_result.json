@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0",
+  "success": true,
+  "part_id": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET",
+  "part_ir": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\stator-lamination-minimal.geometry-ir.json",
+  "geometry_ir": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\stator-lamination-minimal.geometry-ir.json",
+  "output_directory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test",
+  "step": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\part.step",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\part.stl",
+  "gltf": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\part.gltf",
+  "preview": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\preview.png",
+  "metrics": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\metrics.json",
+  "connection": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\connection.json",
+  "geometry_checks": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\geometry_check_result.json",
+  "geometry_checks_passed": true,
+  "geometry_checks_blocking_passed": true,
+  "mass_kg": 0.3383662581601112,
+  "warnings": [],
+  "errors": [],
+  "artifacts": [
+    {
+      "label": "STEP export",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\part.step",
+      "type": "step"
+    },
+    {
+      "label": "STL export",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\part.stl",
+      "type": "stl"
+    },
+    {
+      "label": "glTF export",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\part.gltf",
+      "type": "gltf"
+    },
+    {
+      "label": "Preview image",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\preview.png",
+      "type": "preview"
+    },
+    {
+      "label": "Geometry metrics",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\metrics.json",
+      "type": "metrics"
+    },
+    {
+      "label": "Connection IR",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\connection.json",
+      "type": "connection"
+    },
+    {
+      "label": "Geometry check result",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\geometry_check_result.json",
+      "type": "geometry_checks"
+    }
+  ],
+  "generated_at": "2026-07-12T23:18:05.753651+00:00",
+  "timings_ms": {
+    "backend_build": 11623.632,
+    "tessellate": 1321.355,
+    "checks": 0.011,
+    "topology_export": 10.301,
+    "total": 11655.232
+  }
+}

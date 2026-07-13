@@ -1,0 +1,64 @@
+name: Modeling Studio Tests
+
+on:
+  pull_request:
+    paths:
+      - "apps/electron-ui/**"
+      - "geometry-kernels/**"
+      - ".github/workflows/modeling-studio-tests.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/electron-ui/**"
+      - "geometry-kernels/**"
+
+jobs:
+  functional-ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/electron-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/electron-ui/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run functional Playwright suite
+        run: npm run test:ui
+
+  perf-gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/electron-ui
+    env:
+      CI: "true"
+      PERF_CI_MULTIPLIER: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/electron-ui/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python geometry kernel deps
+        run: pip install -r ../../geometry-kernels/requirements.txt
+      - name: Install dependencies
+        run: npm ci
+      - name: Run perf Playwright gate
+        run: npm run test:perf
+      - name: Upload perf report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-report
+          path: apps/electron-ui/perf-report.json
+          if-no-files-found: warn

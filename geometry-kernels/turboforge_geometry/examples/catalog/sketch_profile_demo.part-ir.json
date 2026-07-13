@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "sketch_profile_demo",
+  "backend": "build123d",
+  "units": { "length": "mm", "angle": "deg" },
+  "coordinateSystem": {
+    "origin": "machine_center",
+    "sketchPlane": "front_xy",
+    "extrudeAxis": "z_axial"
+  },
+  "material": { "name": "Steel", "densityKgM3": 7850 },
+  "sketches": [
+    {
+      "id": "profile_main",
+      "name": "Main Profile",
+      "sketchType": "2d",
+      "support": { "kind": "default_plane", "planeId": "front_plane" },
+      "plane": { "kind": "front" },
+      "entities": [
+        {
+          "id": "rect_1",
+          "kind": "rectangle",
+          "variant": "center",
+          "center": [0, 0],
+          "widthMm": 40,
+          "heightMm": 20
+        },
+        {
+          "id": "circle_1",
+          "kind": "circle",
+          "center": [0, 0],
+          "radiusMm": 8
+        }
+      ],
+      "dimensions": [
+        { "id": "dim_w", "kind": "linear", "entityIds": ["rect_1"], "valueMm": 40, "driving": true },
+        { "id": "dim_h", "kind": "linear", "entityIds": ["rect_1", "rect_1"], "valueMm": 20, "driving": true }
+      ],
+      "status": "fully_defined",
+      "dofRemaining": 0
+    }
+  ],
+  "operations": [
+    {
+      "id": "extrude_1",
+      "op": "sketch_extrude",
+      "profile": "profile_main",
+      "depthMm": 10
+    }
+  ]
+}

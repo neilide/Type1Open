@@ -4,6 +4,12 @@ from pathlib import Path
 from typing import Any
 
 from ..polar import GeometryMetrics, polar_xy
+from .connection_checks import (
+    connection_diameter_range,
+    connection_present,
+    min_wall_thickness,
+    no_self_intersection,
+)
 from .mesh_probe import SolidProbe
 from .section_replay import SectionSolidProbe
 from .models import CheckOutcome
@@ -128,6 +134,10 @@ def run_check(context: CheckContext, check: dict[str, Any]) -> CheckOutcome:
         "golden_mass": _golden_mass,
         "polar_point_in_solid": _polar_point_in_solid,
         "polar_point_not_in_solid": _polar_point_not_in_solid,
+        "connection_present": connection_present,
+        "connection_diameter_range": connection_diameter_range,
+        "no_self_intersection": no_self_intersection,
+        "min_wall_thickness": min_wall_thickness,
     }
     handler = handlers.get(kind)
     if handler is None:

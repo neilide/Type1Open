@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-07-12T21:24:43.727075+00:00",
+  "partId": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET",
+  "passed": false,
+  "blockingPassed": true,
+  "summary": {
+    "total": 7,
+    "passed": 6,
+    "failed": 0,
+    "warnings": 1,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "id": "baseline_step_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "step artifact present.",
+      "details": {
+        "artifact": "step",
+        "path": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\part.step"
+      }
+    },
+    {
+      "id": "baseline_stl_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "stl artifact present.",
+      "details": {
+        "artifact": "stl",
+        "path": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\part.stl"
+      }
+    },
+    {
+      "id": "baseline_metrics_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "metrics artifact present.",
+      "details": {
+        "artifact": "metrics",
+        "path": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test\\metrics.json"
+      }
+    },
+    {
+      "id": "baseline_mass_positive",
+      "kind": "mass_positive",
+      "severity": "error",
+      "passed": true,
+      "message": "Mass is positive.",
+      "details": {
+        "massKg": 0.3383662581601112
+      }
+    },
+    {
+      "id": "validation_expected_slot_count",
+      "kind": "metric_equals",
+      "severity": "error",
+      "passed": true,
+      "message": "slotCount equals expected value 36.",
+      "details": {
+        "metric": "slotCount",
+        "actual": 36,
+        "expected": 36
+      }
+    },
+    {
+      "id": "validation_bounding_box",
+      "kind": "bounding_box_within",
+      "severity": "error",
+      "passed": true,
+      "message": "Bounding box within expected envelope.",
+      "details": {
+        "actual": {
+          "xMin": -250.0,
+          "xMax": 250.0,
+          "yMin": -249.92230224609375,
+          "yMax": 249.92230224609375,
+          "zMin": -0.17499999701976776,
+          "zMax": 0.17499999701976776
+        },
+        "expected": {
+          "xMin": -250,
+          "xMax": 250,
+          "yMin": -250,
+          "yMax": 250,
+          "zMin": -0.2,
+          "zMax": 0.2
+        },
+        "toleranceMm": 1.0,
+        "violations": []
+      }
+    },
+    {
+      "id": "validation_golden_mass",
+      "kind": "golden_mass",
+      "severity": "warning",
+      "passed": false,
+      "message": "Mass differs from validationHints.goldenMassKg beyond tolerance.",
+      "details": {
+        "actual": 0.3383662581601112,
+        "expected": 0.047,
+        "deltaFraction": 6.199282088513004,
+        "toleranceFraction": 0.35
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "validation_golden_mass: Mass differs from validationHints.goldenMassKg beyond tolerance."
+  ],
+  "geometryIr": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\stator-lamination-minimal.geometry-ir.json",
+  "outputDirectory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\stator-lamination-smoke-test"
+}

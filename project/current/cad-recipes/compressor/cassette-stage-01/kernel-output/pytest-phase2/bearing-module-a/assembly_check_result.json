@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "assemblyId": "BEARING_MODULE_A",
+  "passed": true,
+  "blockingPassed": true,
+  "checks": [
+    {
+      "id": "all_mates_satisfied",
+      "kind": "all_mates_satisfied",
+      "passed": true,
+      "message": "Mate residuals within tolerance."
+    }
+  ]
+}

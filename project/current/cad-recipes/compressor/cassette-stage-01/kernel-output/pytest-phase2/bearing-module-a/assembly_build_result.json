@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "success": true,
+  "assembly_id": "BEARING_MODULE_A",
+  "assembly_ir": "C:\\Software Dev\\AutoWorks\\geometry-kernels\\turboforge_geometry\\examples\\catalog\\bearing_module_a.assembly-ir.json",
+  "output_directory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\bearing-module-a",
+  "mate_solve_result": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\bearing-module-a\\mate_solve_result.json",
+  "assembly_metrics": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\bearing-module-a\\assembly_metrics.json",
+  "assembly_checks": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\bearing-module-a\\assembly_check_result.json",
+  "generated_at": "2026-07-08T10:24:57.791337+00:00"
+}

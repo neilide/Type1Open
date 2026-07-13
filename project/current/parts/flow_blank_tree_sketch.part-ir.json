@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "flow_blank_tree_sketch",
+  "backend": "build123d",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "coordinateSystem": {
+    "origin": "machine_center",
+    "sketchPlane": "front_xy",
+    "extrudeAxis": "z_axial"
+  },
+  "material": {
+    "name": "Steel",
+    "densityKgM3": 7850
+  },
+  "sketches": [
+    {
+      "id": "sketch_1783900329525",
+      "name": "Sketch1783900329525",
+      "sketchType": "2d",
+      "support": {
+        "kind": "default_plane",
+        "planeId": "front_plane"
+      },
+      "plane": {
+        "kind": "front"
+      },
+      "entities": [],
+      "relations": [],
+      "dimensions": [],
+      "visibility": true,
+      "suppressed": false,
+      "status": "under_defined",
+      "dofRemaining": 0,
+      "afterFeatureId": null
+    }
+  ],
+  "bodies": [],
+  "operations": []
+}

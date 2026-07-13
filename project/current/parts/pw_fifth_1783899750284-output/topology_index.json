@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "2.0",
+  "partId": "pw_fifth_1783899750284",
+  "generatedAt": "2026-07-12T23:42:31.058131+00:00",
+  "faces": [
+    {
+      "id": "face_0",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "centroid": [
+        26.45845387208291,
+        25.882392666791343,
+        62.0
+      ],
+      "triangleRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "face_1",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "centroid": [
+        -15.54094612791709,
+        76.74399266679136,
+        62.0
+      ],
+      "triangleRange": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "face_2",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "centroid": [
+        68.45785387208291,
+        76.74399266679134,
+        62.0
+      ],
+      "triangleRange": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "face_3",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "centroid": [
+        28.67655471481151,
+        79.80886212806254,
+        57.0
+      ],
+      "triangleRange": [
+        8,
+        132
+      ]
+    },
+    {
+      "id": "face_4",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "centroid": [
+        0.06435387208291199,
+        25.8256622723812,
+        57.0
+      ],
+      "triangleRange": [
+        132,
+        137
+      ]
+    },
+    {
+      "id": "face_5",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "centroid": [
+        26.458453872082913,
+        76.74399266679134,
+        67.0
+      ],
+      "triangleRange": [
+        137,
+        139
+      ]
+    },
+    {
+      "id": "face_6",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "centroid": [
+        26.458453872082902,
+        127.60559266679137,
+        62.0
+      ],
+      "triangleRange": [
+        139,
+        141
+      ]
+    },
+    {
+      "id": "face_7",
+      "kind": "cylindrical",
+      "geomType": "GeomType.CYLINDER",
+      "bodyId": "body_main",
+      "normal": [
+        -1.0,
+        1.2246467991473532e-16,
+        -0.0
+      ],
+      "centroid": [
+        -14.460512645720273,
+        40.265492666791346,
+        52.0
+      ],
+      "triangleRange": [
+        141,
+        394
+      ]
+    },
+    {
+      "id": "face_8",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "centroid": [
+        -1.7647341837778008,
+        -1.8151744168369695,
+        47.0
+      ],
+      "triangleRange": [
+        394,
+        664
+      ]
+    },
+    {
+      "id": "face_9",
+      "kind": "cylindrical",
+      "geomType": "GeomType.CYLINDER",
+      "bodyId": "body_main",
+      "normal": [
+        -1.0,
+        1.2246467991473532e-16,
+        -0.0
+      ],
+      "centroid": [
+        -64.54134667174763,
+        0.25890000000000796,
+        23.5
+      ],
+      "triangleRange": [
+        664,
+        916
+      ]
+    },
+    {
+      "id": "face_10",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "centroid": [
+        17.873847473144533,
+        -38.95263556925457,
+        42.0
+      ],
+      "triangleRange": [
+        916,
+        918
+      ]
+    },
+    {
+      "id": "face_11",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "centroid": [
+        3.809897473144531,
+        -27.58588556925456,
+        42.0
+      ],
+      "triangleRange": [
+        918,
+        920
+      ]
+    },
+    {
+      "id": "face_12",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "centroid": [
+        31.93779747314454,
+        -27.58588556925456,
+        42.0
+      ],
+      "triangleRange": [
+        920,
+        922
+      ]
+    },
+    {
+      "id": "face_13",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "centroid": [
+        17.873847473144533,
+        -16.219135569254558,
+        42.0
+      ],
+      "triangleRange": [
+        922,
+        924
+      ]
+    },
+    {
+      "id": "face_14",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "centroid": [
+        -13.52930252685547,
+        -3.503735569254559,
+        42.0
+      ],
+      "triangleRange": [
+        924,
+        926
+      ]
+    },
+    {
+      "id": "face_15",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "centroid": [
+        -28.55660252685547,
+        9.211664430745442,
+        42.0
+      ],
+      "triangleRange": [
+        926,
+        928
+      ]
+    },
+    {
+      "id": "face_16",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "centroid": [
+        1.4979974731445296,
+        9.211664430745442,
+        42.0
+      ],
+      "triangleRange": [
+        928,
+        930
+      ]
+    },
+    {
+      "id": "face_17",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "centroid": [
+        -13.52930252685547,
+        21.927064430745443,
+        42.0
+      ],
+      "triangleRange": [
+        930,
+        932
+      ]
+    },
+    {
+      "id": "face_18",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "centroid": [
+        29.240647473144534,
+        -2.34773556925456,
+        42.0
+      ],
+      "triangleRange": [
+        932,
+        934
+      ]
+    },
+    {
+      "id": "face_19",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "centroid": [
+        14.598697473144533,
+        9.211714430745442,
+        42.0
+      ],
+      "triangleRange": [
+        934,
+        936
+      ]
+    },
+    {
+      "id": "face_20",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "centroid": [
+        43.882597473144536,
+        9.211714430745442,
+        42.0
+      ],
+      "triangleRange": [
+        936,
+        938
+      ]
+    },
+    {
+      "id": "face_21",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "centroid": [
+        29.240647473144534,
+        20.771164430745443,
+        42.0
+      ],
+      "triangleRange": [
+        938,
+        940
+      ]
+    },
+    {
+      "id": "face_22",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "centroid": [
+        0.19270000000001422,
+        0.2588999999999979,
+        0.0
+      ],
+      "triangleRange": [
+        940,
+        1064
+      ]
+    },
+    {
+      "id": "face_23",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "centroid": [
+        17.873847473144536,
+        -27.58588556925456,
+        37.0
+      ],
+      "triangleRange": [
+        1064,
+        1066
+      ]
+    },
+    {
+      "id": "face_24",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "centroid": [
+        -13.52930252685547,
+        9.211664430745442,
+        37.0
+      ],
+      "triangleRange": [
+        1066,
+        1068
+      ]
+    },
+    {
+      "id": "face_25",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "centroid": [
+        29.240647473144534,
+        9.211714430745442,
+        37.0
+      ],
+      "triangleRange": [
+        1068,
+        1070
+      ]
+    }
+  ],
+  "edges": [],
+  "vertices": [],
+  "bodies": [
+    {
+      "id": "body_main",
+      "name": "Solid Body1",
+      "kind": "solid",
+      "visibility": true
+    }
+  ],
+  "danglingRefs": [],
+  "triangleCount": 1070
+}

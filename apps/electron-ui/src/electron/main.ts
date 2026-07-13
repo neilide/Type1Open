@@ -103,7 +103,8 @@ async function createWindow(): Promise<void> {
   });
 
   if (process.env.VITE_DEV_SERVER_URL) {
-    await mainWindow.loadURL(process.env.VITE_DEV_SERVER_URL);
+    const base = process.env.VITE_DEV_SERVER_URL.replace(/\/$/, "");
+    await mainWindow.loadURL(`${base}/studio/part?artifactRoot=project%2Fcurrent%2Fparts%2Fnew_part-output&ir=project%2Fcurrent%2Fparts%2Fnew_part.part-ir.json`);
   } else {
     await mainWindow.loadFile(path.join(appRoot, "dist", "index.html"));
   }

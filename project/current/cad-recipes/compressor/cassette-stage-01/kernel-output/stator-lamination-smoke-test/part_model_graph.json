@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    "lamination_annulus",
+    "stator_slot_seed",
+    "stator_slot_pattern"
+  ],
+  "parents": {
+    "lamination_annulus": [],
+    "stator_slot_seed": [],
+    "stator_slot_pattern": [
+      "stator_slot_seed"
+    ]
+  },
+  "children": {
+    "lamination_annulus": [],
+    "stator_slot_seed": [
+      "stator_slot_pattern"
+    ],
+    "stator_slot_pattern": []
+  }
+}

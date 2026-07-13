@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "BRACKET_SHEET_BASE",
+  "generatedAt": "2026-07-08T10:24:56.932710+00:00",
+  "massKg": 0.038592,
+  "volumeMm3": 14400.0,
+  "boundingBoxMm": {
+    "xMin": -60.0,
+    "xMax": 60.0,
+    "yMin": -40.0,
+    "yMax": 40.0,
+    "zMin": 0.0,
+    "zMax": 1.5
+  },
+  "warnings": []
+}

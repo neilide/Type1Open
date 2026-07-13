@@ -1,0 +1,30 @@
+{
+  "nodes": [
+    "extrude_1",
+    "feature_2"
+  ],
+  "parents": {
+    "extrude_1": [
+      "profile_main",
+      "profile_main",
+      "profile_main"
+    ],
+    "feature_2": [
+      "profile_main",
+      "profile_main",
+      "profile_main"
+    ]
+  },
+  "children": {
+    "extrude_1": [],
+    "profile_main": [
+      "extrude_1",
+      "extrude_1",
+      "extrude_1",
+      "feature_2",
+      "feature_2",
+      "feature_2"
+    ],
+    "feature_2": []
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turboforge.local/schemas/connection-ir.schema.json",
+  "title": "TurboForge Connection IR",
+  "description": "First-class connection ports for assembly mating without face IDs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "partRef", "connections"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "partRef": { "type": "string", "minLength": 1 },
+    "generatedAt": { "type": "string" },
+    "connections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/connection" }
+    }
+  },
+  "$defs": {
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin", "direction"],
+      "properties": {
+        "origin": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        },
+        "direction": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["cylindrical", "planar", "point", "line"]
+        },
+        "role": { "type": "string" },
+        "axis": { "$ref": "#/$defs/axis" },
+        "origin": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        },
+        "normal": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        },
+        "direction": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        },
+        "diameterMm": { "type": "number", "exclusiveMinimum": 0 },
+        "lengthMm": { "type": "number", "minimum": 0 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "derivedFrom": { "type": "object", "additionalProperties": true },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

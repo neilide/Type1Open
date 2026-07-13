@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0",
+  "success": true,
+  "part_id": "new_part",
+  "part_ir": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part.part-ir.json",
+  "geometry_ir": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part.part-ir.json",
+  "output_directory": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output",
+  "step": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\part.step",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\part.stl",
+  "gltf": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\part.gltf",
+  "preview": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\preview.png",
+  "metrics": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\metrics.json",
+  "connection": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\connection.json",
+  "geometry_checks": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\geometry_check_result.json",
+  "geometry_checks_passed": true,
+  "geometry_checks_blocking_passed": true,
+  "mass_kg": 5.464640019628899,
+  "warnings": [],
+  "errors": [],
+  "artifacts": [
+    {
+      "label": "STEP export",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\part.step",
+      "type": "step"
+    },
+    {
+      "label": "STL export",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\part.stl",
+      "type": "stl"
+    },
+    {
+      "label": "glTF export",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\part.gltf",
+      "type": "gltf"
+    },
+    {
+      "label": "Preview image",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\preview.png",
+      "type": "preview"
+    },
+    {
+      "label": "Geometry metrics",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\metrics.json",
+      "type": "metrics"
+    },
+    {
+      "label": "Connection IR",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\connection.json",
+      "type": "connection"
+    },
+    {
+      "label": "Geometry check result",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\geometry_check_result.json",
+      "type": "geometry_checks"
+    }
+  ],
+  "generated_at": "2026-07-13T09:57:14.247650+00:00",
+  "timings_ms": {
+    "backend_build": 223.408,
+    "tessellate": 127.15,
+    "checks": 0.013,
+    "topology_export": 1.242,
+    "total": 261.099
+  }
+}

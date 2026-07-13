@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "BRACKET_SHEET_BASE",
+  "backend": "build123d",
+  "units": { "length": "mm", "angle": "deg" },
+  "coordinateSystem": {
+    "origin": "machine_center",
+    "sketchPlane": "front_xy",
+    "extrudeAxis": "z_axial"
+  },
+  "material": { "name": "5052-H32", "densityKgM3": 2680.0 },
+  "sheetMetal": {
+    "thicknessMm": 1.5,
+    "kFactor": 0.44,
+    "bendRadiusMm": 1.0,
+    "relief": "rectangular"
+  },
+  "sketches": [
+    {
+      "id": "sketch:base",
+      "plane": { "kind": "datum_plane", "ref": "plane:front" },
+      "entities": [
+        {
+          "kind": "rectangle",
+          "center": [0, 0],
+          "widthMm": 120,
+          "heightMm": 80
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op": "sheet_base_flange",
+      "id": "base_flange",
+      "profileRef": "sketch:base",
+      "widthMm": 120,
+      "heightMm": 80
+    },
+    {
+      "op": "sheet_unfold",
+      "id": "flat_pattern"
+    }
+  ],
+  "geometryChecks": [
+    { "id": "mass_positive", "kind": "mass_positive" }
+  ]
+}

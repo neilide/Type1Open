@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-07-08T10:24:07.073703+00:00",
+  "partId": "SHAFT_DEMO_JOURNAL",
+  "passed": false,
+  "blockingPassed": false,
+  "summary": {
+    "total": 6,
+    "passed": 3,
+    "failed": 3,
+    "warnings": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "id": "mass_positive",
+      "kind": "mass_positive",
+      "severity": "error",
+      "passed": false,
+      "message": "Geometry check 'mass_positive' failed.",
+      "details": {
+        "massKg": 0.0
+      }
+    },
+    {
+      "id": "baseline_step_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "step artifact present.",
+      "details": {
+        "artifact": "step",
+        "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\part.step"
+      }
+    },
+    {
+      "id": "baseline_stl_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "stl artifact present.",
+      "details": {
+        "artifact": "stl",
+        "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\part.stl"
+      }
+    },
+    {
+      "id": "baseline_metrics_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "metrics artifact present.",
+      "details": {
+        "artifact": "metrics",
+        "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\metrics.json"
+      }
+    },
+    {
+      "id": "baseline_mass_positive",
+      "kind": "mass_positive",
+      "severity": "error",
+      "passed": false,
+      "message": "Computed mass must be greater than zero.",
+      "details": {
+        "massKg": 0.0
+      }
+    },
+    {
+      "id": "validation_bounding_box",
+      "kind": "bounding_box_within",
+      "severity": "error",
+      "passed": false,
+      "message": "Bounding box must stay within validationHints.boundingBoxMm.",
+      "details": {
+        "actual": {
+          "xMin": -107.70101928710938,
+          "xMax": 107.70101928710938,
+          "yMin": 0.0,
+          "yMax": 0.0,
+          "zMin": -107.68501281738281,
+          "zMax": 107.68501281738281
+        },
+        "expected": {
+          "xMin": -45,
+          "xMax": 45,
+          "yMin": -45,
+          "yMax": 45,
+          "zMin": -110,
+          "zMax": 110
+        },
+        "toleranceMm": 1.0,
+        "violations": [
+          "xMin: -107.701 < -46.000",
+          "xMax: 107.701 > 46.000"
+        ]
+      }
+    }
+  ],
+  "errors": [
+    "mass_positive: Geometry check 'mass_positive' failed.",
+    "baseline_mass_positive: Computed mass must be greater than zero.",
+    "validation_bounding_box: Bounding box must stay within validationHints.boundingBoxMm."
+  ],
+  "warnings": [],
+  "geometryIr": "C:\\Software Dev\\AutoWorks\\geometry-kernels\\turboforge_geometry\\examples\\catalog\\shaft_revolve.part-ir.json",
+  "outputDirectory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2"
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-07-07T23:21:14.368185+00:00",
+  "partId": "SHAFT_DEMO_JOURNAL",
+  "passed": true,
+  "blockingPassed": true,
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "warnings": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "id": "mass_positive",
+      "kind": "mass_positive",
+      "severity": "error",
+      "passed": true,
+      "message": "Mass is positive.",
+      "details": {
+        "massKg": 10.048
+      }
+    },
+    {
+      "id": "baseline_step_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "step artifact present.",
+      "details": {
+        "artifact": "step",
+        "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\part.step"
+      }
+    },
+    {
+      "id": "baseline_stl_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "stl artifact present.",
+      "details": {
+        "artifact": "stl",
+        "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\part.stl"
+      }
+    },
+    {
+      "id": "baseline_metrics_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "metrics artifact present.",
+      "details": {
+        "artifact": "metrics",
+        "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\metrics.json"
+      }
+    },
+    {
+      "id": "baseline_mass_positive",
+      "kind": "mass_positive",
+      "severity": "error",
+      "passed": true,
+      "message": "Mass is positive.",
+      "details": {
+        "massKg": 10.048
+      }
+    },
+    {
+      "id": "validation_bounding_box",
+      "kind": "bounding_box_within",
+      "severity": "error",
+      "passed": true,
+      "message": "Bounding box within expected envelope.",
+      "details": {
+        "actual": {
+          "xMin": -40.0,
+          "xMax": 40.0,
+          "yMin": -40.0,
+          "yMax": 40.0,
+          "zMin": -100.0,
+          "zMax": 100.0
+        },
+        "expected": {
+          "xMin": -45,
+          "xMax": 45,
+          "yMin": -45,
+          "yMax": 45,
+          "zMin": -110,
+          "zMax": 110
+        },
+        "toleranceMm": 1.0,
+        "violations": []
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "geometryIr": "C:\\Software Dev\\AutoWorks\\geometry-kernels\\turboforge_geometry\\examples\\catalog\\shaft_revolve.part-ir.json",
+  "outputDirectory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo"
+}

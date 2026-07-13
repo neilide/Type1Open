@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turboforge.local/schemas/topology-ir.schema.json",
+  "title": "TurboForge Topology Index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "partId", "faces"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "partId": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "faces": { "type": "array", "items": { "$ref": "#/$defs/face" } },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } },
+    "vertices": { "type": "array", "items": { "$ref": "#/$defs/vertex" } },
+    "danglingRefs": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "face": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "type": "string", "enum": ["planar", "cylindrical", "conical", "spherical", "other"] },
+        "featureId": { "type": "string" },
+        "bodyId": { "type": "string" },
+        "normal": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "centroid": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "areaMm2": { "type": "number" }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "featureId": { "type": "string" },
+        "bodyId": { "type": "string" },
+        "lengthMm": { "type": "number" }
+      }
+    },
+    "vertex": {
+      "type": "object",
+      "required": ["id", "position"],
+      "properties": {
+        "id": { "type": "string" },
+        "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+      }
+    }
+  }
+}

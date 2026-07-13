@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "2.0",
+  "partId": "pw_persist_1783900320962",
+  "generatedAt": "2026-07-12T23:52:02.184660+00:00",
+  "faces": [
+    {
+      "id": "face_0",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "centroid": [
+        -3.2612801348363973e-16,
+        -6.0,
+        -10.0
+      ],
+      "triangleRange": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "face_1",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "centroid": [
+        15.0,
+        -5.999999999999999,
+        -1.387778780781446e-17
+      ],
+      "triangleRange": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "face_2",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "centroid": [
+        3.2612801348363973e-16,
+        -6.0,
+        10.0
+      ],
+      "triangleRange": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "face_3",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "centroid": [
+        -1.8041124150158794e-16,
+        -12.0,
+        3.552713678800501e-16
+      ],
+      "triangleRange": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "face_4",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "centroid": [
+        -15.0,
+        -5.999999999999999,
+        1.387778780781446e-17
+      ],
+      "triangleRange": [
+        8,
+        10
+      ]
+    },
+    {
+      "id": "face_5",
+      "kind": "planar",
+      "geomType": "GeomType.PLANE",
+      "bodyId": "body_main",
+      "normal": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "centroid": [
+        -1.8041124150158794e-16,
+        0.0,
+        3.552713678800501e-16
+      ],
+      "triangleRange": [
+        10,
+        12
+      ]
+    }
+  ],
+  "edges": [],
+  "vertices": [],
+  "bodies": [
+    {
+      "id": "body_main",
+      "name": "Solid Body1",
+      "kind": "solid"
+    }
+  ],
+  "danglingRefs": [],
+  "triangleCount": 12
+}

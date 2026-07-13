@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "partRef": "SHAFT_DEMO_JOURNAL",
+  "generatedAt": "2026-07-07T23:21:14.363738+00:00",
+  "connections": [
+    {
+      "id": "journal_a",
+      "kind": "cylindrical",
+      "confidence": 1.0,
+      "derivedFrom": {
+        "method": "declared"
+      },
+      "evidence": [
+        "part_ir.connectionDeclarations"
+      ],
+      "role": "bearing_journal",
+      "diameterMm": 80.0,
+      "axis": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

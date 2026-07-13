@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "pw_persist_1783899365601",
+  "generatedAt": "2026-07-12T23:36:07.054486+00:00",
+  "massKg": 0.05652,
+  "volumeMm3": 7200.0,
+  "boundingBoxMm": {
+    "xMin": -15.0,
+    "xMax": 15.0,
+    "yMin": -12.0,
+    "yMax": 0.0,
+    "zMin": -10.0,
+    "zMax": 10.0
+  },
+  "warnings": []
+}

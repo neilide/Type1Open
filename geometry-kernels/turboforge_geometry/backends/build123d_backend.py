@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import json
 import math
+import os
+import time
 from pathlib import Path
 from typing import Any
 
@@ -8,38 +11,59 @@ import trimesh
 
 from build123d import (
     BuildPart,
-    BuildSketch,
-    Circle,
     Compound,
     Location,
-    Mode,
-    Plane,
-    Polygon,
     copy,
     export_step,
     export_stl,
-    extrude,
 )
 
-from ..polar import BoundingBoxMm, GeometryMetrics, resolve_profile_points
+from ..brep_viewport_mesh import ViewportMeshExport, export_viewport_gltf
+from ..connections.extract import extract_connections
+from ..plugins.ops.context import BuildContext
+from ..plugins.ops import get_handler
+from ..polar import BoundingBoxMm, GeometryMetrics
 
 
 class Build123dBackend:
     name = "build123d"
 
-    def build(self, document: dict[str, Any], output_dir: Path) -> tuple[Any, GeometryMetrics, list[str]]:
+    @staticmethod
+    def _build_profile() -> str:
+        return os.environ.get("TURBOFORGE_BUILD_PROFILE", "full")
+
+    @staticmethod
+    def _studio_profile() -> bool:
+        return Build123dBackend._build_profile() == "studio"
+
+    def build(
+        self, document: dict[str, Any], output_dir: Path
+    ) -> tuple[Any, GeometryMetrics, list[str], ViewportMeshExport | None]:
         warnings: list[str] = []
-        density = document["material"]["densityKgM3"]
+        studio = self._studio_profile()
+        density = float((document.get("material") or {}).get("densityKgM3", 7850.0))
         thickness_mm = self._resolve_thickness(document)
         slot_count = self._resolve_slot_count(document)
         stack_operation = self._find_stack_operation(document)
 
+        ctx = BuildContext(
+            document=document,
+            thickness_mm=thickness_mm,
+            output_dir=output_dir,
+            pattern_targets={
+                operation["targetOpId"]
+                for operation in document.get("operations") or []
+                if operation.get("op") == "circular_pattern"
+            },
+        )
+
         with BuildPart() as part:
-            self._apply_geometry_operations(document, thickness_mm)
+            self._apply_geometry_operations(ctx)
 
         sheet_solid = part.part
         sheet_stl_path = output_dir / "part-sheet.stl"
-        export_stl(sheet_solid, str(sheet_stl_path))
+        if not studio:
+            export_stl(sheet_solid, str(sheet_stl_path))
 
         if stack_operation is not None:
             solid = self._apply_lamination_stack(
@@ -54,13 +78,38 @@ class Build123dBackend:
 
         step_path = output_dir / "part.step"
         stl_path = output_dir / "part.stl"
-        export_step(solid, str(step_path))
+        gltf_path = output_dir / "part.gltf"
+        if not studio:
+            export_step(solid, str(step_path))
         export_stl(solid, str(stl_path))
+        tessellate_started = time.perf_counter()
+        viewport_export = self._export_gltf(
+            solid,
+            stl_path,
+            gltf_path,
+            warnings,
+            linear_deflection=1.0 if studio else 0.25,
+            angular_deflection=0.35 if studio else 0.12,
+        )
+        phase_timings = {"tessellate": (time.perf_counter() - tessellate_started) * 1000.0}
+        (output_dir / "kernel_phase_timings.json").write_text(
+            json.dumps(phase_timings, indent=2),
+            encoding="utf-8",
+        )
 
         preview_path = output_dir / "preview.png"
-        preview_written = self._write_preview(stl_path, preview_path)
-        if not preview_written:
-            warnings.append("Preview PNG was not generated; STL export remains available.")
+        if not studio:
+            preview_written = self._write_preview(stl_path, preview_path)
+            if not preview_written:
+                warnings.append("Preview PNG was not generated; STL export remains available.")
+
+        if not studio:
+            extract_connections(document, output_dir)
+
+        if not studio:
+            from ..sheet_metal.runner_hooks import maybe_export_sheet_metal_artifacts
+
+            maybe_export_sheet_metal_artifacts(document, output_dir)
 
         metrics = self._compute_metrics(
             stl_path,
@@ -70,46 +119,58 @@ class Build123dBackend:
             warnings,
             stack_sheet_count=stack_sheet_count,
         )
-        return solid, metrics, warnings
+        return solid, metrics, warnings, viewport_export
 
-    def _apply_geometry_operations(self, document: dict[str, Any], thickness_mm: float) -> None:
-        pattern_targets = {
-            operation["targetOpId"]
-            for operation in document["operations"]
-            if operation["op"] == "circular_pattern"
-        }
-        for operation in document["operations"]:
-            op = operation["op"]
+    def _apply_geometry_operations(self, ctx: BuildContext) -> None:
+        for operation in ctx.operations:
+            op = operation.get("op")
             if op == "lamination_axial_stack":
                 continue
-            if op == "annulus_extrude":
-                self._annulus_extrude(operation, thickness_mm)
-            elif op == "polar_profile_cut":
-                if operation["id"] in pattern_targets:
-                    continue
-                self._polar_profile_cut(operation, thickness_mm, count=1)
-            elif op == "circular_pattern":
-                target = self._find_operation(document, operation["targetOpId"])
-                if target["op"] != "polar_profile_cut":
-                    raise ValueError("circular_pattern target must be polar_profile_cut.")
-                self._polar_profile_cut(
-                    target,
-                    thickness_mm,
-                    count=operation["count"],
-                    full_angle_deg=operation["fullAngleDeg"],
-                )
-            else:
+            if operation.get("suppressed"):
+                continue
+            if op == "polar_profile_cut" and operation["id"] in ctx.pattern_targets:
+                continue
+            handler = get_handler(str(op))
+            if handler is None:
                 raise ValueError(f"Unsupported operation: {op}")
+            handler(operation, ctx)
+
+    @staticmethod
+    def _export_gltf(
+        solid: Any,
+        stl_path: Path,
+        gltf_path: Path,
+        warnings: list[str],
+        *,
+        linear_deflection: float = 0.25,
+        angular_deflection: float = 0.12,
+    ) -> ViewportMeshExport | None:
+        try:
+            return export_viewport_gltf(
+                solid,
+                gltf_path,
+                linear_deflection=linear_deflection,
+                angular_deflection=angular_deflection,
+            )
+        except Exception as exc:
+            warnings.append(f"BRep glTF export failed; falling back to STL mesh: {exc}")
+            try:
+                mesh = trimesh.load(stl_path, force="mesh")
+                if mesh is not None:
+                    mesh.export(gltf_path)
+            except Exception as fallback_exc:
+                warnings.append(f"glTF export failed: {fallback_exc}")
+        return None
 
     @staticmethod
     def _find_stack_operation(document: dict[str, Any]) -> dict[str, Any] | None:
         stack_operations = [
-            operation for operation in document["operations"] if operation["op"] == "lamination_axial_stack"
+            operation for operation in document.get("operations") or [] if operation.get("op") == "lamination_axial_stack"
         ]
         if not stack_operations:
             return None
         if len(stack_operations) > 1:
-            raise ValueError("Geometry IR must include at most one lamination_axial_stack operation.")
+            raise ValueError("Part IR must include at most one lamination_axial_stack operation.")
         return stack_operations[0]
 
     @staticmethod
@@ -156,84 +217,36 @@ class Build123dBackend:
 
     @staticmethod
     def _resolve_thickness(document: dict[str, Any]) -> float:
-        for operation in document["operations"]:
-            if operation["op"] == "annulus_extrude":
+        sheet = document.get("sheetMetal") or {}
+        if sheet.get("thicknessMm") is not None:
+            return float(sheet["thicknessMm"])
+        for operation in document.get("operations") or []:
+            if operation.get("op") == "annulus_extrude":
                 return float(operation["thicknessMm"])
-        raise ValueError("Geometry IR must include annulus_extrude to determine thickness.")
+            if operation.get("op") == "sketch_extrude":
+                return float(operation.get("depthMm", 10))
+            if operation.get("op") == "envelope_block":
+                return float(operation["sizeMm"][2])
+            if operation.get("op") == "sketch_revolve":
+                profile_ref = operation.get("profileRef")
+                for sketch in document.get("sketches") or []:
+                    if sketch.get("id") != profile_ref:
+                        continue
+                    for entity in sketch.get("entities") or []:
+                        if entity.get("kind") == "rectangle":
+                            return float(entity.get("heightMm", 10))
+                return 10.0
+        raise ValueError("Part IR must include a thickness-defining operation.")
 
     @staticmethod
     def _resolve_slot_count(document: dict[str, Any]) -> int | None:
         hints = document.get("validationHints") or {}
         if "expectedSlotCount" in hints:
             return int(hints["expectedSlotCount"])
-        for operation in document["operations"]:
-            if operation["op"] == "circular_pattern":
+        for operation in document.get("operations") or []:
+            if operation.get("op") == "circular_pattern":
                 return int(operation["count"])
         return None
-
-    @staticmethod
-    def _find_operation(document: dict[str, Any], op_id: str) -> dict[str, Any]:
-        for operation in document["operations"]:
-            if operation.get("id") == op_id:
-                return operation
-        raise ValueError(f"Operation id '{op_id}' was not found.")
-
-    @staticmethod
-    def _annulus_extrude(operation: dict[str, Any], thickness_mm: float) -> None:
-        inner_radius = float(operation["innerRadiusMm"])
-        outer_radius = float(operation["outerRadiusMm"])
-        if outer_radius <= inner_radius:
-            raise ValueError("annulus_extrude outerRadiusMm must exceed innerRadiusMm.")
-
-        with BuildSketch(Plane.XY) as sketch:
-            Circle(outer_radius)
-            Circle(inner_radius, mode=Mode.SUBTRACT)
-
-        if operation.get("midPlane", True):
-            extrude(to_extrude=sketch.sketch, amount=thickness_mm / 2.0, both=True)
-        else:
-            extrude(to_extrude=sketch.sketch, amount=thickness_mm)
-
-    @staticmethod
-    def _polar_profile_cut(
-        operation: dict[str, Any],
-        thickness_mm: float,
-        *,
-        count: int,
-        full_angle_deg: float = 360.0,
-    ) -> None:
-        arc_segments = int(operation.get("arcSegments", 8))
-        profile = resolve_profile_points(
-            {**operation, "centerAngleDeg": 0.0},
-            arc_segments=arc_segments,
-        )
-        base_angle_deg = float(operation.get("centerAngleDeg", 0.0))
-        angle_step = full_angle_deg / count if count > 0 else 360.0
-
-        for index in range(count):
-            rotation_deg = base_angle_deg + index * angle_step
-            rotated = Build123dBackend._rotate_points(profile, rotation_deg)
-            with BuildSketch(Plane.XY) as sketch:
-                Polygon(*rotated)
-            if operation.get("throughAll", True):
-                extrude(
-                    to_extrude=sketch.sketch,
-                    amount=thickness_mm * 1.05,
-                    both=True,
-                    mode=Mode.SUBTRACT,
-                )
-            else:
-                extrude(to_extrude=sketch.sketch, amount=thickness_mm, mode=Mode.SUBTRACT)
-
-    @staticmethod
-    def _rotate_points(points: list[tuple[float, float]], angle_deg: float) -> list[tuple[float, float]]:
-        angle_rad = math.radians(angle_deg)
-        sin_a = math.sin(angle_rad)
-        cos_a = math.cos(angle_rad)
-        rotated: list[tuple[float, float]] = []
-        for x, y in points:
-            rotated.append((x * cos_a - y * sin_a, x * sin_a + y * cos_a))
-        return rotated
 
     @staticmethod
     def _write_preview(stl_path: Path, preview_path: Path) -> bool:

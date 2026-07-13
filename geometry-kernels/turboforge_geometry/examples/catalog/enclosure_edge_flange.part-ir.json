@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "ENCLOSURE_EDGE_FLANGE",
+  "backend": "build123d",
+  "units": { "length": "mm", "angle": "deg" },
+  "coordinateSystem": {
+    "origin": "machine_center",
+    "sketchPlane": "front_xy",
+    "extrudeAxis": "z_axial"
+  },
+  "material": { "name": "5052-H32", "densityKgM3": 2680.0 },
+  "sheetMetal": {
+    "thicknessMm": 2.0,
+    "kFactor": 0.44,
+    "bendRadiusMm": 1.5,
+    "relief": "rectangular"
+  },
+  "operations": [
+    {
+      "op": "sheet_base_flange",
+      "id": "base",
+      "widthMm": 200,
+      "heightMm": 150
+    },
+    {
+      "op": "sheet_edge_flange",
+      "id": "side_flange",
+      "edgeRef": "edge:top",
+      "lengthMm": 25,
+      "angleDeg": 90
+    },
+    {
+      "op": "sheet_unfold",
+      "id": "unfold"
+    }
+  ],
+  "geometryChecks": [
+    { "id": "mass_positive", "kind": "mass_positive" }
+  ]
+}

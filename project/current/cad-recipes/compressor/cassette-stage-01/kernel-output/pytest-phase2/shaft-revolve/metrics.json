@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "SHAFT_DEMO_JOURNAL",
+  "generatedAt": "2026-07-08T10:24:51.684238+00:00",
+  "massKg": 7.868689432793573,
+  "volumeMm3": 1002380.8194641495,
+  "boundingBoxMm": {
+    "xMin": -40.0,
+    "xMax": 40.0,
+    "yMin": -39.98756790161133,
+    "yMax": 39.98756790161133,
+    "zMin": -100.0,
+    "zMax": 100.0
+  },
+  "warnings": []
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "success": false,
+  "part_id": "SHAFT_DEMO_JOURNAL",
+  "part_ir": "C:\\Software Dev\\AutoWorks\\geometry-kernels\\turboforge_geometry\\examples\\catalog\\shaft_revolve.part-ir.json",
+  "geometry_ir": "C:\\Software Dev\\AutoWorks\\geometry-kernels\\turboforge_geometry\\examples\\catalog\\shaft_revolve.part-ir.json",
+  "output_directory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2",
+  "step": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\part.step",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\part.stl",
+  "gltf": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\part.gltf",
+  "preview": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\preview.png",
+  "metrics": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\metrics.json",
+  "connection": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\connection.json",
+  "geometry_checks": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\geometry_check_result.json",
+  "geometry_checks_passed": false,
+  "geometry_checks_blocking_passed": false,
+  "mass_kg": 0.0,
+  "warnings": [],
+  "errors": [
+    "mass_positive: Geometry check 'mass_positive' failed.",
+    "baseline_mass_positive: Computed mass must be greater than zero.",
+    "validation_bounding_box: Bounding box must stay within validationHints.boundingBoxMm."
+  ],
+  "artifacts": [
+    {
+      "label": "STEP export",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\part.step",
+      "type": "step"
+    },
+    {
+      "label": "STL export",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\part.stl",
+      "type": "stl"
+    },
+    {
+      "label": "glTF export",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\part.gltf",
+      "type": "gltf"
+    },
+    {
+      "label": "Preview image",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\preview.png",
+      "type": "preview"
+    },
+    {
+      "label": "Geometry metrics",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\metrics.json",
+      "type": "metrics"
+    },
+    {
+      "label": "Connection IR",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\connection.json",
+      "type": "connection"
+    },
+    {
+      "label": "Geometry check result",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\pytest-phase2\\shaft-revolve2\\geometry_check_result.json",
+      "type": "geometry_checks"
+    }
+  ],
+  "generated_at": "2026-07-08T10:24:07.075636+00:00"
+}

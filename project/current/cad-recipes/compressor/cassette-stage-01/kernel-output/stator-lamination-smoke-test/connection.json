@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "partRef": "COMP_STAGE_01_STATOR_FULL_RING_LAMINATION_SHEET",
+  "generatedAt": "2026-07-12T21:24:43.709722+00:00",
+  "connections": [
+    {
+      "id": "lamination_annulus_inner_bore",
+      "kind": "cylindrical",
+      "role": "inner_bore",
+      "axis": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      },
+      "diameterMm": 220.0,
+      "confidence": 0.9,
+      "derivedFrom": {
+        "feature": "lamination_annulus",
+        "method": "op_infer"
+      },
+      "evidence": [
+        "annulus_extrude.innerRadiusMm"
+      ]
+    },
+    {
+      "id": "lamination_annulus_outer_cyl",
+      "kind": "cylindrical",
+      "role": "outer_surface",
+      "axis": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      },
+      "diameterMm": 500.0,
+      "confidence": 0.9,
+      "derivedFrom": {
+        "feature": "lamination_annulus",
+        "method": "op_infer"
+      },
+      "evidence": [
+        "annulus_extrude.outerRadiusMm"
+      ]
+    }
+  ]
+}

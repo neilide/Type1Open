@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "status": "solved",
+  "ground": "housing",
+  "transforms": {
+    "housing": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "shaft": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bearing": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "mates": [
+    {
+      "id": "mate_shaft_housing",
+      "passed": true,
+      "residualMm": 0.0,
+      "message": "Analytical solve."
+    },
+    {
+      "id": "mate_bearing_bore",
+      "passed": true,
+      "residualMm": 0.0,
+      "message": "Analytical solve."
+    }
+  ],
+  "dof": {
+    "remaining": 12,
+    "overConstrained": false
+  },
+  "solver": {
+    "analytical": true,
+    "iterative": true,
+    "softCycles": []
+  }
+}

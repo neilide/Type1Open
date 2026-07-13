@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "assemblyId": "BEARING_MODULE_A",
+  "units": { "length": "mm", "angle": "deg" },
+  "ground": "housing",
+  "components": [
+    {
+      "id": "housing",
+      "fixed": true,
+      "source": { "kind": "catalog_part", "ref": "demo-bearing/housing" }
+    },
+    {
+      "id": "shaft",
+      "source": { "kind": "catalog_part", "ref": "demo-bearing/shaft" }
+    },
+    {
+      "id": "bearing",
+      "source": { "kind": "catalog_part", "ref": "demo-bearing/bearing" }
+    }
+  ],
+  "mates": [
+    {
+      "id": "mate_shaft_housing",
+      "type": "concentric",
+      "a": { "component": "housing", "connection": "bore_a" },
+      "b": { "component": "shaft", "connection": "journal_a" }
+    },
+    {
+      "id": "mate_bearing_bore",
+      "type": "concentric",
+      "a": { "component": "housing", "connection": "bore_a" },
+      "b": { "component": "bearing", "connection": "inner_race" }
+    }
+  ]
+}

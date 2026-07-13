@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "flow_plane_pick_copy",
+  "backend": "build123d",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "coordinateSystem": {
+    "origin": "machine_center",
+    "sketchPlane": "front_xy",
+    "extrudeAxis": "z_axial"
+  },
+  "material": {},
+  "sketches": [],
+  "bodies": [],
+  "operations": []
+}

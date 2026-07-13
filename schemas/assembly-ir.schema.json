@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turboforge.local/schemas/assembly-ir.schema.json",
+  "title": "TurboForge Assembly IR",
+  "description": "Assembly intent: components, mates, and patterns referencing Connection IR.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "assemblyId", "components"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "assemblyId": { "type": "string", "minLength": 1 },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length", "angle"],
+      "properties": {
+        "length": { "const": "mm" },
+        "angle": { "const": "deg" }
+      }
+    },
+    "ground": { "type": "string" },
+    "parameters": { "type": "object", "additionalProperties": true },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/component" }
+    },
+    "mates": { "type": "array", "items": { "$ref": "#/$defs/mate" } },
+    "patterns": { "type": "array", "items": { "$ref": "#/$defs/pattern" } },
+    "assemblyChecks": { "type": "array", "items": { "$ref": "#/$defs/assemblyCheck" } },
+    "provenance": { "type": "object", "additionalProperties": true }
+  },
+  "$defs": {
+    "componentSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "ref"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["part_manifest", "catalog_part", "subassembly", "part_ir"]
+        },
+        "ref": { "type": "string", "minLength": 1 },
+        "configuration": { "type": "string" }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source": { "$ref": "#/$defs/componentSource" },
+        "fixed": { "type": "boolean" },
+        "suppressed": { "type": "boolean" },
+        "transform": { "$ref": "#/$defs/transform" },
+        "metadata": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin", "rotationDeg"],
+      "properties": {
+        "origin": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        },
+        "rotationDeg": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "connectionRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "connection"],
+      "properties": {
+        "component": { "type": "string", "minLength": 1 },
+        "connection": { "type": "string", "minLength": 1 }
+      }
+    },
+    "mate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "a", "b"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "coincident",
+            "concentric",
+            "parallel",
+            "perpendicular",
+            "distance",
+            "angle",
+            "symmetric",
+            "gear",
+            "slot"
+          ]
+        },
+        "a": { "$ref": "#/$defs/connectionRef" },
+        "b": { "$ref": "#/$defs/connectionRef" },
+        "offsetMm": { "type": "number" },
+        "angleDeg": { "type": "number" },
+        "flip": { "type": "boolean" },
+        "suppressed": { "type": "boolean" },
+        "ratio": { "type": "number" },
+        "provenance": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "pattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "sourceComponent", "count"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["circular_component_pattern", "linear_component_pattern"]
+        },
+        "sourceComponent": { "type": "string", "minLength": 1 },
+        "count": { "type": "integer", "minimum": 2 },
+        "spacingMm": { "type": "number" },
+        "fullAngleDeg": { "type": "number" },
+        "axis": { "$ref": "#/$defs/connectionRef" },
+        "direction": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "assemblyCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "all_mates_satisfied",
+            "no_interference",
+            "assembly_mass_budget",
+            "connection_mated",
+            "duplicate_mate_conflict",
+            "center_of_gravity",
+            "envelope_within"
+          ]
+        },
+        "severity": { "type": "string", "enum": ["error", "warning"] },
+        "max": { "type": "number" },
+        "min": { "type": "number" }
+      }
+    }
+  }
+}

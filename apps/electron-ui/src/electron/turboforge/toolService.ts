@@ -11,6 +11,23 @@ import {
   type ProjectManifestEntry
 } from "../../lib/projectArtifacts.js";
 import { buildCivilizationEngineArtifacts } from "./civilizationEngineArtifacts.js";
+import { runAssemblyBuild } from "./assemblyToolIsland.js";
+import { runGeometryKernelBuild } from "./geometryToolIsland.js";
+import {
+  buildPartStudioParity,
+  createPartFromTemplate,
+  readPartIr,
+  savePartDocument,
+  validateAndNormalizeStudioHandoff,
+  validateStudioHandoff,
+  type HandoffMode,
+  type PartTemplateId,
+  type StudioBuildPartResult,
+} from "./modelingStudioToolIsland.js";
+import { buildStudioCapabilitiesManifest } from "./studioCapabilities.js";
+import type { PartBuildHost } from "./studioPartIO.js";
+import type { HandoffValidationResult } from "../../lib/modelingStudioBridge/handoffContract.js";
+import type { StudioCapabilitiesManifest } from "./studioCapabilities.js";
 
 export const rootSpecificationId = "root-spec";
 export const auditFileName = "turboforge-tool-audit.jsonl";
@@ -40,6 +57,7 @@ export interface ProjectStatusResult extends AuditableToolResult {
   tools: {
     cli: string;
     mcp: string;
+    studioMcpTools: string[];
   };
 }
 
@@ -148,6 +166,95 @@ export interface GeometryCheckResult extends AuditableToolResult {
   warnings: string[];
 }
 
+export interface AssemblyBuildInput {
+  assemblyIrPath: string;
+  outputDir: string;
+}
+
+export interface AssemblyBuildResult extends AuditableToolResult {
+  success: boolean;
+  assemblyIrPath: string;
+  outputDir: string;
+  assemblyBuildResultPath?: string;
+  mateSolveResultPath?: string;
+  assemblyCheckResultPath?: string;
+  stdout: string;
+  stderr: string;
+  errors: string[];
+  warnings: string[];
+}
+
+export interface StudioCapabilitiesResult extends AuditableToolResult {
+  capabilities: StudioCapabilitiesManifest;
+}
+
+export interface StudioValidatePartInput {
+  partIrPath?: string;
+  document?: Record<string, unknown>;
+  handoffMode?: HandoffMode;
+  requireOperations?: boolean;
+  normalize?: boolean;
+}
+
+export interface StudioValidatePartResult extends AuditableToolResult {
+  passed: boolean;
+  handoffMode: HandoffMode;
+  contractVersion: string;
+  errors: string[];
+  warnings: string[];
+  document?: Record<string, unknown>;
+}
+
+export interface StudioNewPartInput {
+  partId: string;
+  templateId?: PartTemplateId;
+}
+
+export interface StudioNewPartResult extends AuditableToolResult {
+  success: boolean;
+  partIrPath?: string;
+  artifactRoot?: string;
+  irUrl?: string;
+  studioUrl?: string;
+  document?: Record<string, unknown>;
+  errors?: string[];
+}
+
+export interface StudioSavePartInput {
+  partIrPath: string;
+  document: Record<string, unknown>;
+  handoffMode?: HandoffMode;
+  normalize?: boolean;
+}
+
+export interface StudioSavePartResult extends AuditableToolResult {
+  success: boolean;
+  partIrPath?: string;
+  handoffPassed?: boolean;
+  handoffErrors?: string[];
+  handoffWarnings?: string[];
+  errors?: string[];
+}
+
+export interface StudioGetPartInput {
+  partIrPath: string;
+}
+
+export interface StudioGetPartResult extends AuditableToolResult {
+  partIrPath: string;
+  document: Record<string, unknown>;
+}
+
+export interface StudioBuildPartInput {
+  partIrPath: string;
+  outputDir: string;
+  document?: Record<string, unknown>;
+  handoffMode?: HandoffMode;
+  skipHandoffValidation?: boolean;
+}
+
+export interface StudioBuildPartToolResult extends AuditableToolResult, StudioBuildPartResult {}
+
 export interface InitializeCivilizationEngineInput {
   overwrite?: boolean;
 }
@@ -246,6 +353,50 @@ export class TurboForgeToolService {
     return this.runAudited("turboforge.geometry.check", { ...input }, async () => this.runGeometryKernelCheck(input));
   }
 
+  async buildAssembly(input: AssemblyBuildInput): Promise<AssemblyBuildResult> {
+    return this.runAudited("turboforge.assembly.build", { ...input }, async () => this.runAssemblyBuild(input));
+  }
+
+  async studioCapabilities(): Promise<StudioCapabilitiesResult> {
+    return this.runAudited("turboforge.studio.capabilities", {}, async () => ({
+      capabilities: buildStudioCapabilitiesManifest(this.now),
+      artifactsTouched: ["docs/MODELING_STUDIO_MCP.md"]
+    }));
+  }
+
+  async studioValidatePart(input: StudioValidatePartInput): Promise<StudioValidatePartResult> {
+    return this.runAudited("turboforge.studio.validate_part", { ...input }, async () => this.runStudioValidatePart(input));
+  }
+
+  async studioNewPart(input: StudioNewPartInput): Promise<StudioNewPartResult> {
+    return this.runAudited("turboforge.studio.new_part", { ...input }, async () =>
+      createPartFromTemplate(this.partBuildHost(), input.partId, input.templateId ?? "blank")
+    );
+  }
+
+  async studioSavePart(input: StudioSavePartInput): Promise<StudioSavePartResult> {
+    return this.runAudited("turboforge.studio.save_part", { partIrPath: input.partIrPath }, async () =>
+      this.runStudioSavePart(input)
+    );
+  }
+
+  async studioGetPart(input: StudioGetPartInput): Promise<StudioGetPartResult> {
+    return this.runAudited("turboforge.studio.get_part", { ...input }, async () => {
+      const document = readPartIr(this.repositoryRoot, input.partIrPath);
+      return {
+        partIrPath: input.partIrPath,
+        document,
+        artifactsTouched: [input.partIrPath]
+      };
+    });
+  }
+
+  async studioBuildPart(input: StudioBuildPartInput): Promise<StudioBuildPartToolResult> {
+    return this.runAudited("turboforge.studio.build_part", { ...input }, async () =>
+      buildPartStudioParity(this.partBuildHost(), input)
+    );
+  }
+
   async initializeCivilizationEngine(input: InitializeCivilizationEngineInput = {}): Promise<InitializeCivilizationEngineResult> {
     return this.runAudited("turboforge.project.init_civilization_engine", { overwrite: input.overwrite ?? false }, () =>
       this.writeCivilizationEngineWorkspace(input)
@@ -283,7 +434,15 @@ export class TurboForgeToolService {
       },
       tools: {
         cli: "dist-electron/src/electron/turboforge/cli.js",
-        mcp: "dist-electron/src/electron/turboforge/mcpServer.js"
+        mcp: "dist-electron/src/electron/turboforge/mcpServer.js",
+        studioMcpTools: [
+          "turboforge.studio.capabilities",
+          "turboforge.studio.validate_part",
+          "turboforge.studio.new_part",
+          "turboforge.studio.save_part",
+          "turboforge.studio.get_part",
+          "turboforge.studio.build_part"
+        ]
       },
       artifactsTouched: [
         "SPEC.md",
@@ -606,113 +765,116 @@ export class TurboForgeToolService {
     return path.relative(this.projectRoot, filePath).replace(/\\/g, "/") || ".";
   }
 
-  private async runGeometryKernelBuild(input: GeometryBuildInput): Promise<GeometryBuildResult> {
-    const geometryIrPath = path.resolve(input.geometryIrPath.startsWith(".") ? path.join(this.repositoryRoot, input.geometryIrPath) : input.geometryIrPath);
-    const outputDir = path.resolve(input.outputDir.startsWith(".") ? path.join(this.repositoryRoot, input.outputDir) : input.outputDir);
-    const runScript = path.join(this.repositoryRoot, "geometry-kernels", "run.py");
-    const pythonExecutable = this.resolveGeometryKernelPython();
-
-    if (!existsSync(geometryIrPath)) {
-      return {
-        success: false,
-        geometryIrPath: this.relativeToRepository(geometryIrPath),
-        outputDir: this.relativeToRepository(outputDir),
-        stdout: "",
-        stderr: "",
-        errors: [`Geometry IR file was not found: ${geometryIrPath}`],
-        warnings: [],
-        artifactsTouched: []
-      };
-    }
-
-    if (!existsSync(runScript)) {
-      return {
-        success: false,
-        geometryIrPath: this.relativeToRepository(geometryIrPath),
-        outputDir: this.relativeToRepository(outputDir),
-        stdout: "",
-        stderr: "",
-        errors: [`Geometry kernel runner was not found: ${runScript}`],
-        warnings: [],
-        artifactsTouched: []
-      };
-    }
-
-    const result = spawnSync(pythonExecutable, [runScript, geometryIrPath, outputDir], {
-      cwd: path.join(this.repositoryRoot, "geometry-kernels"),
-      encoding: "utf8"
-    });
-
-    const stdout = result.stdout ?? "";
-    const stderr = result.stderr ?? "";
-    const errors: string[] = [];
-    const warnings: string[] = [];
-
-    if (result.error) {
-      errors.push(result.error.message);
-    }
-    if (result.status !== 0) {
-      errors.push(stderr.trim() || stdout.trim() || `Geometry kernel exited with code ${result.status ?? "unknown"}.`);
-    }
-
-    let kernelBuildResultPath: string | undefined;
-    let geometryCheckResultPath: string | undefined;
-    let geometryChecksPassed: boolean | undefined;
-    let geometryChecksBlockingPassed: boolean | undefined;
-    const artifactsTouched: string[] = [this.relativeToRepository(geometryIrPath)];
-    const candidate = path.join(outputDir, "kernel_build_result.json");
-    if (existsSync(candidate)) {
-      kernelBuildResultPath = this.relativeToRepository(candidate);
-      artifactsTouched.push(kernelBuildResultPath);
-      try {
-        const payload = JSON.parse(readFileSync(candidate, "utf8")) as {
-          warnings?: string[];
-          errors?: string[];
-          success?: boolean;
-          geometry_checks?: string;
-          geometry_checks_passed?: boolean;
-          geometry_checks_blocking_passed?: boolean;
-        };
-        warnings.push(...(payload.warnings ?? []));
-        geometryChecksPassed = payload.geometry_checks_passed;
-        geometryChecksBlockingPassed = payload.geometry_checks_blocking_passed;
-        if (payload.geometry_checks) {
-          geometryCheckResultPath = this.relativeToRepository(payload.geometry_checks);
-          artifactsTouched.push(geometryCheckResultPath);
-        }
-        if (payload.success === false) {
-          errors.push(...(payload.errors ?? ["Kernel build result reported success=false."]));
-        }
-        if (payload.geometry_checks_blocking_passed === false) {
-          errors.push("Geometry checks failed. Review geometry_check_result.json before claiming CAD success.");
-        }
-      } catch {
-        warnings.push("kernel_build_result.json could not be parsed for warnings.");
-      }
-    } else if (result.status === 0) {
-      warnings.push("Kernel run succeeded but kernel_build_result.json was not found.");
-    }
-
-    const checkCandidate = path.join(outputDir, "geometry_check_result.json");
-    if (!geometryCheckResultPath && existsSync(checkCandidate)) {
-      geometryCheckResultPath = this.relativeToRepository(checkCandidate);
-      artifactsTouched.push(geometryCheckResultPath);
-    }
-
+  private partBuildHost(): PartBuildHost {
     return {
-      success: errors.length === 0,
-      geometryIrPath: this.relativeToRepository(geometryIrPath),
-      outputDir: this.relativeToRepository(outputDir),
-      kernelBuildResultPath,
-      geometryCheckResultPath,
-      geometryChecksPassed,
-      geometryChecksBlockingPassed,
-      stdout,
-      stderr,
-      errors,
-      warnings,
+      repositoryRoot: this.repositoryRoot,
+      relativeToRepository: (filePath) => this.relativeToRepository(filePath),
+      resolvePythonExecutable: () => this.resolveGeometryKernelPython()
+    };
+  }
+
+  private runStudioValidatePart(input: StudioValidatePartInput): StudioValidatePartResult {
+    const handoffMode = input.handoffMode ?? "studio";
+    if (!input.document && !input.partIrPath) {
+      throw new Error("studioValidatePart requires partIrPath or document.");
+    }
+    const document =
+      input.document ??
+      readPartIr(this.repositoryRoot, input.partIrPath ?? "");
+    const artifactsTouched = input.partIrPath ? [input.partIrPath] : [];
+
+    if (input.normalize) {
+      const { document: normalized, result } = validateAndNormalizeStudioHandoff(document, handoffMode, {
+        requireOperations: input.requireOperations ?? false
+      });
+      return {
+        passed: result.passed,
+        handoffMode,
+        contractVersion: result.contractVersion,
+        errors: result.errors,
+        warnings: result.warnings,
+        document: normalized,
+        artifactsTouched
+      };
+    }
+
+    const result: HandoffValidationResult = validateStudioHandoff(document, handoffMode, {
+      requireOperations: input.requireOperations ?? false
+    });
+    return {
+      passed: result.passed,
+      handoffMode,
+      contractVersion: result.contractVersion,
+      errors: result.errors,
+      warnings: result.warnings,
+      document,
       artifactsTouched
     };
+  }
+
+  private runStudioSavePart(input: StudioSavePartInput): StudioSavePartResult {
+    let document = input.document;
+    let handoffPassed: boolean | undefined;
+    let handoffErrors: string[] | undefined;
+    let handoffWarnings: string[] | undefined;
+
+    if (input.handoffMode && input.handoffMode !== "kernel") {
+      const mode = input.handoffMode;
+      if (input.normalize ?? true) {
+        const normalized = validateAndNormalizeStudioHandoff(document, mode, { requireOperations: false });
+        document = normalized.document;
+        handoffPassed = normalized.result.passed;
+        handoffErrors = normalized.result.errors;
+        handoffWarnings = normalized.result.warnings;
+        if (!normalized.result.passed) {
+          return {
+            success: false,
+            handoffPassed,
+            handoffErrors,
+            handoffWarnings,
+            errors: normalized.result.errors,
+            artifactsTouched: []
+          };
+        }
+      } else {
+        const result = validateStudioHandoff(document, mode, { requireOperations: false });
+        handoffPassed = result.passed;
+        handoffErrors = result.errors;
+        handoffWarnings = result.warnings;
+        if (!result.passed) {
+          return {
+            success: false,
+            handoffPassed,
+            handoffErrors,
+            handoffWarnings,
+            errors: result.errors,
+            artifactsTouched: []
+          };
+        }
+      }
+    }
+
+    const saved = savePartDocument(this.partBuildHost(), input.partIrPath, document);
+    return {
+      success: saved.success,
+      partIrPath: saved.partIrPath,
+      handoffPassed,
+      handoffErrors,
+      handoffWarnings,
+      errors: saved.errors,
+      artifactsTouched: saved.artifactsTouched
+    };
+  }
+
+  private async runGeometryKernelBuild(input: GeometryBuildInput): Promise<GeometryBuildResult> {
+    return runGeometryKernelBuild(
+      {
+        repositoryRoot: this.repositoryRoot,
+        relativeToRepository: (filePath) => this.relativeToRepository(filePath),
+        resolveGeometryKernelPython: () => this.resolveGeometryKernelPython()
+      },
+      input
+    );
   }
 
   private async runGeometryKernelCheck(input: GeometryCheckInput): Promise<GeometryCheckResult> {
@@ -796,6 +958,17 @@ export class TurboForgeToolService {
       warnings,
       artifactsTouched
     };
+  }
+
+  private async runAssemblyBuild(input: AssemblyBuildInput): Promise<AssemblyBuildResult> {
+    return runAssemblyBuild(
+      {
+        repositoryRoot: this.repositoryRoot,
+        relativeToRepository: (filePath) => this.relativeToRepository(filePath),
+        resolveGeometryKernelPython: () => this.resolveGeometryKernelPython()
+      },
+      input
+    );
   }
 
   private resolveGeometryKernelPython(): string {

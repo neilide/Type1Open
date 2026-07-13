@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "success": true,
+  "part_id": "SHAFT_DEMO_JOURNAL",
+  "part_ir": "C:\\Software Dev\\AutoWorks\\geometry-kernels\\turboforge_geometry\\examples\\catalog\\shaft_revolve.part-ir.json",
+  "geometry_ir": "C:\\Software Dev\\AutoWorks\\geometry-kernels\\turboforge_geometry\\examples\\catalog\\shaft_revolve.part-ir.json",
+  "output_directory": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo",
+  "step": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\part.step",
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\part.stl",
+  "gltf": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\part.gltf",
+  "preview": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\preview.png",
+  "metrics": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\metrics.json",
+  "connection": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\connection.json",
+  "geometry_checks": "C:\\Software Dev\\AutoWorks\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\geometry_check_result.json",
+  "geometry_checks_passed": true,
+  "geometry_checks_blocking_passed": true,
+  "mass_kg": 10.048,
+  "warnings": [],
+  "errors": [],
+  "artifacts": [
+    {
+      "label": "STEP export",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\part.step",
+      "type": "step"
+    },
+    {
+      "label": "STL export",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\part.stl",
+      "type": "stl"
+    },
+    {
+      "label": "glTF export",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\part.gltf",
+      "type": "gltf"
+    },
+    {
+      "label": "Preview image",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\preview.png",
+      "type": "preview"
+    },
+    {
+      "label": "Geometry metrics",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\metrics.json",
+      "type": "metrics"
+    },
+    {
+      "label": "Connection IR",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\connection.json",
+      "type": "connection"
+    },
+    {
+      "label": "Geometry check result",
+      "path": "..\\project\\current\\cad-recipes\\compressor\\cassette-stage-01\\kernel-output\\shaft-revolve-demo\\geometry_check_result.json",
+      "type": "geometry_checks"
+    }
+  ],
+  "generated_at": "2026-07-07T23:21:14.370765+00:00"
+}

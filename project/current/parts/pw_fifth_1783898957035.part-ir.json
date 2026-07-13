@@ -1,0 +1,360 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "pw_fifth_1783898957035",
+  "backend": "build123d",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "coordinateSystem": {
+    "origin": "machine_center",
+    "sketchPlane": "front_xy",
+    "extrudeAxis": "z_axial"
+  },
+  "material": {
+    "name": "Steel",
+    "densityKgM3": 7850
+  },
+  "sketches": [
+    {
+      "id": "sketch_1783806397096",
+      "name": "Sketch1783806397096",
+      "sketchType": "2d",
+      "support": {
+        "kind": "default_plane",
+        "planeId": "top_plane"
+      },
+      "plane": {
+        "kind": "top"
+      },
+      "entities": [
+        {
+          "id": "ent_1",
+          "kind": "circle",
+          "variant": "center_radius",
+          "center": [
+            0.1927,
+            0.2589
+          ],
+          "radiusMm": 64.73404667174763
+        }
+      ],
+      "relations": [],
+      "dimensions": [],
+      "visibility": true,
+      "suppressed": false,
+      "status": "under_defined",
+      "dofRemaining": 3,
+      "afterFeatureId": null
+    },
+    {
+      "id": "sketch_1783856359969",
+      "name": "Sketch1783856359969",
+      "sketchType": "2d",
+      "support": {
+        "kind": "planar_face",
+        "faceId": "face_feature_1_top"
+      },
+      "plane": {
+        "kind": "custom",
+        "origin": [
+          -11.795402526855469,
+          18.20036443074544,
+          47
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "xAxis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "entities": [
+        {
+          "id": "ent_2",
+          "kind": "rectangle",
+          "variant": "corner",
+          "center": [
+            -1.733900000000001,
+            -8.9887
+          ],
+          "widthMm": 30.0546,
+          "heightMm": 25.4308
+        },
+        {
+          "id": "ent_3",
+          "kind": "rectangle",
+          "variant": "corner",
+          "center": [
+            29.66925,
+            -45.78625
+          ],
+          "widthMm": 28.127900000000004,
+          "heightMm": 22.733500000000006
+        },
+        {
+          "id": "ent_4",
+          "kind": "rectangle",
+          "variant": "corner",
+          "center": [
+            41.03605,
+            -8.98865
+          ],
+          "widthMm": 29.283900000000003,
+          "heightMm": 23.118900000000004
+        }
+      ],
+      "relations": [],
+      "dimensions": [],
+      "visibility": true,
+      "suppressed": false,
+      "status": "under_defined",
+      "dofRemaining": 12,
+      "afterFeatureId": "feature_1"
+    },
+    {
+      "id": "sketch_1783884661978",
+      "name": "Sketch1783884661978",
+      "sketchType": "2d",
+      "support": {
+        "kind": "planar_face",
+        "faceId": "face_4"
+      },
+      "plane": {
+        "kind": "custom",
+        "origin": [
+          -1.669546127917088,
+          0.7044926667913447,
+          47
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "xAxis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "entities": [
+        {
+          "id": "ent_1",
+          "kind": "circle",
+          "variant": "center_radius",
+          "center": [
+            1.7339,
+            39.561
+          ],
+          "radiusMm": 14.524866517803185
+        }
+      ],
+      "relations": [],
+      "dimensions": [],
+      "visibility": true,
+      "suppressed": false,
+      "status": "under_defined",
+      "dofRemaining": 3,
+      "afterFeatureId": "feature_2"
+    },
+    {
+      "id": "sketch_1783888188571",
+      "name": "Sketch1783888188571",
+      "sketchType": "2d",
+      "support": {
+        "kind": "planar_face",
+        "faceId": "face_18"
+      },
+      "plane": {
+        "kind": "custom",
+        "origin": [
+          0.06435387208291021,
+          40.265492666791346,
+          57
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "xAxis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "entities": [
+        {
+          "id": "ent_1",
+          "kind": "rectangle",
+          "variant": "center",
+          "center": [
+            26.3941,
+            36.478500000000004
+          ],
+          "widthMm": 83.9988,
+          "heightMm": 101.7232
+        }
+      ],
+      "relations": [],
+      "dimensions": [],
+      "visibility": true,
+      "suppressed": false,
+      "status": "under_defined",
+      "dofRemaining": 4,
+      "afterFeatureId": "feature_3"
+    }
+  ],
+  "bodies": [
+    {
+      "id": "body_main",
+      "name": "Solid Body1",
+      "kind": "solid",
+      "visibility": true
+    }
+  ],
+  "operations": [
+    {
+      "id": "feature_1",
+      "name": "Extruded Boss/Base 1",
+      "op": "sketch_extrude",
+      "profileRef": "sketch_1783806397096",
+      "depthMm": 47,
+      "boolean": "add",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "sketch_1783806397096"
+    },
+    {
+      "id": "feature_2",
+      "name": "Extruded Cut 2",
+      "op": "sketch_extrude",
+      "profileRef": "sketch_1783856359969",
+      "depthMm": 10,
+      "boolean": "cut",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "sketch_1783856359969"
+    },
+    {
+      "id": "feature_3",
+      "name": "Extruded Boss/Base 3",
+      "op": "sketch_extrude",
+      "profileRef": "sketch_1783884661978",
+      "depthMm": 10,
+      "boolean": "add",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "sketch_1783884661978",
+      "faceRef": "face_4"
+    },
+    {
+      "id": "feature_4",
+      "name": "Extruded Boss/Base 4",
+      "op": "sketch_extrude",
+      "profileRef": "sketch_1783888188571",
+      "depthMm": 10,
+      "boolean": "add",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "sketch_1783888188571",
+      "faceRef": "face_18"
+    },
+    {
+      "id": "feature_5",
+      "name": "Extruded Boss/Base 5",
+      "op": "sketch_extrude",
+      "profileRef": "sketch_1783888188571",
+      "depthMm": 6,
+      "boolean": "add",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "sketch_1783888188571"
+    }
+  ],
+  "features": [
+    {
+      "id": "feature_1",
+      "name": "Extruded Boss/Base 1",
+      "op": "sketch_extrude",
+      "profileRef": "sketch_1783806397096",
+      "depthMm": 47,
+      "boolean": "add",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "sketch_1783806397096"
+    },
+    {
+      "id": "feature_2",
+      "name": "Extruded Cut 2",
+      "op": "sketch_extrude",
+      "profileRef": "sketch_1783856359969",
+      "depthMm": 10,
+      "boolean": "cut",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "sketch_1783856359969"
+    },
+    {
+      "id": "feature_3",
+      "name": "Extruded Boss/Base 3",
+      "op": "sketch_extrude",
+      "profileRef": "sketch_1783884661978",
+      "depthMm": 10,
+      "boolean": "add",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "sketch_1783884661978",
+      "faceRef": "face_4"
+    },
+    {
+      "id": "feature_4",
+      "name": "Extruded Boss/Base 4",
+      "op": "sketch_extrude",
+      "profileRef": "sketch_1783888188571",
+      "depthMm": 10,
+      "boolean": "add",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "sketch_1783888188571",
+      "faceRef": "face_18"
+    },
+    {
+      "id": "feature_5",
+      "name": "Extruded Boss/Base 5",
+      "op": "sketch_extrude",
+      "profileRef": "sketch_1783888188571",
+      "depthMm": 6,
+      "boolean": "add",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "sketch_1783888188571"
+    }
+  ],
+  "rollbackIndex": 4
+}

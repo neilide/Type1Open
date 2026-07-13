@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "units": "mm",
+  "developedLengthMm": 120.0,
+  "outline": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      120.0,
+      0.0
+    ],
+    [
+      120.0,
+      80.0
+    ],
+    [
+      0.0,
+      80.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "bendLines": [],
+  "grainDirection": "x",
+  "thicknessMm": 1.5
+}

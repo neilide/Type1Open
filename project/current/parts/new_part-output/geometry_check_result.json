@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-07-12T21:29:21.509205+00:00",
+  "partId": "new_part",
+  "passed": true,
+  "blockingPassed": true,
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "warnings": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "id": "baseline_step_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "step artifact present.",
+      "details": {
+        "artifact": "step",
+        "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\part.step"
+      }
+    },
+    {
+      "id": "baseline_stl_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "stl artifact present.",
+      "details": {
+        "artifact": "stl",
+        "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\part.stl"
+      }
+    },
+    {
+      "id": "baseline_metrics_present",
+      "kind": "artifact_present",
+      "severity": "error",
+      "passed": true,
+      "message": "metrics artifact present.",
+      "details": {
+        "artifact": "metrics",
+        "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output\\metrics.json"
+      }
+    },
+    {
+      "id": "baseline_mass_positive",
+      "kind": "mass_positive",
+      "severity": "error",
+      "passed": true,
+      "message": "Mass is positive.",
+      "details": {
+        "massKg": 5.414575582946023
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "geometryIr": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part.part-ir.json",
+  "outputDirectory": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\new_part-output"
+}

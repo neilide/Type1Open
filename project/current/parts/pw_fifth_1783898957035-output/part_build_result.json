@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "success": true,
+  "part_id": "pw_fifth_1783898957035",
+  "part_ir": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\pw_fifth_1783898957035.part-ir.json",
+  "geometry_ir": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\pw_fifth_1783898957035.part-ir.json",
+  "output_directory": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\pw_fifth_1783898957035-output",
+  "step": null,
+  "stl": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\pw_fifth_1783898957035-output\\part.stl",
+  "gltf": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\pw_fifth_1783898957035-output\\part.gltf",
+  "preview": null,
+  "metrics": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\pw_fifth_1783898957035-output\\metrics.json",
+  "connection": null,
+  "geometry_checks": null,
+  "geometry_checks_passed": true,
+  "geometry_checks_blocking_passed": true,
+  "mass_kg": 5.414575582946024,
+  "warnings": [],
+  "errors": [],
+  "artifacts": [
+    {
+      "label": "STL export",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\pw_fifth_1783898957035-output\\part.stl",
+      "type": "stl"
+    },
+    {
+      "label": "glTF export",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\pw_fifth_1783898957035-output\\part.gltf",
+      "type": "gltf"
+    },
+    {
+      "label": "Geometry metrics",
+      "path": "C:\\Software Dev\\AutoWorks\\project\\current\\parts\\pw_fifth_1783898957035-output\\metrics.json",
+      "type": "metrics"
+    }
+  ],
+  "generated_at": "2026-07-12T23:29:18.745835+00:00",
+  "timings_ms": {
+    "backend_build": 241.71,
+    "tessellate": 113.028,
+    "checks": 0.011,
+    "topology_export": 1.092,
+    "total": 281.19
+  }
+}

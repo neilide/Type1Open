@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "SHAFT_DEMO_JOURNAL",
+  "backend": "build123d",
+  "units": { "length": "mm", "angle": "deg" },
+  "coordinateSystem": {
+    "origin": "machine_center",
+    "sketchPlane": "front_xy",
+    "extrudeAxis": "z_axial"
+  },
+  "material": { "name": "4340", "densityKgM3": 7850.0 },
+  "sketches": [
+    {
+      "id": "sketch:shaft_section",
+      "plane": { "kind": "datum_plane", "ref": "plane:front" },
+      "entities": [
+        {
+          "kind": "polyline",
+          "vertices": [[2, -100], [40, -100], [40, 100], [2, 100]],
+          "role": "bearing_journal"
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op": "sketch_revolve",
+      "id": "base_shaft",
+      "profileRef": "sketch:shaft_section",
+      "extentDeg": 360
+    }
+  ],
+  "connectionDeclarations": [
+    {
+      "id": "journal_a",
+      "kind": "cylindrical",
+      "role": "bearing_journal",
+      "axis": { "origin": [0, 0, 0], "direction": [0, 0, 1] },
+      "diameterMm": 80.0
+    }
+  ],
+  "geometryChecks": [
+    { "id": "mass_positive", "kind": "mass_positive" }
+  ],
+  "validationHints": {
+    "referenceDemoScale": "shaft-revolve-demo"
+  }
+}

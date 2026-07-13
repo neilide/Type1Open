@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "DEMO_BEARING",
+  "connections": [
+    {
+      "id": "inner_race",
+      "kind": "cylindrical",
+      "role": "bearing_inner",
+      "axis": { "origin": [0, 0, 0], "direction": [0, 0, 1] },
+      "diameterMm": 80.0
+    }
+  ]
+}

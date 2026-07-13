@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turboforge.local/schemas/modeling-plugin.schema.json",
+  "title": "TurboForge Modeling Plugin",
+  "description": "Cross-language plugin registration for the 3D modeling platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "version"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "backend",
+        "part_op",
+        "connection_extractor",
+        "assembly_mate",
+        "assembly_check",
+        "geometry_check",
+        "exporter",
+        "generator",
+        "studio_panel",
+        "vendor_connector"
+      ]
+    },
+    "version": { "type": "string", "minLength": 1 },
+    "label": { "type": "string" },
+    "description": { "type": "string" },
+    "schemaRef": { "type": "string" },
+    "handler": { "type": "string" },
+    "ribbonGroup": { "type": "string" },
+    "ribbonTab": { "type": "string" },
+    "propertyForm": { "type": "object", "additionalProperties": true }
+  }
+}

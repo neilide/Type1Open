@@ -2,6 +2,80 @@
 
 Newest entries stay at the top. The Forge agent and TurboForge agent use this log as running memory for recent work, validation state, known limitations, and likely next steps.
 
+## 2026-07-12 - Smooth shading for curved viewport surfaces
+
+### Summary
+Viewport glTF exports previously shipped POSITION-only meshes, so rounded BRep faces lit as flat facets. Kernel tessellation now writes BRep surface vertex normals; the studio applies face-map-aware cylindrical smoothing for multi-planar outer walls; lighting is softer.
+
+### Delivered
+- `brep_viewport_mesh.py` — evaluate `face.normal_at(vertex)` per tessellated point; export NORMAL in glTF; finer default tessellation (`angular_deflection=0.12`)
+- `partMeshSmoothNormals.ts` — radial normals for `logicalGroups` with `kind: cylindrical` (fixes 32-face polygonal outer walls)
+- `GltfSceneIsland.tsx` — `flatShading: false`; softer hemisphere/ambient lighting
+- `Viewport.tsx` — apply face-aware normals when `face_triangle_map.json` loads
+- Tests: `partMeshSmoothNormals.test.ts`, `test_export_viewport_gltf_matches_map`
+
+### Notes
+- Rebuild part artifacts to regenerate glTF with true surface normals; face-map smoothing improves existing artifacts immediately on reload
+- Hard edges between distinct BRep faces remain sharp (vertices are not welded across faces)
+
+## 2026-07-11 - SolidWorks-style feature tree history, sketch nesting, rollback bar
+
+### Summary
+Reworked Modeling Studio part-mode FeatureManager tree to match SolidWorks history semantics from LP Shaft end cap reference: chronological feature history (no separate Sketches/Features folders), sketches nested under consuming features via `absorbedSketchId`/`profileRef`, user datum planes inline in history (not Reference Geometry), and a draggable solid rollback bar that suppresses the operation chain and rebuild output.
+
+### Delivered
+- `historyTreeController.ts` — builds chronological history with nested sketches and rollback state
+- `FeatureManagerTree.tsx` — SolidWorks-style history list + draggable blue rollback bar; default planes only under Reference Geometry
+- `rollbackIndex` persisted on Part IR; `apply_rollback()` in geometry-kernels runner trims operations before build
+- `draftToOperation` per-op field serialization (fixes strict schema noise on accept)
+- `afterFeatureId` on sketches for unconsumed sketch placement in history
+- Viewport hides rolled-back user datum planes
+- Vitest: `src/test/historyTreeController.test.ts` (4 tests pass)
+- Playwright specs updated: `feature-tree.spec.ts`, `part-history.spec.ts`, `feature-tree-context.spec.ts`
+
+### Known limitations
+- Playwright browsers not installed in this environment (`npx playwright install` required for e2e)
+- Rollback is visual + rebuild-trim; live viewport mesh does not yet re-evaluate on drag without rebuild
+- Blank parts still require ≥1 operation for kernel validate (pre-existing)
+
+## 2026-07-10 - Solid Part Modeling full spec (Phases PM-0–PM-12)
+
+### Summary
+Implemented SOLIDWORKS-parity solid-part modeling across geometry-kernels (feature-ir/topology-ir schemas, feature graph, topology export), Modeling Studio (Features/Surfaces/Direct Editing/Evaluate tabs, PropertyManager feature commands, bodies folders, rollback bar, topology pick MVP), Playwright regression (part-*.spec.ts), and project agent skills.
+
+### Delivered
+- `schemas/feature-ir.schema.json`, `schemas/topology-ir.schema.json`; extended `part-ir.schema.json`
+- `geometry-kernels/turboforge_geometry/feature/` — validate, graph, topology_export
+- Studio: `featurePlugins`, `surfacePlugins`, `directEditPlugins`, `evaluatePlugins`, `useFeatureMode`, `FeaturePropertyPanel`, rollback bar, topology pick
+- `docs/SOLID_PART_MODELING_SPECIFICATION.md`, `docs/PART_FEATURE_COMMAND_MATRIX.md`
+- `.cursor/skills/turboforge-part-modeling-builder/`, `.cursor/skills/turboforge-part-modeling-studio/`
+- Demo fixture: `extrude_boss_demo.part-ir.json`
+
+### Deferred (documented in command matrix)
+- Full B-rep topology raycast, Instant3D handles, functional sweep/loft/surface/direct-edit kernel geometry
+- Save-to-disk API for in-memory feature edits; configurations/equations UI depth
+
+## 2026-07-09 - Sketch Builder full spec (Phases 0–8)
+
+### Summary
+Implemented SOLIDWORKS-parity sketch builder across geometry-kernels (sketch IR schema, Python validate/solver), Modeling Studio (sketch mode, SVG overlay, ribbon tools, FeatureManager Sketches folder), Playwright regression (17 new sketch specs), and project agent skills.
+
+### Delivered
+- `schemas/sketch-ir.schema.json` + tightened `part-ir.schema.json` sketch `$ref`
+- `geometry-kernels/turboforge_geometry/sketch/` — validate, planar solver, export
+- Studio: `sketchModeController`, `sketchCommandController`, `sketchSolverIsland`, `SketchViewport`, `useSketchMode`, 36 sketch ribbon plugins
+- `docs/SKETCH_UI_SPECIFICATION.md`, `docs/SKETCH_COMMAND_MATRIX.md`
+- `.cursor/skills/turboforge-sketch-builder/`, `.cursor/skills/turboforge-sketch-studio/`
+- Demo fixture: `sketch_profile_demo.part-ir.json`
+
+### Evidence
+- `pytest geometry-kernels/tests/test_sketch_solver.py` → 4/4 pass
+- `npm run test:ui` → 26/26 pass (9 legacy + 17 sketch specs)
+
+### Deferred (documented in command matrix)
+- Drawing-mode sketches, sketch picture, offset-on-surface, intersection curve
+- Extend/sketch fillet/repair/check as functional stubs on ribbon
+
 ## 2026-06-17 - Stator lamination mounting bolt analysis (TF-CALC-000041)
 
 ### Summary

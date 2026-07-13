@@ -1,0 +1,929 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turboforge.local/schemas/part-ir.schema.json",
+  "title": "TurboForge Part IR",
+  "description": "JSON-native part build recipe for the TurboForge 3D modeling platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "partId", "units", "coordinateSystem", "material"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "partId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "backend": {
+      "type": "string",
+      "enum": ["build123d"],
+      "default": "build123d"
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length", "angle"],
+      "properties": {
+        "length": {
+          "const": "mm"
+        },
+        "angle": {
+          "const": "deg"
+        }
+      }
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin", "sketchPlane", "extrudeAxis"],
+      "properties": {
+        "origin": {
+          "const": "machine_center"
+        },
+        "sketchPlane": {
+          "const": "front_xy"
+        },
+        "extrudeAxis": {
+          "const": "z_axial"
+        },
+        "polarMapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "const": "radius_times_sin_angle"
+            },
+            "y": {
+              "const": "radius_times_cos_angle"
+            }
+          }
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "densityKgM3": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {},
+          "expr": { "type": "string" },
+          "drivenBy": { "type": "string" }
+        }
+      }
+    },
+    "sketches": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sketch" }
+    },
+    "datums": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/datum" }
+    },
+    "bodies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/body" }
+    },
+    "surfaceBodies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/body" }
+    },
+    "equations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/equation" }
+    },
+    "displayStates": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": true }
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/operation" }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/operation" }
+    },
+    "rollbackIndex": {
+      "type": "integer",
+      "minimum": -1,
+      "description": "Rollback bar position: index of the last active operation. Operations after this index are suppressed during rebuild. -1 suppresses all; omit for fully rolled forward."
+    },
+    "configurations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/configuration" }
+    },
+    "connectionDeclarations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/connectionDeclaration" }
+    },
+    "sheetMetal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["thicknessMm"],
+      "properties": {
+        "thicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+        "kFactor": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.44 },
+        "bendRadiusMm": { "type": "number", "minimum": 0, "default": 1.0 },
+        "relief": { "type": "string", "enum": ["rectangular", "round", "none"], "default": "rectangular" }
+      }
+    },
+    "validationHints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedSlotCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "goldenMassKg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "goldenMassToleranceFraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "referenceDemoScale": {
+          "type": "string"
+        },
+        "referenceDemoMassKg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "computedAnglesDeg": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "boundingBoxMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["xMin", "xMax", "yMin", "yMax", "zMin", "zMax"],
+          "properties": {
+            "xMin": { "type": "number" },
+            "xMax": { "type": "number" },
+            "yMin": { "type": "number" },
+            "yMax": { "type": "number" },
+            "zMin": { "type": "number" },
+            "zMax": { "type": "number" }
+          }
+        }
+      }
+    },
+    "geometryChecks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/geometryCheck"
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "geometryCheckSeverity": {
+      "type": "string",
+      "enum": ["error", "warning"]
+    },
+    "geometryCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "artifact_present",
+            "metric_equals",
+            "metric_range",
+            "bounding_box_within",
+            "mass_positive",
+            "golden_mass",
+            "polar_point_in_solid",
+            "polar_point_not_in_solid",
+            "no_self_intersection",
+            "min_wall_thickness",
+            "connection_present",
+            "connection_diameter_range"
+          ]
+        },
+        "severity": {
+          "$ref": "#/$defs/geometryCheckSeverity"
+        },
+        "message": {
+          "type": "string"
+        },
+        "artifact": {
+          "type": "string",
+          "enum": ["step", "stl", "metrics", "preview"]
+        },
+        "metric": {
+          "type": "string"
+        },
+        "expected": {},
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "toleranceMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "toleranceFraction": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "centerAngleDeg": {
+          "type": "number"
+        },
+        "angleDeg": {
+          "type": "number"
+        },
+        "radiusMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "zMm": {
+          "type": "number"
+        },
+        "expectedBoundingBoxMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["xMin", "xMax", "yMin", "yMax", "zMin", "zMax"],
+          "properties": {
+            "xMin": { "type": "number" },
+            "xMax": { "type": "number" },
+            "yMin": { "type": "number" },
+            "yMax": { "type": "number" },
+            "zMin": { "type": "number" },
+            "zMax": { "type": "number" }
+          }
+        }
+      }
+    },
+    "sketch": {
+      "allOf": [
+        { "$ref": "sketch-ir.schema.json" },
+        {
+          "type": "object",
+          "properties": {
+            "plane": { "type": "object", "additionalProperties": true }
+          }
+        }
+      ]
+    },
+    "datum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "enum": ["plane", "axis", "point"] },
+        "origin": { "type": "array", "items": { "type": "number" } },
+        "normal": { "type": "array", "items": { "type": "number" } },
+        "direction": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "kind": { "type": "string", "enum": ["solid", "surface", "mesh", "hybrid"] },
+        "visibility": { "type": "boolean", "default": true },
+        "material": { "type": "string" },
+        "sourceFeatures": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "equation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "expression"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "expression": { "type": "string" },
+        "value": { "type": "number" }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "parameters": { "type": "object", "additionalProperties": true },
+        "suppressedFeatures": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "connectionDeclaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "enum": ["cylindrical", "planar", "point", "line"] },
+        "role": { "type": "string" },
+        "axis": { "type": "object", "additionalProperties": true },
+        "origin": { "type": "array", "items": { "type": "number" } },
+        "normal": { "type": "array", "items": { "type": "number" } },
+        "diameterMm": { "type": "number", "exclusiveMinimum": 0 },
+        "derivedFrom": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "operationBase": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "suppressed": { "type": "boolean" },
+        "configuration": { "type": "string" }
+      }
+    },
+    "operation": {
+      "oneOf": [
+        { "$ref": "#/$defs/annulusExtrude" },
+        { "$ref": "#/$defs/polarProfileCut" },
+        { "$ref": "#/$defs/circularPattern" },
+        { "$ref": "#/$defs/laminationAxialStack" },
+        { "$ref": "#/$defs/helicalGroove" },
+        { "$ref": "#/$defs/airfoilStack" },
+        { "$ref": "#/$defs/boltCircleHoles" },
+        { "$ref": "#/$defs/sketchExtrude" },
+        { "$ref": "#/$defs/sketchRevolve" },
+        { "$ref": "#/$defs/sketchSweep" },
+        { "$ref": "#/$defs/loft" },
+        { "$ref": "#/$defs/datumPlane" },
+        { "$ref": "#/$defs/shell" },
+        { "$ref": "#/$defs/fillet" },
+        { "$ref": "#/$defs/chamfer" },
+        { "$ref": "#/$defs/booleanUnion" },
+        { "$ref": "#/$defs/booleanSubtract" },
+        { "$ref": "#/$defs/booleanIntersect" },
+        { "$ref": "#/$defs/mirror" },
+        { "$ref": "#/$defs/linearPattern" },
+        { "$ref": "#/$defs/circularPattern3d" },
+        { "$ref": "#/$defs/transformBody" },
+        { "$ref": "#/$defs/importFrozenBody" },
+        { "$ref": "#/$defs/envelopeBlock" },
+        { "$ref": "#/$defs/sheetBaseFlange" },
+        { "$ref": "#/$defs/sheetEdgeFlange" },
+        { "$ref": "#/$defs/sheetHem" },
+        { "$ref": "#/$defs/sheetBend" },
+        { "$ref": "#/$defs/sheetJog" },
+        { "$ref": "#/$defs/sheetUnfold" },
+        { "$ref": "#/$defs/sheetFoldState" }
+      ]
+    },
+    "helicalGroove": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "pitchMm", "depthMm", "diameterMm", "lengthMm"],
+      "properties": {
+        "op": { "const": "helical_groove" },
+        "id": { "type": "string", "minLength": 1 },
+        "pitchMm": { "type": "number", "exclusiveMinimum": 0 },
+        "depthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "diameterMm": { "type": "number", "exclusiveMinimum": 0 },
+        "lengthMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "airfoilStack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "sections"],
+      "properties": {
+        "op": { "const": "airfoil_stack" },
+        "id": { "type": "string", "minLength": 1 },
+        "sections": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["zMm", "chordMm", "thicknessMm"],
+            "properties": {
+              "zMm": { "type": "number" },
+              "chordMm": { "type": "number", "exclusiveMinimum": 0 },
+              "thicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+              "twistDeg": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "boltCircleHoles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "pcdRadiusMm", "holeDiameterMm", "count"],
+      "properties": {
+        "op": { "const": "bolt_circle_holes" },
+        "id": { "type": "string", "minLength": 1 },
+        "pcdRadiusMm": { "type": "number", "exclusiveMinimum": 0 },
+        "holeDiameterMm": { "type": "number", "exclusiveMinimum": 0 },
+        "count": { "type": "integer", "minimum": 1 },
+        "fullAngleDeg": { "type": "number", "default": 360 },
+        "throughAll": { "type": "boolean" },
+        "depthMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "sketchExtrude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "profileRef", "depthMm"],
+      "properties": {
+        "op": { "const": "sketch_extrude" },
+        "id": { "type": "string", "minLength": 1 },
+        "profileRef": { "type": "string" },
+        "depthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "boolean": { "type": "string", "enum": ["add", "cut"], "default": "add" },
+        "symmetric": { "type": "boolean" },
+        "endCondition": { "type": "string", "enum": ["blind", "through_all", "up_to_vertex", "up_to_surface", "up_to_body", "mid_plane"] },
+        "mergeBodies": { "type": "boolean" },
+        "flipSideToCut": { "type": "boolean" },
+        "absorbedSketchId": { "type": "string" },
+        "faceRef": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "sketchRevolve": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "profileRef"],
+      "properties": {
+        "op": { "const": "sketch_revolve" },
+        "id": { "type": "string", "minLength": 1 },
+        "profileRef": { "type": "string" },
+        "extentDeg": { "type": "number", "default": 360 },
+        "boolean": { "type": "string", "enum": ["add", "cut"], "default": "add" },
+        "absorbedSketchId": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "sketchSweep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "profileRef", "pathRef"],
+      "properties": {
+        "op": { "const": "sketch_sweep" },
+        "id": { "type": "string", "minLength": 1 },
+        "profileRef": { "type": "string" },
+        "pathRef": { "type": "string" },
+        "boolean": { "type": "string", "enum": ["add", "cut"], "default": "add" },
+        "absorbedSketchId": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "loft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "profileRefs"],
+      "properties": {
+        "op": { "const": "loft" },
+        "id": { "type": "string", "minLength": 1 },
+        "profileRefs": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "boolean": { "type": "string", "enum": ["add", "cut"], "default": "add" },
+        "name": { "type": "string" }
+      }
+    },
+    "datumPlane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id"],
+      "properties": {
+        "op": { "const": "datum_plane" },
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "referencePlaneId": { "type": "string" },
+        "offsetMm": { "type": "number" },
+        "distanceMm": { "type": "number" },
+        "origin": { "type": "array", "items": { "type": "number" } },
+        "normal": { "type": "array", "items": { "type": "number" } },
+        "suppressed": { "type": "boolean" }
+      }
+    },
+    "shell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "thicknessMm"],
+      "properties": {
+        "op": { "const": "shell" },
+        "id": { "type": "string", "minLength": 1 },
+        "thicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+        "name": { "type": "string" }
+      }
+    },
+    "fillet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "radiusMm"],
+      "properties": {
+        "op": { "const": "fillet" },
+        "id": { "type": "string", "minLength": 1 },
+        "radiusMm": { "type": "number", "exclusiveMinimum": 0 },
+        "edgeRef": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "chamfer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "distanceMm"],
+      "properties": {
+        "op": { "const": "chamfer" },
+        "id": { "type": "string", "minLength": 1 },
+        "distanceMm": { "type": "number", "exclusiveMinimum": 0 },
+        "edgeRef": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "booleanUnion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "targetRef", "toolRef"],
+      "properties": {
+        "op": { "const": "boolean_union" },
+        "id": { "type": "string", "minLength": 1 },
+        "targetRef": { "type": "string" },
+        "toolRef": { "type": "string" }
+      }
+    },
+    "booleanSubtract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "targetRef", "toolRef"],
+      "properties": {
+        "op": { "const": "boolean_subtract" },
+        "id": { "type": "string", "minLength": 1 },
+        "targetRef": { "type": "string" },
+        "toolRef": { "type": "string" }
+      }
+    },
+    "booleanIntersect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "targetRef", "toolRef"],
+      "properties": {
+        "op": { "const": "boolean_intersect" },
+        "id": { "type": "string", "minLength": 1 },
+        "targetRef": { "type": "string" },
+        "toolRef": { "type": "string" }
+      }
+    },
+    "mirror": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "targetOpId", "planeRef"],
+      "properties": {
+        "op": { "const": "mirror" },
+        "id": { "type": "string", "minLength": 1 },
+        "targetOpId": { "type": "string" },
+        "planeRef": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "linearPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "targetOpId", "spacingMm", "count"],
+      "properties": {
+        "op": { "const": "linear_pattern" },
+        "id": { "type": "string", "minLength": 1 },
+        "targetOpId": { "type": "string" },
+        "spacingMm": { "type": "number", "exclusiveMinimum": 0 },
+        "count": { "type": "integer", "minimum": 2 },
+        "direction": { "type": "array", "items": { "type": "number" } },
+        "name": { "type": "string" }
+      }
+    },
+    "circularPattern3d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "targetOpId", "count", "fullAngleDeg"],
+      "properties": {
+        "op": { "const": "circular_pattern_3d" },
+        "id": { "type": "string", "minLength": 1 },
+        "targetOpId": { "type": "string" },
+        "count": { "type": "integer", "minimum": 2 },
+        "fullAngleDeg": { "type": "number", "exclusiveMinimum": 0 },
+        "axisRef": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "transformBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "origin", "rotationDeg"],
+      "properties": {
+        "op": { "const": "transform_body" },
+        "id": { "type": "string", "minLength": 1 },
+        "origin": { "type": "array", "items": { "type": "number" } },
+        "rotationDeg": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "importFrozenBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "catalogRef"],
+      "properties": {
+        "op": { "const": "import_frozen_body" },
+        "id": { "type": "string", "minLength": 1 },
+        "catalogRef": { "type": "string", "minLength": 1 }
+      }
+    },
+    "envelopeBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "sizeMm"],
+      "properties": {
+        "op": { "const": "envelope_block" },
+        "id": { "type": "string", "minLength": 1 },
+        "sizeMm": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number", "exclusiveMinimum": 0 }
+        },
+        "origin": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "annulusExtrude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "innerRadiusMm", "outerRadiusMm", "thicknessMm", "midPlane"],
+      "properties": {
+        "op": { "const": "annulus_extrude" },
+        "id": { "type": "string", "minLength": 1 },
+        "innerRadiusMm": { "type": "number", "exclusiveMinimum": 0 },
+        "outerRadiusMm": { "type": "number", "exclusiveMinimum": 0 },
+        "thicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+        "midPlane": { "type": "boolean" }
+      }
+    },
+    "polarProfileCut": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "centerAngleDeg", "throughAll"],
+      "properties": {
+        "op": { "const": "polar_profile_cut" },
+        "id": { "type": "string", "minLength": 1 },
+        "centerAngleDeg": { "type": "number" },
+        "segments": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/profileSegment" }
+        },
+        "vertices": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/polarVertex" }
+        },
+        "arcSegments": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 8
+        },
+        "throughAll": { "type": "boolean" }
+      },
+      "oneOf": [
+        { "required": ["segments"] },
+        { "required": ["vertices"] }
+      ]
+    },
+    "circularPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "targetOpId", "count", "fullAngleDeg"],
+      "properties": {
+        "op": { "const": "circular_pattern" },
+        "id": { "type": "string", "minLength": 1 },
+        "targetOpId": { "type": "string", "minLength": 1 },
+        "count": { "type": "integer", "minimum": 2 },
+        "fullAngleDeg": { "type": "number", "exclusiveMinimum": 0 },
+        "axis": {
+          "const": "z"
+        }
+      }
+    },
+    "laminationAxialStack": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "id", "sheetCount", "sheetThicknessMm", "midPlane"],
+          "properties": {
+            "op": { "const": "lamination_axial_stack" },
+            "id": { "type": "string", "minLength": 1 },
+            "sheetCount": { "type": "integer", "minimum": 1 },
+            "sheetThicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+            "midPlane": { "type": "boolean" },
+            "stackingFactor": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "id", "midPlane", "layers"],
+          "properties": {
+            "op": { "const": "lamination_axial_stack" },
+            "id": { "type": "string", "minLength": 1 },
+            "midPlane": { "type": "boolean" },
+            "stackingFactor": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "layers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["sheetCount", "sheetThicknessMm"],
+                "properties": {
+                  "role": { "type": "string" },
+                  "sheetCount": { "type": "integer", "minimum": 1 },
+                  "sheetThicknessMm": { "type": "number", "exclusiveMinimum": 0 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "profileSegment": {
+      "oneOf": [
+        { "$ref": "#/$defs/radialLine" },
+        { "$ref": "#/$defs/concentricArc" },
+        { "$ref": "#/$defs/polarChord" },
+        { "$ref": "#/$defs/polarFilletArc" }
+      ]
+    },
+    "polarVertex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["angleDeg", "radiusMm"],
+      "properties": {
+        "angleDeg": { "type": "number" },
+        "radiusMm": { "type": "number", "minimum": 0 }
+      }
+    },
+    "radialLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "angleDeg", "startRadiusMm", "endRadiusMm"],
+      "properties": {
+        "kind": { "const": "radial_line" },
+        "angleDeg": { "type": "number" },
+        "startRadiusMm": { "type": "number", "minimum": 0 },
+        "endRadiusMm": { "type": "number", "minimum": 0 }
+      }
+    },
+    "concentricArc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "startAngleDeg", "endAngleDeg", "radiusMm"],
+      "properties": {
+        "kind": { "const": "concentric_arc" },
+        "startAngleDeg": { "type": "number" },
+        "endAngleDeg": { "type": "number" },
+        "radiusMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "polarChord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "startAngleDeg", "startRadiusMm", "endAngleDeg", "endRadiusMm"],
+      "properties": {
+        "kind": { "const": "polar_chord" },
+        "startAngleDeg": { "type": "number" },
+        "startRadiusMm": { "type": "number", "minimum": 0 },
+        "endAngleDeg": { "type": "number" },
+        "endRadiusMm": { "type": "number", "minimum": 0 },
+        "tessellationSteps": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4
+        }
+      }
+    },
+    "polarFilletArc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "startAngleDeg", "endAngleDeg", "radiusMm"],
+      "properties": {
+        "kind": { "const": "polar_fillet_arc" },
+        "startAngleDeg": { "type": "number" },
+        "endAngleDeg": { "type": "number" },
+        "radiusMm": { "type": "number", "exclusiveMinimum": 0 },
+        "filletCenterRadiusMm": { "type": "number", "minimum": 0 }
+      }
+    },
+    "sheetBaseFlange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id"],
+      "properties": {
+        "op": { "const": "sheet_base_flange" },
+        "id": { "type": "string" },
+        "profileRef": { "type": "string" },
+        "widthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "heightMm": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "anyOf": [{ "required": ["profileRef"] }, { "required": ["widthMm", "heightMm"] }]
+    },
+    "sheetEdgeFlange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "edgeRef", "lengthMm", "angleDeg"],
+      "properties": {
+        "op": { "const": "sheet_edge_flange" },
+        "id": { "type": "string" },
+        "edgeRef": { "type": "string" },
+        "lengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "angleDeg": { "type": "number" }
+      }
+    },
+    "sheetHem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "edgeRef"],
+      "properties": {
+        "op": { "const": "sheet_hem" },
+        "id": { "type": "string" },
+        "edgeRef": { "type": "string" },
+        "radiusMm": { "type": "number", "minimum": 0 }
+      }
+    },
+    "sheetBend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "bendLineRef", "angleDeg"],
+      "properties": {
+        "op": { "const": "sheet_bend" },
+        "id": { "type": "string" },
+        "bendLineRef": { "type": "string" },
+        "angleDeg": { "type": "number" },
+        "direction": { "type": "string", "enum": ["up", "down"] }
+      }
+    },
+    "sheetJog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "offsetMm"],
+      "properties": {
+        "op": { "const": "sheet_jog" },
+        "id": { "type": "string" },
+        "offsetMm": { "type": "number" },
+        "heightMm": { "type": "number" }
+      }
+    },
+    "sheetUnfold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id"],
+      "properties": {
+        "op": { "const": "sheet_unfold" },
+        "id": { "type": "string" }
+      }
+    },
+    "sheetFoldState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "id", "state"],
+      "properties": {
+        "op": { "const": "sheet_fold_state" },
+        "id": { "type": "string" },
+        "state": { "type": "string", "enum": ["folded", "flat"] }
+      }
+    }
+  }
+}

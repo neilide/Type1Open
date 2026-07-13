@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "assemblyId": "GEAR_PAIR_PLACEHOLDER",
+  "units": { "length": "mm", "angle": "deg" },
+  "ground": "gear_a",
+  "components": [
+    {
+      "id": "gear_a",
+      "fixed": true,
+      "source": { "kind": "catalog_part", "ref": "demo-bearing/gear_a" }
+    },
+    {
+      "id": "gear_b",
+      "source": { "kind": "catalog_part", "ref": "demo-bearing/gear_b" }
+    }
+  ],
+  "mates": [
+    {
+      "id": "mate_gear_center",
+      "type": "concentric",
+      "a": { "component": "gear_a", "connection": "pitch_center" },
+      "b": { "component": "gear_b", "connection": "pitch_center" }
+    },
+    {
+      "id": "mate_gear_ratio",
+      "type": "gear",
+      "ratio": 2.0,
+      "a": { "component": "gear_a", "connection": "pitch_center" },
+      "b": { "component": "gear_b", "connection": "pitch_center" }
+    }
+  ]
+}

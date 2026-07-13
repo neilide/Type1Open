@@ -92,6 +92,59 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (area === "assembly" && action === "build" && value) {
+    const outputDir = rest[0];
+    if (!outputDir) {
+      throw new Error("assembly build requires: turboforge assembly build <assembly-ir.json> <output-dir>");
+    }
+    printResult(
+      await service.buildAssembly({
+        assemblyIrPath: value,
+        outputDir
+      }),
+      parsed.options.json
+    );
+    return;
+  }
+
+  if (area === "studio" && action === "capabilities") {
+    printResult(await service.studioCapabilities(), parsed.options.json);
+    return;
+  }
+
+  if (area === "studio" && action === "new-part" && value) {
+    const templateId = (rest[0] as "blank" | "sketch_demo" | "extrude_demo" | undefined) ?? "blank";
+    printResult(await service.studioNewPart({ partId: value, templateId }), parsed.options.json);
+    return;
+  }
+
+  if (area === "studio" && action === "get-part" && value) {
+    printResult(await service.studioGetPart({ partIrPath: value }), parsed.options.json);
+    return;
+  }
+
+  if (area === "studio" && action === "validate-part" && value) {
+    const handoffMode = rest[0] as "strict" | "studio" | "kernel" | undefined;
+    printResult(
+      await service.studioValidatePart({ partIrPath: value, handoffMode: handoffMode ?? "studio", normalize: true }),
+      parsed.options.json
+    );
+    return;
+  }
+
+  if (area === "studio" && action === "build-part" && value) {
+    const outputDir = rest[0];
+    const handoffMode = rest[1] as "strict" | "studio" | "kernel" | undefined;
+    if (!outputDir) {
+      throw new Error("studio build-part requires: turboforge studio build-part <part-ir.json> <output-dir> [handoffMode]");
+    }
+    printResult(
+      await service.studioBuildPart({ partIrPath: value, outputDir, handoffMode: handoffMode ?? "studio" }),
+      parsed.options.json
+    );
+    return;
+  }
+
   throw new Error(`Unknown command: ${parsed.command.join(" ")}`);
 }
 
@@ -165,6 +218,12 @@ Usage:
   turboforge gates check <gate>
   turboforge geometry build <geometry-ir.json> <output-dir>
   turboforge geometry check <output-dir> [geometry-ir.json]
+  turboforge assembly build <assembly-ir.json> <output-dir>
+  turboforge studio capabilities
+  turboforge studio new-part <partId> [blank|sketch_demo|extrude_demo]
+  turboforge studio get-part <part-ir.json>
+  turboforge studio validate-part <part-ir.json> [strict|studio|kernel]
+  turboforge studio build-part <part-ir.json> <output-dir> [strict|studio|kernel]
   turboforge audit append <summary>
 
 Options:

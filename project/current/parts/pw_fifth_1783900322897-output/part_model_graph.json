@@ -1,0 +1,84 @@
+{
+  "nodes": [
+    "feature_1",
+    "feature_2",
+    "feature_3",
+    "feature_4",
+    "feature_5",
+    "feature_6"
+  ],
+  "parents": {
+    "feature_1": [
+      "sketch_1783806397096",
+      "sketch_1783806397096",
+      "sketch_1783806397096"
+    ],
+    "feature_2": [
+      "sketch_1783856359969",
+      "sketch_1783856359969",
+      "sketch_1783856359969"
+    ],
+    "feature_3": [
+      "sketch_1783884661978",
+      "face_4",
+      "sketch_1783884661978",
+      "sketch_1783884661978"
+    ],
+    "feature_4": [
+      "sketch_1783888188571",
+      "face_18",
+      "sketch_1783888188571",
+      "sketch_1783888188571"
+    ],
+    "feature_5": [
+      "sketch_1783888188571",
+      "sketch_1783888188571",
+      "sketch_1783888188571"
+    ],
+    "feature_6": [
+      "sketch_1783888188571",
+      "sketch_1783888188571",
+      "sketch_1783888188571"
+    ]
+  },
+  "children": {
+    "feature_1": [],
+    "sketch_1783806397096": [
+      "feature_1",
+      "feature_1",
+      "feature_1"
+    ],
+    "feature_2": [],
+    "sketch_1783856359969": [
+      "feature_2",
+      "feature_2",
+      "feature_2"
+    ],
+    "feature_3": [],
+    "sketch_1783884661978": [
+      "feature_3",
+      "feature_3",
+      "feature_3"
+    ],
+    "face_4": [
+      "feature_3"
+    ],
+    "feature_4": [],
+    "sketch_1783888188571": [
+      "feature_4",
+      "feature_4",
+      "feature_4",
+      "feature_5",
+      "feature_5",
+      "feature_5",
+      "feature_6",
+      "feature_6",
+      "feature_6"
+    ],
+    "face_18": [
+      "feature_4"
+    ],
+    "feature_5": [],
+    "feature_6": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "DEMO_GEAR_B",
+  "connections": [
+    {
+      "id": "pitch_center",
+      "kind": "cylindrical",
+      "role": "gear_pitch",
+      "axis": { "origin": [0, 0, 0], "direction": [0, 0, 1] },
+      "diameterMm": 40.0
+    }
+  ]
+}

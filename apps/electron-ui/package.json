@@ -8,10 +8,19 @@
     "turboforge": "./dist-electron/src/electron/turboforge/cli.js"
   },
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite --host 127.0.0.1 --open /studio/part?artifactRoot=project%2Fcurrent%2Fparts%2Fnew_part-output&ir=project%2Fcurrent%2Fparts%2Fnew_part.part-ir.json",
+    "dev:preview": "vite --host 127.0.0.1 --open /preview/geometry",
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && vite build",
     "electron": "npm run build && electron .",
     "test": "vitest run",
+    "test:ui": "playwright test --project=functional",
+    "test:perf": "playwright test --project=perf",
+    "test:perf:report": "playwright test --project=perf && node ./scripts/write-perf-report.mjs",
+    "test:ui:headed": "playwright test --headed",
+    "test:ui:selection": "playwright test e2e/modeling-studio/topology-selection-regression.spec.ts",
+    "test:selection-loop": "vitest run src/test/partEdgePickIsland.test.ts src/test/partFaceStrictMap.test.ts src/test/partFaceRegionOcct.test.ts src/test/topologyHighlightPolicy.test.ts src/test/faceEdgeCompetitionDiagnostics.test.ts && npm run test:ui:selection",
+    "playwright:install": "playwright install chromium",
+    "postinstall": "playwright install chromium",
     "turboforge": "node dist-electron/src/electron/turboforge/cli.js",
     "turboforge:mcp": "node dist-electron/src/electron/turboforge/mcpServer.js"
   },
@@ -28,6 +37,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.51.0",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",

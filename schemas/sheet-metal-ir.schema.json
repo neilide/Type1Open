@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turboforge.local/schemas/sheet-metal-ir.schema.json",
+  "title": "TurboForge Sheet Metal IR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "thicknessMm"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "thicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+    "kFactor": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.44 },
+    "bendRadiusMm": { "type": "number", "minimum": 0, "default": 1.0 },
+    "relief": { "type": "string", "enum": ["rectangular", "round", "none"], "default": "rectangular" },
+    "grainDirection": { "type": "string", "enum": ["x", "y"], "default": "x" },
+    "bends": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "angleDeg"],
+        "properties": {
+          "id": { "type": "string" },
+          "angleDeg": { "type": "number" },
+          "radiusMm": { "type": "number" },
+          "direction": { "type": "string", "enum": ["up", "down"], "default": "up" }
+        }
+      }
+    }
+  }
+}

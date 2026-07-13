@@ -6,7 +6,8 @@
     "target": "ES2020",
     "strict": true,
     "skipLibCheck": true,
-    "outDir": "dist-electron"
+    "outDir": "dist-electron",
+    "types": ["node"]
   },
-  "include": ["src/electron/**/*.ts", "src/lib/**/*.ts", "vite.config.ts"]
+  "include": ["src/electron/**/*.ts", "src/lib/modelingStudioBridge/**/*.ts", "vite.config.ts"],
 }

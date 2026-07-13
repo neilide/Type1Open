@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "partId": "pw_persist_1783899365601",
+  "backend": "build123d",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "coordinateSystem": {
+    "origin": "machine_center",
+    "sketchPlane": "front_xy",
+    "extrudeAxis": "z_axial"
+  },
+  "material": {
+    "name": "Steel",
+    "densityKgM3": 7850
+  },
+  "sketches": [
+    {
+      "id": "profile_main",
+      "sketchType": "2d",
+      "support": {
+        "kind": "default_plane",
+        "planeId": "front_plane"
+      },
+      "entities": [
+        {
+          "id": "r1",
+          "kind": "rectangle",
+          "center": [
+            0,
+            0
+          ],
+          "widthMm": 30,
+          "heightMm": 20
+        }
+      ]
+    }
+  ],
+  "bodies": [
+    {
+      "id": "body_main",
+      "name": "Solid Body1",
+      "kind": "solid"
+    }
+  ],
+  "operations": [
+    {
+      "id": "extrude_1",
+      "name": "Boss-Extrude1",
+      "op": "sketch_extrude",
+      "profileRef": "profile_main",
+      "depthMm": 12,
+      "endCondition": "blind",
+      "boolean": "add",
+      "mergeBodies": true,
+      "absorbedSketchId": "profile_main"
+    },
+    {
+      "id": "feature_2",
+      "name": "Extruded Boss/Base 2",
+      "op": "sketch_extrude",
+      "profileRef": "profile_main",
+      "depthMm": 8,
+      "boolean": "add",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "profile_main"
+    }
+  ],
+  "features": [
+    {
+      "id": "extrude_1",
+      "name": "Boss-Extrude1",
+      "op": "sketch_extrude",
+      "profileRef": "profile_main",
+      "depthMm": 12,
+      "endCondition": "blind",
+      "boolean": "add",
+      "mergeBodies": true,
+      "absorbedSketchId": "profile_main"
+    },
+    {
+      "id": "feature_2",
+      "name": "Extruded Boss/Base 2",
+      "op": "sketch_extrude",
+      "profileRef": "profile_main",
+      "depthMm": 8,
+      "boolean": "add",
+      "symmetric": false,
+      "endCondition": "blind",
+      "mergeBodies": true,
+      "flipSideToCut": false,
+      "absorbedSketchId": "profile_main"
+    }
+  ],
+  "rollbackIndex": 1
+}
